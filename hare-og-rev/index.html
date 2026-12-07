@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+  <title>Hare og rev — Skolesim.no</title>
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/analytics.js"></script>
+  <script>MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };</script>
+  <script id="mathjax-js" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+  <script id="i18n-dict" type="application/json">
+  {
+    "nav-alle-sim": {"no": "Alle simuleringer", "en": "All simulations"},
+    "nav-fagoversikt": {"no": "Fagoversikt", "en": "Subjects"},
+    "nav-om-meg": {"no": "Om meg", "en": "About"},
+    "footer-copyright": {"no": "Copyright 2026 – Skolesim", "en": "Copyright 2026 – Skolesim"},
+    "footer-privacy": {"no": "Personvernerklæring", "en": "Privacy policy"},
+    "theme-toggle-aria": {"no": "Bytt fargetema", "en": "Toggle color theme"},
+    "sim-warning-text": {"no": "Simuleringene på denne siden er KI-genererte, så dobbeltsjekk at de fungerer som de skal før du bruker dem i undervisningen.", "en": "The simulations on this page are AI-generated, so double-check that they work as intended before using them in teaching."},
+    "footer-contact-heading": {"no": "Lære med KI", "en": "Learning with AI"},
+    "footer-contact-p1": {"no": "Denne siden samler nyttige interaktive simuleringer laget med KI. Har du laget en simulering, må du gjerne ", "en": "This site collects useful interactive simulations made with AI. If you've made one, feel free to "},
+    "footer-contact-link1": {"no": "sende den til meg", "en": "send it to me"},
+    "footer-contact-p2": {"no": ", eller les mer på ", "en": ", or read more on "},
+    "footer-contact-link2": {"no": "min blogg om å lære med KI", "en": "my blog about learning with AI"},
+    "card-forklaring-label": {"no": "Forklaring", "en": "Explanation"},
+    "card-utforskning-label": {"no": "Forslag til utforskning", "en": "Ideas to explore"},
+    "card-lignende-label": {"no": "Lignende simuleringer", "en": "Similar simulations"},
+    "card-empty-label": {"no": "Kommer snart", "en": "Coming soon"},
+    "card-utforskning-empty": {"no": "Ingen forslag til utforskning er lagt til for denne simuleringen ennå.", "en": "No exploration suggestions have been added for this simulation yet."},
+    "card-lignende-empty": {"no": "Fant ingen lignende simuleringer ennå.", "en": "No similar simulations found yet."},
+    "sim-modal-close-aria": {"no": "Lukk", "en": "Close"}
+  }
+  </script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wide">
+      <p class="site-title"><a href="/">Skolesim</a></p>
+      <div class="header-right">
+        <nav>
+          <ul class="site-nav">
+            <li><a href="/alle-simuleringer/" data-i18n="nav-alle-sim">Alle simuleringer</a></li>
+            <li><a href="/#fagoversikt" data-i18n="nav-fagoversikt">Fagoversikt</a></li>
+            <li><a href="#" data-i18n="nav-om-meg">Om meg</a></li>
+          </ul>
+        </nav>
+        <div class="nav-controls">
+          <button class="theme-toggle" type="button" data-i18n-attr="aria-label:theme-toggle-aria" aria-label="Bytt fargetema" aria-pressed="false">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+          </button>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn" data-lang="no">NO</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wide">
+    <div class="sim-content-width" style="--sim-max-width:1100px">
+      <div class="post-badges"><a class="badge badge-subject" href="/alle-simuleringer/?fag=naturfag-vg1">Naturfag (vg1)</a><a class="badge badge-topic" href="/alle-simuleringer/?tema=biologisk-mangfold">Biologisk mangfold</a></div>
+      <h1>Hare og rev</h1>
+      <div class="sim-warning">
+        <p><strong>❗ NB.</strong> <span data-i18n="sim-warning-text">Simuleringene på denne siden er KI-genererte, så dobbeltsjekk at de fungerer som de skal før du bruker dem i undervisningen.</span></p>
+      </div>
+      <p class="wp-block-paragraph">Innsendt av Ole Henrik Ishoel.</p>
+      <div class="wp-embed">
+<style>
+@scope (.wp-embed) {
+:scope{--ink:#1D1F25;--muted:#7A6860;--paper:#EBE8E6;--card:#ffffff;--line:#D5CFC9;--green:#5B7C99;--orange:#C26148;--accent:#C26148;--accent-hover:#AC5039}
+*{box-sizing:border-box}:scope{display:block;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.5;font-family:"Readex Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif}
+.wrap{margin:auto;padding:8px 0 20px}.intro{margin:0 0 18px;color:var(--muted);max-width:690px}
+.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(290px,.9fr);gap:18px;align-items:stretch}.card{background:var(--card);border:1px solid var(--line);border-radius:8px}.chart-card{padding:18px 18px 14px;min-width:0}.chart-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.chart-top h2,.controls h2{font-size:17px;margin:0 0 3px;letter-spacing:-.01em}.sub{font-size:12px;color:var(--muted)}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:12px 0 4px}.key{display:inline-flex;gap:7px;align-items:center}.swatch{width:9px;height:9px;border-radius:50%;display:inline-block}.swatch.hare{background:var(--green)}.swatch.pred{background:var(--orange)}canvas{width:100%;height:360px;display:block}.canvaswrap{position:relative}.collapse{position:absolute;inset:18% 8%;display:grid;place-content:center;text-align:center;background:rgba(255,255,255,.93);border:1px solid #E3C4B9;border-radius:8px;color:#AC5039;padding:20px;font-weight:700;font-size:18px}.collapse[hidden]{display:none}.collapse small{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-top:6px}.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:5px}.stat{background:#F1EEEC;border-radius:8px;padding:10px 12px}.stat .label{font-size:11px;color:var(--muted)}.stat strong{display:block;font-size:20px;line-height:1.25;margin-top:2px}.hare-text{color:var(--green)}.pred-text{color:var(--orange)}
+.controls{padding:19px 18px}.controls .note{font-size:12px;color:var(--muted);margin:0 0 15px}.control{padding:12px 0;border-top:1px solid var(--line)}.control-head{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:650}.value{color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}input[type=range]{width:100%;accent-color:var(--accent);margin:10px 0 1px;cursor:pointer}.ends{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}.buttons{display:flex;gap:9px;margin-top:16px}.hr-btn{border:1px solid transparent;border-radius:3px;padding:10px 15px;font-weight:700;cursor:pointer;font:inherit;font-size:13px}.primary{background:var(--accent);color:white;flex:1}.primary:hover{background:var(--accent-hover)}.secondary{background:transparent;border-color:#7A6860;color:#5F534D}.secondary:hover{background:#F1EEEC;border-color:#5F534D}.season{margin-top:12px;padding:10px 12px;border-radius:8px;background:#F1EEEC;font-size:12px;color:var(--muted)}.season b{color:var(--ink)}
+.explain{margin-top:18px;padding:19px 21px;display:grid;grid-template-columns:1.2fr 1fr;gap:20px}.explain h2{font-size:16px;margin:0 0 6px}.explain p{font-size:13px;color:var(--muted);margin:0}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.step{border-left:2px solid var(--line);padding-left:10px;font-size:12px;color:var(--muted)}.step b{display:block;color:var(--ink);margin-bottom:2px}.foot{margin:13px 3px 0;color:var(--muted);font-size:11px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.controls{order:2}.explain{grid-template-columns:1fr}}
+@media(max-width:520px){.chart-card{padding:14px 12px}canvas{height:310px}.stats{gap:6px}.stat{padding:8px}.stat strong{font-size:17px}.steps{grid-template-columns:1fr}.chart-top{display:block}}
+}
+</style>
+<div class="wrap">
+<p class="intro">Juster forholdene i skogen og se hvordan byttedyr og rev påvirker hverandre – sesong for sesong.</p>
+<main>
+<div class="layout">
+<section class="card chart-card" aria-label="Graf over bestandene">
+  <div class="chart-top"><div><h2>Bestand over tid</h2><div class="sub">Vinduet følger simuleringen og viser de siste 2,5 årene.</div></div></div>
+  <div class="legend"><span class="key"><i class="swatch hare"></i>Hare</span><span class="key"><i class="swatch pred"></i>Rev</span></div>
+  <div class="canvaswrap"><canvas id="plot" aria-label="Animasert tidsserie for hare og rev"></canvas><div id="collapse" class="collapse" role="alert" hidden></div></div>
+  <div class="stats"><div class="stat"><span class="label">Harebestand</span><strong class="hare-text" id="hareNow">–</strong></div><div class="stat"><span class="label">Revebestand</span><strong class="pred-text" id="predNow">–</strong></div><div class="stat"><span class="label">Simulert tid</span><strong id="yearNow">–</strong></div></div>
+</section>
+<aside class="card controls">
+  <h2>Påvirkningsfaktorer</h2><p class="note">Faktorene går fra 0 til 200 %. 100 % er normalnivå; mattilgang på 0 % betyr ingen mat. Endringer slår inn umiddelbart.</p>
+  <div class="control"><div class="control-head"><label for="food">Mattilgang for haren</label><span class="value" id="foodVal"></span></div><input id="food" type="range" min="0" max="200" value="100"><div class="ends"><span>Knappe forhold</span><span>Dobbelt (200 %)</span></div></div>
+  <div class="control"><div class="control-head"><label for="breed">Harens formering</label><span class="value" id="breedVal"></span></div><input id="breed" type="range" min="0" max="200" value="100"><div class="ends"><span>Langsom</span><span>Rask</span></div></div>
+  <div class="control"><div class="control-head"><label for="hunt">Revens jakttrykk</label><span class="value" id="huntVal"></span></div><input id="hunt" type="range" min="0" max="200" value="100"><div class="ends"><span>Lavt</span><span>Høyt</span></div></div>
+  <div class="control"><div class="control-head"><label for="other">Alternative byttedyr</label><span class="value" id="otherVal"></span></div><input id="other" type="range" min="0" max="200" value="25"><div class="ends"><span>Ingen</span><span>Mye (200 %)</span></div></div>
+  <div class="control"><div class="control-head"><label for="winter">Vinterbelastning</label><span class="value" id="winterVal"></span></div><input id="winter" type="range" min="0" max="200" value="100"><div class="ends"><span>Mild</span><span>Svært hard (200 %)</span></div></div>
+  <div class="buttons"><button class="hr-btn primary" id="toggle">⏸ Pause</button><button class="hr-btn secondary" id="reset">↺ Start på nytt</button></div>
+  <div class="season">Årstid nå: <b id="seasonName">Vår</b> <span id="speedText">· 1 år på ca. 5 sek</span></div>
+</aside>
+</div>
+<section class="card explain"><div><h2>Hva skjer i modellen?</h2><p>Haren formerer seg når mattilgangen er god, men bestanden begrenses av mat og predasjon. Revebestanden vokser når det finnes nok hare og går tilbake når mattilgangen svikter. Sesongene endrer matgrunnlag og overlevelse gjennom året.</p></div><div class="steps"><div class="step"><b>1 · Hare øker</b>Mat og få rev gir vekst.</div><div class="step"><b>2 · Rev følger etter</b>Mer hare gir bedre vilkår for revene.</div><div class="step"><b>3 · Bestander svinger</b>Økt jakttrykk kan gi harefall; revnedgang kommer gjerne etterpå.</div></div></section>
+<p class="foot">Forenklet, illustrativ modell – ikke en prognose for faktiske bestander. Bestandene er forenklede relative verdier, ikke en opptelling av dyr.</p>
+</main></div>
+<script>
+(()=>{
+ const canvas=document.getElementById('plot'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
+ const controls=['food','breed','hunt','other','winter'];
+ let H=47,P=13,t=0,paused=false,collapsed=false,last=0,history=[],lagH=47;
+ const windowYears=2.5,speed=.20;
+ function setLabels(){controls.forEach(id=>$(id+'Val').textContent=$(id).value+'%');}
+ controls.forEach(id=>$(id).addEventListener('input',setLabels));setLabels();
+ function params(){return {food:+$('food').value/100,breed:+$('breed').value/100,hunt:+$('hunt').value/100,other:+$('other').value/100,winter:+$('winter').value/100};}
+ function season(time){let f=((time%1)+1)%1;return f<.25?'Vår':f<.5?'Sommer':f<.75?'Høst':'Vinter';}
+ function derivative(h,p,lag,time,q){
+   // Sesongtopper: mat/vekst om våren og sommeren, vinterbelastning om vinteren.
+   const phase=2*Math.PI*time, productive=.5+.5*Math.cos(phase-2*Math.PI*.28), cold=.5+.5*Math.cos(phase-2*Math.PI*.78);
+   const Kbase=100*q.food;
+   const K=Kbase*(1-.36*q.winter*cold);
+   const growth=1.45*q.breed*(.42+.88*productive);
+   const attack=.105*q.hunt*(1-.30*q.other), handling=.012;
+   const consumed=(attack*h)/(1+handling*h);
+   let dh;
+   if(K<=0.0001) dh=-(.55+.75*cold)*h; // null mat: bestanden sulter
+   else dh=growth*h*(1-h/K)-consumed*p-(.035*q.winter*cold)*h;
+   const predationOnLag=(attack*lag)/(1+handling*lag);
+   // Alternative byttedyr demper presset på hare og gir revene et mindre mattilskudd.
+   const altSupport=.10*q.other;
+   const mortality=.43*(1+.38*q.winter*cold)*(1-.24*q.other);
+   const dp=(.235*predationOnLag+altSupport-mortality)*p;
+   return [dh,dp];
+ }
+ function integrate(dt){const n=Math.max(1,Math.ceil(dt/.0015)),step=dt/n,q=params();for(let i=0;i<n;i++){
+   const [dh,dp]=derivative(H,P,lagH,t,q);H=Math.max(0,Math.min(260,H+dh*step));P=Math.max(0,Math.min(180,P+dp*step));
+   // En enkel tidsforsinkelse i revens respons (ca. fire måneder).
+   lagH+=(H-lagH)*Math.min(1,step/.33);t+=step;
+   if(H<.5)H=0;if(P<.5)P=0;
+   if(H===0||P===0){collapsed=true;paused=true;const who=H===0?'Harebestanden':'Revbestanden';$('collapse').innerHTML=who+' har kollapset.<small>Simuleringen er stoppet. Velg «Start på nytt» for å prøve andre forhold.</small>';$('collapse').hidden=false;$('toggle').textContent='▶ Fortsett';break;}
+  }
+  history.push({t,H,P});while(history.length&&history[0].t<t-windowYears-.06)history.shift();}
+ function resize(){let r=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw();}
+ function draw(){let w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;ctx.clearRect(0,0,w,h);let m={l:48,r:45,t:18,b:32},pw=w-m.l-m.r,ph=h-m.t-m.b;
+   const x0=Math.max(0,t-windowYears),span=Math.min(windowYears,Math.max(.25,t)),x=v=>m.l+(v-x0)/span*pw;
+   const ceil10=v=>Math.max(10,Math.ceil(v/10)*10);
+   const ymax=ceil10(Math.max(100,...history.map(d=>d.H),...history.map(d=>d.P))*1.08);
+   ctx.font='11px "Readex Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';ctx.lineWidth=1;ctx.fillStyle='#7A6860';ctx.textBaseline='middle';
+   // Svake fargefelt skiller sesongene visuelt.
+   const seasonNames=['Vår','Sommer','Høst','Vinter'];
+   const seasonColors=['#f2f6ec','#edf5f5','#f5f1e8','#edf0f5'];
+   let firstQ=Math.floor(x0*4),lastQ=Math.ceil((x0+span)*4);
+   for(let q=firstQ;q<lastQ;q++){let a=Math.max(m.l,x(q/4)),b=Math.min(w-m.r,x((q+1)/4)),ix=((q%4)+4)%4;
+      if(b>a){ctx.fillStyle=seasonColors[ix];ctx.fillRect(a,m.t,b-a,ph);}
+   }
+   ctx.strokeStyle='#DCD6D2';
+   const tickStep=Math.max(10,Math.ceil((ymax/8)/10)*10);
+   for(let value=0;value<=ymax;value+=tickStep){let y=m.t+ph*(1-value/ymax);ctx.beginPath();ctx.moveTo(m.l,y);ctx.lineTo(w-m.r,y);ctx.stroke();ctx.textAlign='left';ctx.fillStyle='#7A6860';ctx.fillText(String(value),w-m.r+8,y);}
+   ctx.strokeStyle='#D5CFC9';ctx.beginPath();ctx.moveTo(m.l,m.t);ctx.lineTo(m.l,m.t+ph);ctx.lineTo(w-m.r,m.t+ph);ctx.lineTo(w-m.r,m.t);ctx.stroke();
+   // Kvartalsvise skillelinjer og sesongnavn på x-aksen.
+   ctx.textAlign='center';ctx.textBaseline='top';ctx.fillStyle='#7A6860';ctx.font='10px "Readex Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+   for(let q=firstQ;q<lastQ;q++){let xx=x(q/4),nextX=x((q+1)/4),ix=((q%4)+4)%4;
+      if(xx>=m.l&&xx<=w-m.r){ctx.strokeStyle=q%4===0?'#D5CFC9':'#DCD6D2';ctx.beginPath();ctx.moveTo(xx,m.t);ctx.lineTo(xx,m.t+ph);ctx.stroke();}
+      let left=Math.max(m.l,xx),right=Math.min(w-m.r,nextX),mid=(left+right)/2;
+      if(right-left>36)ctx.fillText(seasonNames[ix],mid,m.t+ph+8);
+   }
+   const yH=v=>m.t+ph*(1-v/ymax),yP=v=>m.t+ph*(1-v/ymax);
+   function line(key,yfn,color){if(history.length<2)return;ctx.beginPath();history.forEach((d,i)=>{let xx=x(d.t),yy=yfn(d[key]);if(i===0)ctx.moveTo(xx,yy);else ctx.lineTo(xx,yy);});ctx.strokeStyle=color;ctx.lineWidth=2.7;ctx.lineJoin='round';ctx.lineCap='round';ctx.stroke();let d=history[history.length-1],xx=x(d.t),yy=yfn(d[key]);ctx.beginPath();ctx.arc(xx,yy,5.5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#ffffff';ctx.stroke();}
+   line('H',yH,'#5B7C99');line('P',yP,'#C26148');
+   $('hareNow').textContent=Math.round(H);$('predNow').textContent=Math.round(P);$('yearNow').textContent=t.toFixed(1)+' år';$('seasonName').textContent=season(t);
+ }
+ function loop(now){if(!last)last=now;let dt=Math.min((now-last)/1000,.05);last=now;if(!paused&&!collapsed)integrate(dt*speed);draw();requestAnimationFrame(loop);}
+ $('toggle').addEventListener('click',()=>{if(collapsed)return;paused=!paused;$('toggle').textContent=paused?'▶ Fortsett':'⏸ Pause';});
+ $('reset').addEventListener('click',()=>{for(const [id,value] of Object.entries({food:100,breed:100,hunt:100,other:25,winter:100}))$(id).value=value;setLabels();H=47;P=13;lagH=47;t=0;paused=false;collapsed=false;history=[{t:0,H,P}];$('collapse').hidden=true;$('toggle').textContent='⏸ Pause';last=performance.now();});
+ history=[{t:0,H,P}];new ResizeObserver(resize).observe(canvas);window.addEventListener('resize',resize);resize();requestAnimationFrame(loop);
+})();
+</script>
+
+      </div><!-- /.wp-embed -->
+
+      <div class="sim-cards-section">
+        <div class="sim-cards">
+          <button class="sim-card" type="button" data-modal="forklaring" style="background-image:url('/media/card-forklaring.jpg')">
+            <span class="sim-card-label" data-i18n="card-forklaring-label">Forklaring</span>
+          </button>
+          <button class="sim-card" type="button" data-modal="utforskning" style="background-image:url('/media/card-utforskning.jpg')">
+            <span class="sim-card-label" data-i18n="card-utforskning-label">Forslag til utforskning</span>
+          </button>
+          <button class="sim-card" type="button" data-modal="lignende" style="background-image:url('/media/card-lignende.jpg')">
+            <span class="sim-card-label" data-i18n="card-lignende-label">Lignende simuleringer</span>
+          </button>
+          <div class="sim-card sim-card--empty" aria-hidden="true">
+            <span class="sim-card-label" data-i18n="card-empty-label">Kommer snart</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-modal-overlay" id="simModalOverlay" hidden>
+        <div class="sim-modal" role="dialog" aria-modal="true">
+          <button class="sim-modal-close" type="button" data-i18n-attr="aria-label:sim-modal-close-aria" aria-label="Lukk">&times;</button>
+          <div class="sim-modal-body" id="simModalBody"></div>
+        </div>
+      </div>
+
+      <!-- Hidden templates, copied into the popup above by /js/sim-cards.js -->
+      <div id="modal-content-forklaring" hidden>
+        <h2 data-i18n="card-forklaring-label">Forklaring</h2>
+        <p>I Canada solgte fangstfolk skinn av hare og gaupe til handelskompaniet Hudson's Bay i nesten hundre år. Når du tegner opp hvor mange skinn de leverte hvert år, ser du et mønster: antallet harer stiger og faller i bølger på omtrent ti år, og antallet gauper følger etter, et par år forsinket. I simuleringen ser du det samme med hare og rev.</p>
+        <p>Bølgene kommer av at de to bestandene styrer hverandre. Er det mange harer, finner revene lett mat, får flere unger og blir flere. Men flere rever spiser flere harer, så harebestanden faller. Da blir det lite mat for revene, og etter en stund faller revebestanden også. Med få rever kan harene vokse igjen, og runden starter på nytt. Revene kommer alltid litt etter, fordi det tar tid før god mattilgang blir til flere voksne rever. I modellen er denne forsinkelsen omtrent fire måneder.</p>
+        <p>Du kan skrive endringen i harebestanden $H$ og revebestanden $R$ slik:</p>
+        <p>$$\frac{dH}{dt} = rH\left(1 - \frac{H}{K}\right) - \frac{aH}{1 + hH}\,R$$</p>
+        <p>$$\frac{dR}{dt} = \left(b\cdot\frac{aH}{1 + hH} - m\right)R$$</p>
+        <p>Første ledd i den øverste likningen er harenes formering. $r$ sier hvor fort de formerer seg, og $K$ er <strong>bæreevnen</strong>: hvor mange harer det er mat til i skogen. Jo nærmere $K$ bestanden kommer, jo langsommere vokser den. Det andre leddet er harene revene spiser. Brøken $\frac{aH}{1+hH}$ er hvor mange harer én rev fanger. Den vokser når det blir flere harer, men flater ut, fordi en mett rev ikke jakter mer enn den trenger. I den nederste likningen blir en del ($b$) av byttet til nye rever, mens $m$ er hvor fort revene dør.</p>
+        <p>Glidebryterne endrer disse tallene. Mattilgangen endrer $K$, formeringen endrer $r$, og jakttrykket endrer $a$. Alternative byttedyr, som mus, gjør at revene klarer seg bedre og jakter mindre på hare. Vinterbelastningen gjør det hardere for begge artene om vinteren, og årstidene får både mat og formering til å variere gjennom året.</p>
+        <p>Prøv å sette mattilgangen til 200 %. Kanskje venter du at alt blir bedre, men svingningene blir større, og bestandene kommer farlig nær null. Mer mat gir flere harer, flere harer gir mange flere rever, og de spiser bestanden ned. Økologer kaller dette <strong>berikelsens paradoks</strong>.</p>
+        <p>Modellen er forenklet. Tallene er relative størrelser, ikke antall dyr, og ekte bestander påvirkes av sykdom, vær, jakt og mange andre arter.</p>
+      </div>
+      <div id="modal-content-utforskning" hidden>
+        <h2 data-i18n="card-utforskning-label">Forslag til utforskning</h2>
+        <p class="sim-modal-empty" data-i18n="card-utforskning-empty">Ingen forslag til utforskning er lagt til for denne simuleringen ennå.</p>
+      </div>
+      <div id="modal-content-lignende-heading" hidden>
+        <h2 data-i18n="card-lignende-label">Lignende simuleringer</h2>
+      </div>
+    </div><!-- /.sim-content-width -->
+    </div>
+  </section>
+
+  <script src="/js/theme.js" defer></script>
+  <script src="/js/i18n.js" defer></script>
+  <script src="/js/sim-cards.js" defer></script>
+
+  <footer class="site-footer">
+    <div class="wide">
+      <div class="footer-contact">
+        <p class="footer-contact-heading" data-i18n="footer-contact-heading">Lære med KI</p>
+        <p class="footer-contact-text"><span data-i18n="footer-contact-p1">Denne siden samler nyttige interaktive simuleringer laget med KI. Har du laget en simulering, må du gjerne </span><a href="mailto:vidarsko@gmail.com" data-i18n="footer-contact-link1">sende den til meg</a><span data-i18n="footer-contact-p2">, eller les mer på </span><a href="https://xn--lremedki-j0a.no/lag-interaktive-simuleringer" data-i18n="footer-contact-link2">min blogg om å lære med KI</a>.</p>
+      </div>
+      <div class="footer-bottom">
+        <p data-i18n="footer-copyright">Copyright 2026 – Skolesim</p>
+        <nav><a href="/personvernerklaering/" data-i18n="footer-privacy">Personvernerklæring</a></nav>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

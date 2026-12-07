@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bygg et atom - Interaktiv Simulering</title>
+    <link rel="stylesheet" href="/css/fonts.css">
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+        // raft-editorial-paletten (skolesim.no). Partikkelfargene (rødt proton,
+        // grønt nøytron, blått elektron) er objektfarger og står urørt i CSS-en under.
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        raft: {
+                            bg: '#EBE8E6',
+                            panel: '#F1EEEC',
+                            fg: '#1D1F25',
+                            'fg-hover': '#3A3D45',
+                            accent: '#C26148',
+                            'accent-hover': '#AC5039',
+                            line: '#D5CFC9',
+                            muted: '#7A6860',
+                            'muted-hover': '#5F534D',
+                            tint: '#F6EAE6',
+                            'tint-line': '#E3C4B9'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Readex Pro"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        /* Skreddersydd CSS for atom-animasjoner og layout */
+        body {
+            background-color: #EBE8E6;
+            color: #1D1F25;
+            font-family: "Readex Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        /* Atom-byggeflaten */
+        #canvas-container {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle, #F1EEEC 0%, #EBE8E6 100%);
+        }
+
+        /* Kjerne */
+        #nucleus {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            z-index: 10;
+        }
+
+        /* Partikler */
+        .particle {
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            user-select: none;
+        }
+
+        /* Små partikler i kjernen */
+        .particle.core {
+            width: 18px;
+            height: 18px;
+            font-size: 10px;
+            border-radius: 50%;
+            position: absolute;
+            cursor: pointer;
+        }
+        .particle.core:hover {
+            filter: brightness(1.3);
+        }
+
+        /* Proton */
+        .proton {
+            background: radial-gradient(circle at 30% 30%, #ff4b4b, #990000);
+            box-shadow: inset -2px -2px 4px rgba(0,0,0,0.5), 0 2px 4px rgba(0,0,0,0.4);
+        }
+        .proton-sign {
+            color: rgba(255, 180, 180, 0.4);
+            font-size: 1.6em;
+            font-weight: 400;
+            line-height: 0;
+        }
+
+        /* Nøytron */
+        .neutron {
+            background: radial-gradient(circle at 30% 30%, #4ade80, #14532d);
+            box-shadow: inset -2px -2px 4px rgba(0,0,0,0.5), 0 2px 4px rgba(0,0,0,0.4);
+        }
+
+        /* Elektron */
+        .electron {
+            background: radial-gradient(circle at 30% 30%, #60a5fa, #1e3a8a);
+            box-shadow: 0 0 6px rgba(96, 165, 250, 0.6);
+        }
+
+        /* Ekstra klasse for elektroner som plasseres i skall */
+        .shell-electron {
+            width: 10px;
+            height: 10px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            margin-top: -5px;
+            margin-left: -5px;
+            pointer-events: auto; /* Tillat klikk for å fjerne */
+            cursor: pointer;
+        }
+        .shell-electron:hover {
+            filter: brightness(1.3);
+            box-shadow: 0 0 10px rgba(96, 165, 250, 0.9);
+        }
+
+        .electron-sign {
+            color: rgba(180, 220, 255, 0.6);
+            font-size: 1.4em;
+            font-weight: 400;
+            line-height: 0;
+        }
+
+        /* Kjerneanimasjoner */
+        @keyframes wobble {
+            0% { transform: rotate(0deg) translate(0.5px, 0.5px); }
+            33% { transform: rotate(120deg) translate(-0.5px, 0px); }
+            66% { transform: rotate(240deg) translate(0px, -0.5px); }
+            100% { transform: rotate(360deg) translate(0.5px, 0.5px); }
+        }
+        .core-wobble {
+            animation: wobble 3s infinite linear;
+        }
+        #nucleus {
+            animation: spin 30s infinite linear; /* langsom rotasjon av hele kjernen */
+        }
+
+        /* Menyelementer */
+        .menu-particle {
+            width: 40px;
+            height: 40px;
+            font-size: 18px;
+            cursor: grab;
+            transition: transform 0.1s;
+        }
+        .menu-particle:active {
+            cursor: grabbing;
+            transform: scale(0.9);
+        }
+
+        /* Elektronskall */
+        .shell {
+            position: absolute;
+            border: 1px dashed #A2948B;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+        }
+
+        /* Animasjoner for skall */
+        .shell-animate-cw { animation: spin 20s linear infinite; }
+        .shell-animate-ccw { animation: spin-reverse 25s linear infinite; }
+        .shell-animate-fast { animation: spin 15s linear infinite; }
+
+        @keyframes spin {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        @keyframes spin-reverse {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(-360deg); }
+        }
+
+        /* Dra-og-slipp visuell feedback */
+        .drag-over {
+            border: 2px dashed #C26148 !important;
+            background: #F6EAE6 !important;
+        }
+
+        /* Fokus-stil for tilgjengelighet */
+        .focusable:focus {
+            outline: 3px solid #C26148;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body class="flex flex-col md:flex-row md:h-[640px] m-0">
+
+    <!-- Venstremeny / Verktøykasse -->
+    <aside class="w-full md:w-72 bg-raft-panel border-b md:border-b-0 md:border-r border-raft-line p-6 flex flex-col z-20">
+        <p class="text-sm text-raft-muted mb-6">Dra partikler over til byggeflaten, eller trykk på dem for å legge til. Trykk på en partikkel i atomet for å fjerne den.</p>
+
+        <div class="flex flex-row md:flex-col gap-4">
+            <!-- Proton -->
+            <div class="flex items-center gap-4 bg-white/60 p-3 rounded-lg border border-raft-line hover:bg-white transition">
+                <div class="particle menu-particle proton focusable"
+                     draggable="true" id="drag-proton" data-type="proton"
+                     tabindex="0" role="button" aria-label="Legg til et proton"
+                     onclick="addParticle('proton')" onkeydown="handleKey(event, 'proton')"><span class="proton-sign">+</span></div>
+                <div class="hidden md:block">
+                    <div class="font-semibold">Proton</div>
+                    <div class="text-xs text-raft-muted">Positiv ladning</div>
+                </div>
+            </div>
+
+            <!-- Nøytron -->
+            <div class="flex items-center gap-4 bg-white/60 p-3 rounded-lg border border-raft-line hover:bg-white transition">
+                <div class="particle menu-particle neutron focusable"
+                     draggable="true" id="drag-neutron" data-type="neutron"
+                     tabindex="0" role="button" aria-label="Legg til et nøytron"
+                     onclick="addParticle('neutron')" onkeydown="handleKey(event, 'neutron')"></div>
+                <div class="hidden md:block">
+                    <div class="font-semibold">Nøytron</div>
+                    <div class="text-xs text-raft-muted">Ingen ladning</div>
+                </div>
+            </div>
+
+            <!-- Elektron -->
+            <div class="flex items-center gap-4 bg-white/60 p-3 rounded-lg border border-raft-line hover:bg-white transition">
+                <div class="particle menu-particle electron focusable relative" style="width:40px; height:40px;"
+                     draggable="true" id="drag-electron" data-type="electron"
+                     tabindex="0" role="button" aria-label="Legg til et elektron"
+                     onclick="addParticle('electron')" onkeydown="handleKey(event, 'electron')">
+                     <span class="absolute electron-sign" style="top:50%; left:50%; transform:translate(-50%,-50%);">-</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="font-semibold">Elektron</div>
+                    <div class="text-xs text-raft-muted">Negativ ladning</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Teller-oversikt i menyen -->
+        <div class="mt-auto hidden md:block bg-white/60 p-5 rounded-lg border border-raft-line">
+            <h3 class="text-lg font-semibold mb-4 text-raft-fg">Partikler i atomet:</h3>
+            <div class="flex justify-between text-lg font-semibold mb-2">
+                <span class="text-red-700">Protoner:</span>
+                <span id="count-p" class="text-red-700">0</span>
+            </div>
+            <div class="flex justify-between text-lg font-semibold mb-2">
+                <span class="text-green-700">Nøytroner:</span>
+                <span id="count-n" class="text-green-700">0</span>
+            </div>
+            <div class="flex justify-between text-lg font-semibold">
+                <span class="text-blue-700">Elektroner:</span>
+                <span id="count-e" class="text-blue-700">0</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Hovedområde / Byggeflate -->
+    <main id="canvas-container" class="flex-none md:flex-1 w-full h-[420px] md:h-full border-2 border-transparent transition-colors duration-300">
+        <!-- Vises før noe er lagt til -->
+        <div id="empty-state-text" class="absolute z-0 text-raft-muted text-lg pointer-events-none text-center px-4">
+            Slipp partikler her
+        </div>
+
+        <!-- Kjernen (Protoner og Nøytroner) -->
+        <div id="nucleus"></div>
+
+        <!-- Elektronskall genereres her inne -->
+        <div id="shells-container" class="absolute top-0 left-0 w-full h-full pointer-events-none"></div>
+    </main>
+
+    <!-- Kontrollpanel / Høyre meny -->
+    <aside class="w-full md:w-80 bg-raft-panel border-t md:border-t-0 md:border-l border-raft-line p-6 flex flex-col z-20">
+
+        <!-- Knappeseksjon -->
+        <div class="flex gap-2 mb-6">
+            <button onclick="checkAtom()" class="flex-1 bg-raft-accent hover:bg-raft-accent-hover text-white font-semibold py-3 px-4 rounded-[3px] transition-colors focusable">
+                Sjekk atom
+            </button>
+            <button onclick="resetAtom()" class="bg-raft-muted hover:bg-raft-muted-hover text-white font-semibold py-3 px-4 rounded-[3px] transition-colors focusable" aria-label="Tilbakestill" title="Tilbakestill">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Resultattavle -->
+        <div id="result-panel" class="bg-white/60 border border-raft-line rounded-lg p-5 hidden flex-col gap-3">
+            <h2 id="element-name" class="text-3xl font-semibold text-center text-raft-fg mb-2">?</h2>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div class="bg-raft-panel border border-raft-line p-3 rounded-lg text-center">
+                    <div class="text-xs text-raft-muted uppercase">Atomnummer</div>
+                    <div id="result-atomic-number" class="text-2xl font-semibold">0</div>
+                </div>
+                <div class="bg-raft-panel border border-raft-line p-3 rounded-lg text-center">
+                    <div class="text-xs text-raft-muted uppercase">Massetall</div>
+                    <div id="result-mass" class="text-2xl font-semibold">0</div>
+                </div>
+                <div class="bg-raft-panel border border-raft-line p-3 rounded-lg text-center col-span-2">
+                    <div class="text-xs text-raft-muted uppercase">Netto ladning</div>
+                    <div id="result-charge" class="text-2xl font-semibold">0</div>
+                </div>
+            </div>
+
+            <div id="result-message" class="text-sm text-center mt-2 p-2 rounded-lg bg-raft-panel border border-raft-line text-raft-fg">
+                Laster resultat...
+            </div>
+
+            <div id="isotope-info" class="text-sm text-center p-3 rounded-lg bg-raft-tint text-raft-fg border border-raft-tint-line mt-1">
+                Laster isotopfakta...
+            </div>
+        </div>
+
+        <div id="error-panel" class="bg-raft-tint border border-raft-tint-line rounded-lg p-5 text-center hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-raft-accent mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+            <p id="error-message" class="text-raft-fg text-sm">Feilmelding</p>
+        </div>
+
+    </aside>
+
+    <script>
+        // Data for de første 20 grunnstoffene i periodesystemet
+        const elementsData = [
+            "Hydrogen", "Helium", "Litium", "Beryllium", "Bor",
+            "Karbon", "Nitrogen", "Oksygen", "Fluor", "Neon",
+            "Natrium", "Magnesium", "Aluminium", "Silisium", "Fosfor",
+            "Svovel", "Klor", "Argon", "Kalium", "Kalsium"
+        ];
+
+        // Skallkapasitet for Bohr-modellen (opp til element 20: 2, 8, 8, 2)
+        const shellCapacities = [2, 8, 8, 18];
+        const shellRadii = [60, 110, 160, 210];
+        const shellAnimationClasses = ['shell-animate-cw', 'shell-animate-ccw', 'shell-animate-fast', 'shell-animate-cw'];
+
+        // Isotop-data for de første 20 grunnstoffene { stable: [mass numbers], mostCommon: mass number }
+        // (Kontrollert 2026-12-07. Kalsium-48 er strengt tatt radioaktiv, men med halveringstid
+        // langt over universets alder, så den regnes vanligvis som stabil.)
+        const isotopeData = {
+            1: { stable: [1, 2], mostCommon: 1 },
+            2: { stable: [3, 4], mostCommon: 4 },
+            3: { stable: [6, 7], mostCommon: 7 },
+            4: { stable: [9], mostCommon: 9 },
+            5: { stable: [10, 11], mostCommon: 11 },
+            6: { stable: [12, 13], mostCommon: 12 },
+            7: { stable: [14, 15], mostCommon: 14 },
+            8: { stable: [16, 17, 18], mostCommon: 16 },
+            9: { stable: [19], mostCommon: 19 },
+            10: { stable: [20, 21, 22], mostCommon: 20 },
+            11: { stable: [23], mostCommon: 23 },
+            12: { stable: [24, 25, 26], mostCommon: 24 },
+            13: { stable: [27], mostCommon: 27 },
+            14: { stable: [28, 29, 30], mostCommon: 28 },
+            15: { stable: [31], mostCommon: 31 },
+            16: { stable: [32, 33, 34, 36], mostCommon: 32 },
+            17: { stable: [35, 37], mostCommon: 35 },
+            18: { stable: [36, 38, 40], mostCommon: 40 },
+            19: { stable: [39, 41], mostCommon: 39 },
+            20: { stable: [40, 42, 43, 44, 46, 48], mostCommon: 40 }
+        };
+
+        // Tilstand (State)
+        let state = {
+            protons: 0,
+            neutrons: 0,
+            electrons: 0
+        };
+
+        // DOM Elementer
+        const canvasContainer = document.getElementById('canvas-container');
+        const nucleusEl = document.getElementById('nucleus');
+        const shellsContainer = document.getElementById('shells-container');
+        const emptyStateText = document.getElementById('empty-state-text');
+
+        const countP = document.getElementById('count-p');
+        const countN = document.getElementById('count-n');
+        const countE = document.getElementById('count-e');
+
+        const resultPanel = document.getElementById('result-panel');
+        const errorPanel = document.getElementById('error-panel');
+        const elementNameEl = document.getElementById('element-name');
+        const resultAtomicNumberEl = document.getElementById('result-atomic-number');
+        const resultMassEl = document.getElementById('result-mass');
+        const resultChargeEl = document.getElementById('result-charge');
+        const resultMessageEl = document.getElementById('result-message');
+        const isotopeInfoEl = document.getElementById('isotope-info');
+        const errorMessageEl = document.getElementById('error-message');
+
+        // Initialisering av Drag and Drop (Desktop)
+        document.querySelectorAll('.menu-particle').forEach(el => {
+            el.addEventListener('dragstart', (e) => {
+                // currentTarget, ikke target: drar man i elektronets «-»-tegn, er target <span>-en,
+                // som ikke har data-type, og slippet ble stille ignorert.
+                e.dataTransfer.setData('particleType', e.currentTarget.dataset.type);
+                e.currentTarget.style.opacity = '0.5';
+            });
+            el.addEventListener('dragend', (e) => {
+                e.currentTarget.style.opacity = '1';
+            });
+        });
+
+        canvasContainer.addEventListener('dragover', (e) => {
+            e.preventDefault(); // Nødvendig for å tillate drop
+            canvasContainer.classList.add('drag-over');
+        });
+
+        canvasContainer.addEventListener('dragleave', () => {
+            canvasContainer.classList.remove('drag-over');
+        });
+
+        canvasContainer.addEventListener('drop', (e) => {
+            e.preventDefault();
+            canvasContainer.classList.remove('drag-over');
+            const type = e.dataTransfer.getData('particleType');
+            if(type) {
+                addParticle(type);
+            }
+        });
+
+        // Håndtering av Tastatur (Tilgjengelighet)
+        function handleKey(event, type) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                addParticle(type);
+            }
+        }
+
+        // Kjernefunksjoner
+        function addParticle(type) {
+            if (type === 'proton') state.protons++;
+            else if (type === 'neutron') state.neutrons++;
+            else if (type === 'electron') state.electrons++;
+
+            hidePanels(); // Skjul sjekk-resultat hvis atomet endres
+            updateUI();
+        }
+
+        function removeParticle(type) {
+            if (type === 'proton' && state.protons > 0) state.protons--;
+            else if (type === 'neutron' && state.neutrons > 0) state.neutrons--;
+            else if (type === 'electron' && state.electrons > 0) state.electrons--;
+
+            hidePanels(); // Skjul sjekk-resultat hvis atomet endres
+            updateUI();
+        }
+
+        function resetAtom() {
+            state = { protons: 0, neutrons: 0, electrons: 0 };
+            hidePanels();
+            updateUI();
+        }
+
+        function hidePanels() {
+            resultPanel.classList.add('hidden');
+            resultPanel.classList.remove('flex');
+            errorPanel.classList.add('hidden');
+        }
+
+        function checkAtom() {
+            hidePanels();
+
+            // Validering
+            if (state.protons === 0) {
+                showError("Et atom må ha minst ett proton for å være et grunnstoff.");
+                return;
+            }
+            if (state.protons > 20) {
+                showError("Denne simuleringen støtter bare de 20 første grunnstoffene (opptil Kalsium). Prøv med færre protoner.");
+                return;
+            }
+
+            // Beregninger
+            const elementIndex = state.protons - 1;
+            const elementName = elementsData[elementIndex];
+            const atomicNumber = state.protons;
+            const massNumber = state.protons + state.neutrons;
+            const charge = state.protons - state.electrons;
+
+            // Oppdater UI
+            elementNameEl.textContent = elementName;
+            resultAtomicNumberEl.textContent = atomicNumber;
+            resultMassEl.textContent = massNumber;
+
+            // Formatere ladning
+            let chargeStr = "0";
+            if (charge > 0) chargeStr = "+" + charge;
+            else if (charge < 0) chargeStr = charge;
+            resultChargeEl.textContent = chargeStr;
+
+            // Sett statusmelding (Ione vs Nøytralt vs Isotop forklaring kan forenkles)
+            if (charge === 0) {
+                resultMessageEl.textContent = "Dette er et nøytralt atom.";
+                resultChargeEl.classList.remove('text-red-700', 'text-blue-700');
+                resultChargeEl.classList.add('text-green-700');
+            } else if (charge > 0) {
+                resultMessageEl.textContent = "Dette er et positivt ion (kation).";
+                resultChargeEl.classList.remove('text-green-700', 'text-blue-700');
+                resultChargeEl.classList.add('text-red-700');
+            } else {
+                resultMessageEl.textContent = "Dette er et negativt ion (anion).";
+                resultChargeEl.classList.remove('text-green-700', 'text-red-700');
+                resultChargeEl.classList.add('text-blue-700');
+            }
+
+            // Isotop-fakta
+            let isotopeText = "";
+            const isoInfo = isotopeData[atomicNumber];
+            if (isoInfo) {
+                const isStable = isoInfo.stable.includes(massNumber);
+                const isCommon = (massNumber === isoInfo.mostCommon);
+
+                if (isStable) {
+                    isotopeText = "Dette er en stabil isotop. ";
+                } else {
+                    // Ikke «radioaktiv isotop» alene: mange kombinasjoner (f.eks. helium uten
+                    // nøytroner) finnes ikke som atomkjerne i det hele tatt.
+                    isotopeText = "Denne kjernen er ikke stabil: den er radioaktiv, eller den henger ikke sammen i det hele tatt. ";
+                }
+
+                if (isCommon) {
+                    isotopeText += "Det er den vanligste formen i naturen.";
+                } else {
+                    isotopeText += "Det er ikke den vanligste formen i naturen.";
+                }
+            } else {
+                isotopeText = "Ingen isotopdata tilgjengelig for dette grunnstoffet.";
+            }
+            isotopeInfoEl.textContent = isotopeText;
+
+            // Vis panelet
+            resultPanel.classList.remove('hidden');
+            resultPanel.classList.add('flex');
+        }
+
+        function showError(msg) {
+            errorMessageEl.textContent = msg;
+            errorPanel.classList.remove('hidden');
+        }
+
+        // Render-funksjon som oppdaterer den visuelle modellen
+        function updateUI() {
+            // Skjul tekst hvis atom ikke er tomt
+            const totalParticles = state.protons + state.neutrons + state.electrons;
+            if (totalParticles > 0) {
+                emptyStateText.classList.add('hidden');
+            } else {
+                emptyStateText.classList.remove('hidden');
+            }
+
+            // Oppdater tellere i menyen
+            countP.textContent = state.protons;
+            countN.textContent = state.neutrons;
+            countE.textContent = state.electrons;
+
+            // Oppdater kjerne (Protoner + Nøytroner)
+            renderNucleus();
+
+            // Oppdater skall (Elektroner)
+            renderShells();
+        }
+
+        function renderNucleus() {
+            nucleusEl.innerHTML = '';
+
+            // Lag en array for å blande protoner og nøytroner visuelt i kjernen
+            let coreParticles = [];
+            for (let i=0; i<state.protons; i++) coreParticles.push('proton');
+            for (let i=0; i<state.neutrons; i++) coreParticles.push('neutron');
+
+            // Simpel "blanding" for en mer tilfeldig kjerne
+            coreParticles.sort(() => Math.random() - 0.5);
+
+            const c = 6.5; // Skaleringsfaktor (avstand mellom nukleonene i spiralen)
+
+            coreParticles.forEach((type, i) => {
+                const el = document.createElement('div');
+                el.className = `particle core core-wobble ${type}`;
+
+                if (type === 'proton') {
+                    const sign = document.createElement('span');
+                    sign.className = 'proton-sign';
+                    sign.textContent = '+';
+                    el.appendChild(sign);
+                }
+
+                // Phyllotaxis (solsikkespiral) for tett og sfærisk pakking
+                const r = c * Math.sqrt(i);
+                const theta = i * 137.5 * (Math.PI / 180); // 137.5 grader i radianer
+                const x = r * Math.cos(theta);
+                const y = r * Math.sin(theta);
+
+                // Sentrerer hver partikkel basert på containerens mittpunkt (0,0 siden width/height er 0)
+                // -9px kompenserer for at partikkelen er 18x18 px.
+                el.style.left = `${x - 9}px`;
+                el.style.top = `${y - 9}px`;
+
+                // Gjør partikkelen klikkbar for fjerning
+                el.onclick = () => removeParticle(type);
+                el.title = type === 'proton' ? "Fjern proton" : "Fjern nøytron";
+
+                nucleusEl.appendChild(el);
+            });
+        }
+
+        function renderShells() {
+            shellsContainer.innerHTML = '';
+            let remainingElectrons = state.electrons;
+            let currentShell = 0;
+
+            while (remainingElectrons > 0 && currentShell < shellCapacities.length) {
+                const electronsInThisShell = Math.min(remainingElectrons, shellCapacities[currentShell]);
+                createShell(currentShell, electronsInThisShell);
+
+                remainingElectrons -= electronsInThisShell;
+                currentShell++;
+            }
+
+            // Ekstra skall hvis man legger til mer enn 20 elektroner, faller tilbake til 18 kapasitet
+            while(remainingElectrons > 0) {
+                const electronsInThisShell = Math.min(remainingElectrons, 18);
+                createShell(currentShell, electronsInThisShell);
+                remainingElectrons -= electronsInThisShell;
+                currentShell++;
+            }
+        }
+
+        function createShell(shellIndex, numElectrons) {
+            // Beregn radius basert på array, øk gradvis for skall over index 3
+            const radius = shellRadii[shellIndex] || (shellRadii[shellRadii.length-1] + (shellIndex - 3) * 50);
+            const animClass = shellAnimationClasses[shellIndex % shellAnimationClasses.length];
+
+            // Selve ringen
+            const shellWrapper = document.createElement('div');
+            shellWrapper.className = `shell ${animClass}`;
+            shellWrapper.style.width = `${radius * 2}px`;
+            shellWrapper.style.height = `${radius * 2}px`;
+
+            // Plasser elektroner på ringen
+            for (let i = 0; i < numElectrons; i++) {
+                const angle = (360 / numElectrons) * i;
+
+                const electron = document.createElement('div');
+                electron.className = 'particle electron shell-electron';
+
+                const sign = document.createElement('span');
+                sign.className = 'electron-sign';
+                sign.textContent = '-';
+                electron.appendChild(sign);
+
+                // Posisjoner langs sirkelen ved bruk av CSS transform
+                electron.style.transform = `rotate(${angle}deg) translate(${radius}px) rotate(-${angle}deg)`;
+
+                // Gjør elektronet klikkbart for fjerning
+                electron.onclick = () => removeParticle('electron');
+                electron.title = "Fjern elektron";
+
+                shellWrapper.appendChild(electron);
+            }
+
+            shellsContainer.appendChild(shellWrapper);
+        }
+
+        // Initial render for å sikre riktig tilstand ved oppstart
+        updateUI();
+
+    </script>
+</body>
+</html>

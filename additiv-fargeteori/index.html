@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+  <title>Additiv fargeteori — Skolesim.no</title>
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/analytics.js"></script>
+  <script>MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };</script>
+  <script id="mathjax-js" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+  <script id="i18n-dict" type="application/json">
+  {
+    "nav-alle-sim": {"no": "Alle simuleringer", "en": "All simulations"},
+    "nav-fagoversikt": {"no": "Fagoversikt", "en": "Subjects"},
+    "nav-om-meg": {"no": "Om meg", "en": "About"},
+    "footer-copyright": {"no": "Copyright 2026 – Skolesim", "en": "Copyright 2026 – Skolesim"},
+    "footer-privacy": {"no": "Personvernerklæring", "en": "Privacy policy"},
+    "theme-toggle-aria": {"no": "Bytt fargetema", "en": "Toggle color theme"},
+    "sim-warning-text": {"no": "Simuleringene på denne siden er KI-genererte, så dobbeltsjekk at de fungerer som de skal før du bruker dem i undervisningen.", "en": "The simulations on this page are AI-generated, so double-check that they work as intended before using them in teaching."},
+    "footer-contact-heading": {"no": "Lære med KI", "en": "Learning with AI"},
+    "footer-contact-p1": {"no": "Denne siden samler nyttige interaktive simuleringer laget med KI. Har du laget en simulering, må du gjerne ", "en": "This site collects useful interactive simulations made with AI. If you've made one, feel free to "},
+    "footer-contact-link1": {"no": "sende den til meg", "en": "send it to me"},
+    "footer-contact-p2": {"no": ", eller les mer på ", "en": ", or read more on "},
+    "footer-contact-link2": {"no": "min blogg om å lære med KI", "en": "my blog about learning with AI"},
+    "card-forklaring-label": {"no": "Forklaring", "en": "Explanation"},
+    "card-utforskning-label": {"no": "Forslag til utforskning", "en": "Ideas to explore"},
+    "card-lignende-label": {"no": "Lignende simuleringer", "en": "Similar simulations"},
+    "card-empty-label": {"no": "Kommer snart", "en": "Coming soon"},
+    "card-utforskning-empty": {"no": "Ingen forslag til utforskning er lagt til for denne simuleringen ennå.", "en": "No exploration suggestions have been added for this simulation yet."},
+    "card-lignende-empty": {"no": "Fant ingen lignende simuleringer ennå.", "en": "No similar simulations found yet."},
+    "sim-modal-close-aria": {"no": "Lukk", "en": "Close"}
+  }
+  </script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wide">
+      <p class="site-title"><a href="/">Skolesim</a></p>
+      <div class="header-right">
+        <nav>
+          <ul class="site-nav">
+            <li><a href="/alle-simuleringer/" data-i18n="nav-alle-sim">Alle simuleringer</a></li>
+            <li><a href="/#fagoversikt" data-i18n="nav-fagoversikt">Fagoversikt</a></li>
+            <li><a href="#" data-i18n="nav-om-meg">Om meg</a></li>
+          </ul>
+        </nav>
+        <div class="nav-controls">
+          <button class="theme-toggle" type="button" data-i18n-attr="aria-label:theme-toggle-aria" aria-label="Bytt fargetema" aria-pressed="false">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+          </button>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn" data-lang="no">NO</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wide">
+    <div class="sim-content-width" style="--sim-max-width:1100px">
+      <div class="post-badges"><a class="badge badge-subject" href="/alle-simuleringer/?fag=fysikk-1">Fysikk 1</a><a class="badge badge-topic" href="/alle-simuleringer/?tema=lys-og-farger">Lys og farger</a></div>
+      <h1>Additiv fargeteori</h1>
+      <div class="sim-warning">
+        <p><strong>❗ NB.</strong> <span data-i18n="sim-warning-text">Simuleringene på denne siden er KI-genererte, så dobbeltsjekk at de fungerer som de skal før du bruker dem i undervisningen.</span></p>
+      </div>
+      <p class="wp-block-paragraph">Innsendt av Ole Henrik Ishoel.</p>
+      <div class="wp-embed">
+<style>
+@scope (.wp-embed) {
+        /* Konvertert til raft-paletten (skolesim.no). Den sorte scenen og lysfargene
+           (og RGB-/kelvin-sliderne som viser dem) er beholdt som objekt-/datafarger. */
+        :scope {
+            --raft-bg: #EBE8E6;
+            --raft-panel: #FFFFFF;
+            --raft-inset: #F1EEEC;
+            --raft-fg: #1D1F25;
+            --raft-muted: #7A6860;
+            --raft-accent: #C26148;
+            --raft-accent-hover: #AC5039;
+            --raft-hairline: #D5CFC9;
+            --font-sans: "Readex Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+            display: block;
+            background-color: var(--raft-bg);
+            color: var(--raft-fg);
+            font-family: var(--font-sans);
+            font-variant-numeric: tabular-nums;
+            line-height: 1.6;
+            padding: 8px 0 20px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1, h2, h3, h4, p, label {
+            margin: 0;
+        }
+
+        .ft-app {
+            background: var(--raft-inset);
+            border: 1px solid var(--raft-hairline);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        /* 1. Topplinje */
+        .app-header {
+            background-color: var(--raft-panel);
+            border-bottom: 1px solid var(--raft-hairline);
+            padding: 0.75rem 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .brand-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 3px;
+            background-color: #000000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .brand-name {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--raft-fg);
+            line-height: 1.25;
+        }
+
+        .brand-title p:not(.brand-name) {
+            font-size: 0.75rem;
+            color: var(--raft-muted);
+        }
+
+        .header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .ctl-btn, .toggle-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.45rem 0.8rem;
+            border-radius: 3px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            font-family: var(--font-sans);
+            background-color: var(--raft-panel);
+            color: var(--raft-fg);
+            border: 1px solid var(--raft-hairline);
+            cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+            user-select: none;
+        }
+
+        .ctl-btn:hover, .toggle-label:hover {
+            background-color: var(--raft-inset);
+            border-color: #A2948B;
+        }
+
+        .ctl-btn:active {
+            transform: translateY(1px);
+        }
+
+        .toggle-label input[type="checkbox"] {
+            accent-color: var(--raft-accent);
+            width: 14px;
+            height: 14px;
+            cursor: pointer;
+        }
+
+        .ctl-btn-reset:hover {
+            border-color: #E3C4B9;
+            background-color: #F6EAE6;
+            color: var(--raft-accent-hover);
+        }
+
+        .ctl-btn-primary {
+            background-color: var(--raft-accent);
+            border-color: var(--raft-accent);
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+
+        .ctl-btn-primary:hover {
+            background-color: var(--raft-accent-hover);
+            border-color: var(--raft-accent-hover);
+        }
+
+        /* 2. Hovedområde: scene + kontrollpanel */
+        .simulator-workspace {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 460px;
+            min-height: 640px;
+        }
+
+        @media (max-width: 1060px) {
+            .simulator-workspace {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        /* Den sorte scenen (objektfarge) */
+        .stage-container {
+            position: relative;
+            background-color: #000000;
+            min-height: 460px;
+            border-right: 1px solid var(--raft-hairline);
+            overflow: hidden;
+            user-select: none;
+        }
+
+        @media (max-width: 1060px) {
+            .stage-container {
+                border-right: none;
+                border-bottom: 1px solid var(--raft-hairline);
+                height: 55vh;
+                min-height: 360px;
+                max-height: 560px;
+            }
+        }
+
+        #stageCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: grab;
+            touch-action: none;
+        }
+
+        #stageCanvas.is-dragging {
+            cursor: grabbing;
+        }
+
+        /* Fargeinspektør og hint ligger oppå scenen */
+        .color-inspector {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            right: 14px;
+            width: fit-content;
+            pointer-events: none;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: rgba(241, 238, 236, 0.94);
+            border: 1px solid var(--raft-hairline);
+            border-radius: 8px;
+            padding: 0.45rem 0.75rem;
+            font-size: 0.78rem;
+        }
+
+        .inspector-label {
+            color: var(--raft-muted);
+        }
+
+        .inspector-swatch {
+            width: 16px;
+            height: 16px;
+            border-radius: 3px;
+            border: 1px solid #A2948B;
+            background-color: #000000;
+            flex-shrink: 0;
+        }
+
+        .inspector-rgb {
+            color: var(--raft-fg);
+            font-weight: 600;
+        }
+
+        .inspector-hex {
+            color: var(--raft-muted);
+        }
+
+        .inspector-sep {
+            color: var(--raft-hairline);
+        }
+
+        .inspector-name {
+            font-weight: 600;
+            color: var(--raft-accent);
+        }
+
+        .stage-hint {
+            position: absolute;
+            bottom: 14px;
+            left: 14px;
+            right: 14px;
+            width: fit-content;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: rgba(241, 238, 236, 0.9);
+            border: 1px solid var(--raft-hairline);
+            border-radius: 8px;
+            padding: 0.38rem 0.7rem;
+            font-size: 0.72rem;
+            color: var(--raft-muted);
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--raft-accent);
+            flex-shrink: 0;
+        }
+
+        /* Kontrollpanel med tre følgespotter */
+        .controls-panel {
+            background-color: var(--raft-inset);
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            overflow-y: auto;
+            max-height: 82vh;
+        }
+
+        @media (max-width: 1060px) {
+            .controls-panel {
+                max-height: none;
+            }
+        }
+
+        .spot-card {
+            background-color: var(--raft-panel);
+            border: 1px solid var(--raft-hairline);
+            border-radius: 8px;
+            padding: 0.9rem 1rem;
+            transition: opacity 0.2s ease, border-color 0.2s ease;
+        }
+
+        .spot-card.is-off {
+            opacity: 0.65;
+        }
+
+        .spot-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding-bottom: 0.65rem;
+            margin-bottom: 0.75rem;
+            border-bottom: 1px solid var(--raft-hairline);
+        }
+
+        .spot-title-group {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            min-width: 0;
+        }
+
+        /* Lampens egen farge og glød (objektfarge, settes fra JS) */
+        .spot-indicator {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 1px solid #A2948B;
+            flex-shrink: 0;
+        }
+
+        .spot-title-group h2 {
+            font-size: 0.92rem;
+            font-weight: 600;
+            line-height: 1.3;
+            color: var(--raft-fg);
+            white-space: nowrap;
+        }
+
+        .spot-rgb-badge {
+            font-size: 0.7rem;
+            color: var(--raft-muted);
+            background-color: var(--raft-inset);
+            border: 1px solid var(--raft-hairline);
+            padding: 0.15rem 0.45rem;
+            border-radius: 3px;
+            white-space: nowrap;
+        }
+
+        .power-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.28rem 0.65rem;
+            border-radius: 3px;
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--raft-hairline);
+            background-color: var(--raft-inset);
+            color: var(--raft-muted);
+            transition: all 0.15s ease;
+            flex-shrink: 0;
+        }
+
+        .power-btn.is-on {
+            background-color: #F6EAE6;
+            border-color: #E3C4B9;
+            color: var(--raft-accent-hover);
+        }
+
+        .power-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: #A2948B;
+        }
+
+        .power-btn.is-on .power-dot {
+            background-color: var(--raft-accent);
+        }
+
+        .controls-grid-2 {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 0.7rem;
+        }
+
+        .slider-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.72rem;
+        }
+
+        .slider-label {
+            color: var(--raft-muted);
+            font-weight: 500;
+        }
+
+        .slider-value {
+            color: var(--raft-fg);
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            background: #DCD6D2;
+            border-radius: 999px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--raft-accent);
+            border: 2px solid #FFFFFF;
+            cursor: grab;
+            transition: transform 0.1s ease;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--raft-accent);
+            border: 2px solid #FFFFFF;
+            cursor: grab;
+        }
+
+        /* Fargeskala-sliderne viser selve lyset (datafarger) — hvit tommel så den synes på fargen */
+        input[type="range"].slider-kelvin,
+        input[type="range"].slider-r,
+        input[type="range"].slider-g,
+        input[type="range"].slider-b {
+            outline: 1px solid var(--raft-hairline);
+        }
+
+        input[type="range"].slider-kelvin::-webkit-slider-thumb,
+        input[type="range"].slider-r::-webkit-slider-thumb,
+        input[type="range"].slider-g::-webkit-slider-thumb,
+        input[type="range"].slider-b::-webkit-slider-thumb {
+            background: #FFFFFF;
+            border-color: var(--raft-fg);
+        }
+
+        input[type="range"].slider-kelvin {
+            background: linear-gradient(90deg, #ff9329 0%, #fff4e4 55%, #b5d3ff 100%);
+        }
+
+        input[type="range"].slider-r {
+            background: linear-gradient(90deg, #000000 0%, #ff0000 100%);
+        }
+
+        input[type="range"].slider-g {
+            background: linear-gradient(90deg, #000000 0%, #00ff00 100%);
+        }
+
+        input[type="range"].slider-b {
+            background: linear-gradient(90deg, #000000 0%, #0000ff 100%);
+        }
+
+        .rgb-section {
+            padding-top: 0.65rem;
+            border-top: 1px solid var(--raft-hairline);
+        }
+
+        .rgb-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .rgb-title {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--raft-muted);
+        }
+
+        .preset-buttons {
+            display: flex;
+            gap: 0.35rem;
+        }
+
+        .preset-btn {
+            padding: 0.18rem 0.5rem;
+            border-radius: 3px;
+            font-family: var(--font-sans);
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: opacity 0.15s ease;
+        }
+
+        .preset-btn:hover {
+            opacity: 0.8;
+        }
+
+        /* Rød/grønn/blå-knappene beholder fargen sin (de betyr fargen) */
+        .preset-r {
+            background-color: rgba(220, 38, 38, 0.10);
+            color: #b91c1c;
+            border-color: rgba(220, 38, 38, 0.35);
+        }
+
+        .preset-g {
+            background-color: rgba(22, 163, 74, 0.10);
+            color: #15803d;
+            border-color: rgba(22, 163, 74, 0.35);
+        }
+
+        .preset-b {
+            background-color: rgba(37, 99, 235, 0.10);
+            color: #1d4ed8;
+            border-color: rgba(37, 99, 235, 0.35);
+        }
+
+        .rgb-channels {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .rgb-row {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .channel-tag {
+            width: 14px;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+
+        .tag-r { color: #b91c1c; }
+        .tag-g { color: #15803d; }
+        .tag-b { color: #1d4ed8; }
+
+        .channel-val {
+            width: 28px;
+            text-align: right;
+            font-size: 0.72rem;
+            color: var(--raft-fg);
+        }
+
+        /* Toast-varsling */
+        .toast {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            z-index: 50;
+            background-color: var(--raft-panel);
+            border: 1px solid var(--raft-hairline);
+            color: var(--raft-fg);
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 0.65rem 1rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .toast.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .toast-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--raft-accent);
+        }
+}
+</style>
+
+<div class="ft-app">
+    <header class="app-header">
+        <div class="brand">
+            <div class="brand-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2">
+                    <circle cx="12" cy="8.5" r="5" stroke="#f87171"></circle>
+                    <circle cx="9" cy="14" r="5" stroke="#4ade80"></circle>
+                    <circle cx="15" cy="14" r="5" stroke="#60a5fa"></circle>
+                </svg>
+            </div>
+            <div class="brand-title">
+                <p class="brand-name">Additiv fargeteori – følgespot-simulering</p>
+                <p>Interaktivt lysbord for blanding av rødt, grønt og blått scenelys</p>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <label class="toggle-label" title="Vis eller skjul sentermarkører på lyskjeglene">
+                <input type="checkbox" id="showCrosshairsCheckbox" checked="">
+                <span>Vis sentermarkører</span>
+            </label>
+
+            <button type="button" id="resetBtn" class="ctl-btn ctl-btn-reset" title="Tilbakestill til tre overlappende spotter i Rød, Grønn og Blå">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                </svg>
+                <span>Nullstill</span>
+            </button>
+
+            <button type="button" id="downloadPngBtn" class="ctl-btn" title="Last ned et rent PNG-bilde av den sorte skjermen og lyskjeglene">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                    <circle cx="12" cy="13" r="3"></circle>
+                </svg>
+                <span>Last ned bilde (PNG)</span>
+            </button>
+
+            <button type="button" id="downloadHtmlBtn" class="ctl-btn ctl-btn-primary" title="Last ned simuleringen som en frittstående HTML-fil">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                </svg>
+                <span>Last ned HTML</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         2. HOVEDOMRÅDE (SORT SKJERM + KONTROLLPANEL)
+         ===================================================================== -->
+    <main class="simulator-workspace">
+        <!-- Venstre: Sort skjerm med additive lyskjegler -->
+        <section class="stage-container" id="stageContainer" aria-label="Sort projeksjonsskjerm for lysblanding">
+            <canvas id="stageCanvas" style="cursor: crosshair;"></canvas>
+
+            <!-- Fargeinspektør -->
+            <div class="color-inspector" aria-live="polite">
+                <span class="inspector-label">Fargeinspektør:</span>
+                <span class="inspector-swatch" id="inspectorSwatch" style="background-color: rgb(0, 0, 0);"></span>
+                <span class="inspector-rgb" id="inspectorRgb">RGB(0, 0, 0)</span>
+                <span class="inspector-hex" id="inspectorHex">#000000</span>
+                <span class="inspector-sep">|</span>
+                <span class="inspector-name" id="inspectorName">Sort</span>
+            </div>
+
+            <!-- Hint -->
+            <div class="stage-hint">
+                <span class="pulse-dot"></span>
+                <span>Klikk og dra i lyskjeglene på skjermen for å styre retningen</span>
+            </div>
+        </section>
+
+        <!-- Høyre: Kontrollpanel med tre uavhengige følgespot-kanaler -->
+        <aside class="controls-panel" id="controlsContainer" aria-label="Kontrollpanel for tre følgespotter"></aside>
+    </main>
+</div>
+
+    <!-- Toast-melding for tilbakemelding ved nedlasting / nullstilling -->
+    <div class="toast" id="toastNotification" role="status" aria-live="polite">
+        <span class="toast-dot"></span>
+        <span id="toastText">Tilbakestilt til standard RGB-oppsett</span>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // Standardoppsett: Tre overlappende spotter i Rød, Grønn og Blå
+            const DEFAULT_SPOTS = [
+                {
+                    id: 1,
+                    name: 'Spot 1',
+                    on: true,
+                    x: 50,
+                    y: 38,
+                    size: 26,
+                    focus: 88,
+                    dimmer: 100,
+                    r: 255,
+                    g: 0,
+                    b: 0,
+                    kelvin: 6500
+                },
+                {
+                    id: 2,
+                    name: 'Spot 2',
+                    on: true,
+                    x: 41,
+                    y: 59,
+                    size: 26,
+                    focus: 88,
+                    dimmer: 100,
+                    r: 0,
+                    g: 255,
+                    b: 0,
+                    kelvin: 6500
+                },
+                {
+                    id: 3,
+                    name: 'Spot 3',
+                    on: true,
+                    x: 59,
+                    y: 59,
+                    size: 26,
+                    focus: 88,
+                    dimmer: 100,
+                    r: 0,
+                    g: 0,
+                    b: 255,
+                    kelvin: 6500
+                }
+            ];
+
+            const state = {
+                spots: JSON.parse(JSON.stringify(DEFAULT_SPOTS)),
+                showCrosshairs: true,
+                draggingSpotId: null,
+                hoveredSpotId: null,
+                pointerPos: { x: null, y: null }
+            };
+
+            // DOM-elementer
+            const stageContainer = document.getElementById('stageContainer');
+            const canvas = document.getElementById('stageCanvas');
+            const ctx = canvas.getContext('2d', { willReadFrequently: true });
+            const controlsContainer = document.getElementById('controlsContainer');
+
+            const inspectorSwatch = document.getElementById('inspectorSwatch');
+            const inspectorRgb = document.getElementById('inspectorRgb');
+            const inspectorHex = document.getElementById('inspectorHex');
+            const inspectorName = document.getElementById('inspectorName');
+
+            const showCrosshairsCheckbox = document.getElementById('showCrosshairsCheckbox');
+            const resetBtn = document.getElementById('resetBtn');
+            const downloadPngBtn = document.getElementById('downloadPngBtn');
+            const downloadHtmlBtn = document.getElementById('downloadHtmlBtn');
+
+            const toastEl = document.getElementById('toastNotification');
+            const toastTextEl = document.getElementById('toastText');
+            let toastTimer = null;
+
+            function showToast(text) {
+                toastTextEl.textContent = text;
+                toastEl.classList.add('visible');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastEl.classList.remove('visible');
+                }, 2600);
+            }
+
+            // =========================================================================
+            // FARGETEMPERATUR (KELVIN) TIL RGB-MULTIPLIKATOR
+            // =========================================================================
+            function kelvinToMultiplier(kelvin) {
+                if (kelvin === 6500) {
+                    return { r: 1, g: 1, b: 1 };
+                }
+
+                function rawKelvinRgb(k) {
+                    const temp = k / 100;
+                    let r, g, b;
+
+                    if (temp <= 66) {
+                        r = 255;
+                        g = 99.4708025861 * Math.log(temp) - 161.1195681661;
+                        if (temp <= 19) {
+                            b = 0;
+                        } else {
+                            b = 138.5177312231 * Math.log(temp - 10) - 305.0447927307;
+                        }
+                    } else {
+                        r = 329.698727446 * Math.pow(temp - 60, -0.1332047592);
+                        g = 288.1221695283 * Math.pow(temp - 60, -0.0755148492);
+                        b = 255;
+                    }
+
+                    return {
+                        r: Math.max(0, Math.min(255, r)),
+                        g: Math.max(0, Math.min(255, g)),
+                        b: Math.max(0, Math.min(255, b))
+                    };
+                }
+
+                const ref = rawKelvinRgb(6500);
+                const cur = rawKelvinRgb(kelvin);
+
+                const mr = cur.r / ref.r;
+                const mg = cur.g / ref.g;
+                const mb = cur.b / ref.b;
+                const maxVal = Math.max(mr, mg, mb, 0.001);
+
+                return {
+                    r: mr / maxVal,
+                    g: mg / maxVal,
+                    b: mb / maxVal
+                };
+            }
+
+            function getEffectiveSpotRgb(spot) {
+                const dim = spot.dimmer / 100;
+                const kMult = kelvinToMultiplier(spot.kelvin);
+                return {
+                    r: Math.round(Math.min(255, spot.r * dim * kMult.r)),
+                    g: Math.round(Math.min(255, spot.g * dim * kMult.g)),
+                    b: Math.round(Math.min(255, spot.b * dim * kMult.b))
+                };
+            }
+
+            // =========================================================================
+            // NORSK FARGEKLASSIFISERING FOR FARGEINSPEKTØR
+            // =========================================================================
+            function classifyRgbColor(r, g, b) {
+                const max = Math.max(r, g, b);
+                const min = Math.min(r, g, b);
+                const delta = max - min;
+
+                if (max < 18) return 'Sort';
+
+                const sat = max === 0 ? 0 : delta / max;
+
+                if (sat < 0.16) {
+                    if (max > 235) return 'Hvit';
+                    if (max > 145) return 'Lys grå';
+                    return 'Mørk grå';
+                }
+
+                let hue = 0;
+                if (delta !== 0) {
+                    if (max === r) {
+                        hue = ((g - b) / delta) % 6;
+                    } else if (max === g) {
+                        hue = (b - r) / delta + 2;
+                    } else {
+                        hue = (r - g) / delta + 4;
+                    }
+                    hue = Math.round(hue * 60);
+                    if (hue < 0) hue += 360;
+                }
+
+                let baseName = '';
+                if (hue >= 345 || hue < 15) baseName = 'Rød';
+                else if (hue >= 15 && hue < 42) baseName = 'Oransje';
+                else if (hue >= 42 && hue < 72) baseName = 'Gul';
+                else if (hue >= 72 && hue < 155) baseName = 'Grønn';
+                else if (hue >= 155 && hue < 198) baseName = 'Cyan';
+                else if (hue >= 198 && hue < 265) baseName = 'Blå';
+                else if (hue >= 265 && hue < 292) baseName = 'Fiolett';
+                else if (hue >= 292 && hue < 328) baseName = 'Magenta';
+                else baseName = 'Rosa';
+
+                if (sat < 0.45 && max > 180) {
+                    return 'Pastell ' + baseName.toLowerCase();
+                }
+                if (max < 115) {
+                    return 'Mørk ' + baseName.toLowerCase();
+                }
+                return baseName;
+            }
+
+            // =========================================================================
+            // CANVAS-STØRRELSE OG TEGNING
+            // =========================================================================
+            function resizeCanvas() {
+                const width = stageContainer.clientWidth;
+                const height = stageContainer.clientHeight;
+                const dpr = window.devicePixelRatio || 1;
+
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                renderStage();
+            }
+
+            function getSpotCanvasCoords(spot, width, height) {
+                const minDim = Math.min(width, height);
+                return {
+                    px: (spot.x / 100) * width,
+                    py: (spot.y / 100) * height,
+                    radiusPx: (spot.size / 100) * minDim
+                };
+            }
+
+            function drawBeamsToContext(targetCtx, width, height) {
+                // Sort skjermbakgrunn
+                targetCtx.globalCompositeOperation = 'source-over';
+                targetCtx.fillStyle = '#000000';
+                targetCtx.fillRect(0, 0, width, height);
+
+                // Ekte additiv fargeblanding
+                targetCtx.globalCompositeOperation = 'lighter';
+
+                state.spots.forEach(spot => {
+                    if (!spot.on || spot.dimmer <= 0) return;
+
+                    const { px, py, radiusPx } = getSpotCanvasCoords(spot, width, height);
+                    if (radiusPx <= 1) return;
+
+                    const { r, g, b } = getEffectiveSpotRgb(spot);
+                    if (r === 0 && g === 0 && b === 0) return;
+
+                    // Fokus styrer hvor skarp kanten på lyskjeglen er
+                    const innerStop = 0.05 + (spot.focus / 100) * 0.91;
+                    const midStop = innerStop + (1 - innerStop) * 0.5;
+
+                    const gradient = targetCtx.createRadialGradient(px, py, 0, px, py, radiusPx);
+                    gradient.addColorStop(0, `rgba(${r}, ${g}, ${b}, 1)`);
+                    gradient.addColorStop(innerStop, `rgba(${r}, ${g}, ${b}, 1)`);
+                    gradient.addColorStop(midStop, `rgba(${r}, ${g}, ${b}, 0.42)`);
+                    gradient.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+
+                    targetCtx.fillStyle = gradient;
+                    targetCtx.beginPath();
+                    targetCtx.arc(px, py, radiusPx, 0, Math.PI * 2);
+                    targetCtx.fill();
+                });
+            }
+
+            function renderStage() {
+                const width = stageContainer.clientWidth;
+                const height = stageContainer.clientHeight;
+                if (width <= 0 || height <= 0) return;
+
+                drawBeamsToContext(ctx, width, height);
+
+                // Oppdater fargeinspektøren før sentermarkører tegnes
+                updateColorInspector();
+
+                // Tegn sentermarkører (trådkors) hvis aktivert
+                if (state.showCrosshairs) {
+                    ctx.globalCompositeOperation = 'source-over';
+                    state.spots.forEach(spot => {
+                        if (!spot.on) return;
+                        const { px, py } = getSpotCanvasCoords(spot, width, height);
+                        const isActive = state.draggingSpotId === spot.id || state.hoveredSpotId === spot.id;
+
+                        ctx.save();
+                        ctx.beginPath();
+                        ctx.arc(px, py, isActive ? 13 : 10, 0, Math.PI * 2);
+                        ctx.strokeStyle = 'rgba(0, 0, 0, 0.78)';
+                        ctx.lineWidth = 3;
+                        ctx.stroke();
+
+                        ctx.beginPath();
+                        ctx.arc(px, py, isActive ? 13 : 10, 0, Math.PI * 2);
+                        ctx.strokeStyle = isActive ? '#C26148' : 'rgba(255, 255, 255, 0.88)';
+                        ctx.lineWidth = 1.5;
+                        ctx.stroke();
+
+                        ctx.beginPath();
+                        ctx.moveTo(px - 15, py);
+                        ctx.lineTo(px + 15, py);
+                        ctx.moveTo(px, py - 15);
+                        ctx.lineTo(px, py + 15);
+                        ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+
+                        ctx.font = '600 11px "Readex Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+                        ctx.fillStyle = 'rgba(29, 31, 37, 0.85)';
+                        ctx.fillRect(px + 12, py - 19, 44, 16);
+                        ctx.fillStyle = '#FDFDFD';
+                        ctx.fillText(spot.name, px + 16, py - 7);
+                        ctx.restore();
+                    });
+                }
+            }
+
+            function updateColorInspector() {
+                const dpr = window.devicePixelRatio || 1;
+                const width = stageContainer.clientWidth;
+                const height = stageContainer.clientHeight;
+
+                let sampleX = state.pointerPos.x !== null ? state.pointerPos.x : width / 2;
+                let sampleY = state.pointerPos.y !== null ? state.pointerPos.y : height / 2;
+
+                sampleX = Math.max(0, Math.min(width - 1, sampleX));
+                sampleY = Math.max(0, Math.min(height - 1, sampleY));
+
+                try {
+                    const pixel = ctx.getImageData(Math.floor(sampleX * dpr), Math.floor(sampleY * dpr), 1, 1).data;
+                    const r = pixel[0];
+                    const g = pixel[1];
+                    const b = pixel[2];
+                    const hex = '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase();
+
+                    inspectorSwatch.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+                    inspectorRgb.textContent = `RGB(${r}, ${g}, ${b})`;
+                    inspectorHex.textContent = hex;
+                    inspectorName.textContent = classifyRgbColor(r, g, b);
+                } catch (e) {
+                    // Ignorer feil dersom canvas ikke er klart
+                }
+            }
+
+            // =========================================================================
+            // INTERAKSJON PÅ LERRETET (DRA OG SLIPP)
+            // =========================================================================
+            function getPointerPos(evt) {
+                const rect = canvas.getBoundingClientRect();
+                const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+                const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+                return {
+                    x: clientX - rect.left,
+                    y: clientY - rect.top
+                };
+            }
+
+            function findSpotAtPos(x, y) {
+                const width = stageContainer.clientWidth;
+                const height = stageContainer.clientHeight;
+                let closest = null;
+                let minDist = Infinity;
+
+                for (let i = state.spots.length - 1; i >= 0; i--) {
+                    const spot = state.spots[i];
+                    if (!spot.on) continue;
+                    const { px, py, radiusPx } = getSpotCanvasCoords(spot, width, height);
+                    const dist = Math.hypot(x - px, y - py);
+                    if (dist <= Math.max(24, radiusPx) && dist < minDist) {
+                        minDist = dist;
+                        closest = spot;
+                    }
+                }
+                return closest;
+            }
+
+            function onPointerDown(evt) {
+                const pos = getPointerPos(evt);
+                state.pointerPos = pos;
+                const hit = findSpotAtPos(pos.x, pos.y);
+                if (hit) {
+                    state.draggingSpotId = hit.id;
+                    canvas.classList.add('is-dragging');
+                    renderStage();
+                }
+            }
+
+            function onPointerMove(evt) {
+                const pos = getPointerPos(evt);
+                state.pointerPos = pos;
+
+                if (state.draggingSpotId !== null) {
+                    if (evt.cancelable) evt.preventDefault();
+                    const spot = state.spots.find(s => s.id === state.draggingSpotId);
+                    if (spot) {
+                        const width = stageContainer.clientWidth;
+                        const height = stageContainer.clientHeight;
+                        spot.x = Math.round(Math.max(0, Math.min(100, (pos.x / width) * 100)));
+                        spot.y = Math.round(Math.max(0, Math.min(100, (pos.y / height) * 100)));
+                        syncSpotCard(spot);
+                    }
+                } else {
+                    const hit = findSpotAtPos(pos.x, pos.y);
+                    state.hoveredSpotId = hit ? hit.id : null;
+                    canvas.style.cursor = hit ? 'grab' : 'crosshair';
+                }
+
+                renderStage();
+            }
+
+            function onPointerUp() {
+                if (state.draggingSpotId !== null) {
+                    state.draggingSpotId = null;
+                    canvas.classList.remove('is-dragging');
+                    renderStage();
+                }
+            }
+
+            canvas.addEventListener('mousedown', onPointerDown);
+            window.addEventListener('mousemove', onPointerMove);
+            window.addEventListener('mouseup', onPointerUp);
+
+            canvas.addEventListener('touchstart', onPointerDown, { passive: false });
+            window.addEventListener('touchmove', onPointerMove, { passive: false });
+            window.addEventListener('touchend', onPointerUp);
+
+            // =========================================================================
+            // KONTROLLPANEL FOR DE TRE FØLGESPOTTENE
+            // =========================================================================
+            function buildControlsUI() {
+                controlsContainer.innerHTML = '';
+
+                state.spots.forEach(spot => {
+                    const eff = getEffectiveSpotRgb(spot);
+                    const dotColor = spot.on ? `rgb(${eff.r}, ${eff.g}, ${eff.b})` : '#A2948B';
+
+                    const card = document.createElement('div');
+                    card.id = `spot-card-${spot.id}`;
+                    card.className = `spot-card ${spot.on ? '' : 'is-off'}`;
+
+                    card.innerHTML = `
+                        <div class="spot-card-header">
+                            <div class="spot-title-group">
+                                <span id="spot-dot-${spot.id}" class="spot-indicator" style="background-color: ${dotColor}; box-shadow: ${spot.on ? `0 0 10px ${dotColor}` : 'none'};"></span>
+                                <h2>${spot.name}</h2>
+                                <span id="spot-rgb-badge-${spot.id}" class="spot-rgb-badge">${spot.r}, ${spot.g}, ${spot.b}</span>
+                            </div>
+
+                            <button type="button" class="power-btn ${spot.on ? 'is-on' : ''}" data-action="toggle" data-id="${spot.id}">
+                                <span class="power-dot"></span>
+                                <span>${spot.on ? 'På' : 'Av'}</span>
+                            </button>
+                        </div>
+
+                        <div class="controls-grid-2">
+                            <div class="slider-group">
+                                <div class="slider-header">
+                                    <span class="slider-label">Dimmer (Lysstyrke)</span>
+                                    <span id="val-dimmer-${spot.id}" class="slider-value">${spot.dimmer}%</span>
+                                </div>
+                                <input type="range" min="0" max="100" value="${spot.dimmer}" data-field="dimmer" data-id="${spot.id}">
+                            </div>
+
+                            <div class="slider-group">
+                                <div class="slider-header">
+                                    <span class="slider-label">Størrelse (Iris)</span>
+                                    <span id="val-size-${spot.id}" class="slider-value">${spot.size}%</span>
+                                </div>
+                                <input type="range" min="5" max="65" value="${spot.size}" data-field="size" data-id="${spot.id}">
+                            </div>
+                        </div>
+
+                        <div class="controls-grid-2">
+                            <div class="slider-group">
+                                <div class="slider-header">
+                                    <span class="slider-label">Fokus (Kant)</span>
+                                    <span id="val-focus-${spot.id}" class="slider-value">${spot.focus}%</span>
+                                </div>
+                                <input type="range" min="0" max="100" value="${spot.focus}" data-field="focus" data-id="${spot.id}">
+                            </div>
+
+                            <div class="slider-group">
+                                <div class="slider-header">
+                                    <span class="slider-label">Fargetemperatur</span>
+                                    <span id="val-kelvin-${spot.id}" class="slider-value">${spot.kelvin}K</span>
+                                </div>
+                                <input type="range" min="2000" max="10000" step="100" value="${spot.kelvin}" data-field="kelvin" data-id="${spot.id}" class="slider-kelvin">
+                            </div>
+                        </div>
+
+                        <div class="controls-grid-2">
+                            <div class="slider-group">
+                                <div class="slider-header">
+                                    <span class="slider-label">Retning X</span>
+                                    <span id="val-x-${spot.id}" class="slider-value">${spot.x}%</span>
+                                </div>
+                                <input type="range" min="0" max="100" value="${spot.x}" data-field="x" data-id="${spot.id}">
+                            </div>
+
+                            <div class="slider-group">
+                                <div class="slider-header">
+                                    <span class="slider-label">Retning Y</span>
+                                    <span id="val-y-${spot.id}" class="slider-value">${spot.y}%</span>
+                                </div>
+                                <input type="range" min="0" max="100" value="${spot.y}" data-field="y" data-id="${spot.id}">
+                            </div>
+                        </div>
+
+                        <div class="rgb-section">
+                            <div class="rgb-header">
+                                <span class="rgb-title">Farge (Kun RGB)</span>
+                                <div class="preset-buttons">
+                                    <button type="button" class="preset-btn preset-r" data-preset="r" data-id="${spot.id}">Rød</button>
+                                    <button type="button" class="preset-btn preset-g" data-preset="g" data-id="${spot.id}">Grønn</button>
+                                    <button type="button" class="preset-btn preset-b" data-preset="b" data-id="${spot.id}">Blå</button>
+                                </div>
+                            </div>
+
+                            <div class="rgb-channels">
+                                <div class="rgb-row">
+                                    <span class="channel-tag tag-r">R</span>
+                                    <input type="range" min="0" max="255" value="${spot.r}" data-field="r" data-id="${spot.id}" class="slider-r">
+                                    <span id="val-r-${spot.id}" class="channel-val">${spot.r}</span>
+                                </div>
+                                <div class="rgb-row">
+                                    <span class="channel-tag tag-g">G</span>
+                                    <input type="range" min="0" max="255" value="${spot.g}" data-field="g" data-id="${spot.id}" class="slider-g">
+                                    <span id="val-g-${spot.id}" class="channel-val">${spot.g}</span>
+                                </div>
+                                <div class="rgb-row">
+                                    <span class="channel-tag tag-b">B</span>
+                                    <input type="range" min="0" max="255" value="${spot.b}" data-field="b" data-id="${spot.id}" class="slider-b">
+                                    <span id="val-b-${spot.id}" class="channel-val">${spot.b}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                    controlsContainer.appendChild(card);
+                });
+            }
+
+            function syncSpotCard(spot) {
+                const eff = getEffectiveSpotRgb(spot);
+                const dotColor = spot.on ? `rgb(${eff.r}, ${eff.g}, ${eff.b})` : '#A2948B';
+
+                const dotEl = document.getElementById(`spot-dot-${spot.id}`);
+                if (dotEl) {
+                    dotEl.style.backgroundColor = dotColor;
+                    dotEl.style.boxShadow = spot.on ? `0 0 10px ${dotColor}` : 'none';
+                }
+
+                const badgeEl = document.getElementById(`spot-rgb-badge-${spot.id}`);
+                if (badgeEl) badgeEl.textContent = `${spot.r}, ${spot.g}, ${spot.b}`;
+
+                const fields = [
+                    { key: 'dimmer', suffix: '%' },
+                    { key: 'size', suffix: '%' },
+                    { key: 'focus', suffix: '%' },
+                    { key: 'kelvin', suffix: 'K' },
+                    { key: 'x', suffix: '%' },
+                    { key: 'y', suffix: '%' },
+                    { key: 'r', suffix: '' },
+                    { key: 'g', suffix: '' },
+                    { key: 'b', suffix: '' }
+                ];
+
+                fields.forEach(({ key, suffix }) => {
+                    const valEl = document.getElementById(`val-${key}-${spot.id}`);
+                    if (valEl) valEl.textContent = `${spot[key]}${suffix}`;
+
+                    const inputEl = controlsContainer.querySelector(`input[data-id="${spot.id}"][data-field="${key}"]`);
+                    if (inputEl && Number(inputEl.value) !== spot[key]) {
+                        inputEl.value = spot[key];
+                    }
+                });
+            }
+
+            controlsContainer.addEventListener('input', (evt) => {
+                const target = evt.target;
+                if (target.tagName !== 'INPUT') return;
+
+                const spotId = Number(target.dataset.id);
+                const field = target.dataset.field;
+                const spot = state.spots.find(s => s.id === spotId);
+                if (!spot || !field) return;
+
+                spot[field] = Number(target.value);
+                syncSpotCard(spot);
+                renderStage();
+            });
+
+            controlsContainer.addEventListener('click', (evt) => {
+                const btn = evt.target.closest('button');
+                if (!btn) return;
+
+                const spotId = Number(btn.dataset.id);
+                const spot = state.spots.find(s => s.id === spotId);
+                if (!spot) return;
+
+                if (btn.dataset.action === 'toggle') {
+                    spot.on = !spot.on;
+                    buildControlsUI();
+                    renderStage();
+                } else if (btn.dataset.preset) {
+                    const preset = btn.dataset.preset;
+                    if (preset === 'r') { spot.r = 255; spot.g = 0; spot.b = 0; }
+                    if (preset === 'g') { spot.r = 0; spot.g = 255; spot.b = 0; }
+                    if (preset === 'b') { spot.r = 0; spot.g = 0; spot.b = 255; }
+                    spot.on = true;
+                    buildControlsUI();
+                    renderStage();
+                }
+            });
+
+            // =========================================================================
+            // TOPPLINJE-HANDLINGER (MARKØRER, NULLSTILL, PNG-EKSPORT, HTML-NEDLASTING)
+            // =========================================================================
+            showCrosshairsCheckbox.addEventListener('change', (evt) => {
+                state.showCrosshairs = evt.target.checked;
+                renderStage();
+            });
+
+            resetBtn.addEventListener('click', () => {
+                state.spots = JSON.parse(JSON.stringify(DEFAULT_SPOTS));
+                buildControlsUI();
+                renderStage();
+                showToast('Tilbakestilt til standard RGB-oppsett');
+            });
+
+            downloadPngBtn.addEventListener('click', () => {
+                try {
+                    const width = stageContainer.clientWidth;
+                    const height = stageContainer.clientHeight;
+                    const dpr = window.devicePixelRatio || 1;
+
+                    const exportCanvas = document.createElement('canvas');
+                    exportCanvas.width = Math.floor(width * dpr);
+                    exportCanvas.height = Math.floor(height * dpr);
+                    const exportCtx = exportCanvas.getContext('2d');
+                    exportCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                    // Tegn kun sort skjerm og lyskjegler uten trådkors eller UI
+                    drawBeamsToContext(exportCtx, width, height);
+
+                    const dataUrl = exportCanvas.toDataURL('image/png');
+                    const link = document.createElement('a');
+                    link.href = dataUrl;
+                    link.download = 'additiv-fargeblanding.png';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+
+                    showToast('Skjermbilde lagret som additiv-fargeblanding.png');
+                } catch (err) {
+                    showToast('Kunne ikke eksportere PNG-bilde');
+                }
+            });
+
+            downloadHtmlBtn.addEventListener('click', () => {
+                try {
+                    // Bare simuleringen (.wp-embed), ikke hele skolesim-siden rundt
+                    const clone = document.querySelector('.wp-embed').cloneNode(true);
+                    const cloneControls = clone.querySelector('#controlsContainer');
+                    if (cloneControls) cloneControls.innerHTML = '';
+
+                    const cloneToast = clone.querySelector('#toastNotification');
+                    if (cloneToast) cloneToast.classList.remove('visible');
+
+                    const blob = new Blob(['\ufeff', clone.outerHTML], { type: 'text/html;charset=utf-8' });
+                    const url = URL.createObjectURL(blob);
+
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = 'additiv-fargeteori-simulering.html';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+                    showToast('Simuleringen er lastet ned som additiv-fargeteori-simulering.html');
+                } catch (err) {
+                    showToast('Kunne ikke laste ned HTML-fil');
+                }
+            });
+
+            // =========================================================================
+            // INITIALISERING
+            // =========================================================================
+            window.addEventListener('resize', resizeCanvas);
+            buildControlsUI();
+            resizeCanvas();
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(renderStage);
+            }
+        })();
+    </script>
+
+      </div><!-- /.wp-embed -->
+
+      <div class="sim-cards-section">
+        <div class="sim-cards">
+          <button class="sim-card" type="button" data-modal="forklaring" style="background-image:url('/media/card-forklaring.jpg')">
+            <span class="sim-card-label" data-i18n="card-forklaring-label">Forklaring</span>
+          </button>
+          <button class="sim-card" type="button" data-modal="utforskning" style="background-image:url('/media/card-utforskning.jpg')">
+            <span class="sim-card-label" data-i18n="card-utforskning-label">Forslag til utforskning</span>
+          </button>
+          <button class="sim-card" type="button" data-modal="lignende" style="background-image:url('/media/card-lignende.jpg')">
+            <span class="sim-card-label" data-i18n="card-lignende-label">Lignende simuleringer</span>
+          </button>
+          <div class="sim-card sim-card--empty" aria-hidden="true">
+            <span class="sim-card-label" data-i18n="card-empty-label">Kommer snart</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-modal-overlay" id="simModalOverlay" hidden>
+        <div class="sim-modal" role="dialog" aria-modal="true">
+          <button class="sim-modal-close" type="button" data-i18n-attr="aria-label:sim-modal-close-aria" aria-label="Lukk">&times;</button>
+          <div class="sim-modal-body" id="simModalBody"></div>
+        </div>
+      </div>
+
+      <!-- Hidden templates, copied into the popup above by /js/sim-cards.js -->
+      <div id="modal-content-forklaring" hidden>
+        <h2 data-i18n="card-forklaring-label">Forklaring</h2>
+        <p>Skru av den blå spotten og dra den røde og den grønne litt fra hverandre. Der de to lyskjeglene overlapper, blir skjermen gul. Det er egentlig rart, for ingen av lyskasterne sender ut gult lys. Gult er noe som skjer i øyet ditt.</p>
+        <h3>Øyet har bare tre fargesensorer</h3>
+        <p>Netthinnen har tre typer <strong>tapper</strong>, sansecellene som ser farger. Én type reagerer mest på lange bølgelengder (rødt og gult lys), én på mellomlange (grønt) og én på korte (blått). Hjernen får aldri vite hvilke bølgelengder som traff øyet, bare hvor sterkt hver av de tre tapp-typene reagerte. Ekte gult lys, rundt 580 nm, setter i gang både de «røde» og de «grønne» tappene. Rødt og grønt lys sammen gjør nøyaktig det samme, og derfor ser du gult i begge tilfeller.</p>
+        <h3>Lys legges sammen</h3>
+        <p>Den sorte skjermen er utgangspunktet: ingen lys, ingen farge. Hver spot du slår på, <em>legger til</em> lys. Det er derfor det heter <strong>additiv</strong> fargeblanding. Simuleringen beskriver hver farge med tre tall mellom 0 og 255, ett for rødt, grønt og blått, og der kjeglene overlapper, adderer den tallene kanal for kanal:</p>
+        <p>$$(R,\,G,\,B) = (R_1 + R_2 + R_3,\ \ G_1 + G_2 + G_3,\ \ B_1 + B_2 + B_3)$$</p>
+        <p>Rødt $(255, 0, 0)$ pluss grønt $(0, 255, 0)$ blir $(255, 255, 0)$, som er gult. På samme måte gir grønt og blått <strong>cyan</strong>, rødt og blått <strong>magenta</strong>, og alle tre sammen <strong>hvitt</strong>. Hold fargeinspektøren over overlappene og sjekk.</p>
+        <p>Ingen kanal kan bli større enn 255, for det er det sterkeste skjermen din kan vise. I virkeligheten blir to lyskjegler oppå hverandre bare sterkere, men på skjermen blir det «så hvitt som det går».</p>
+        <p>Det er ikke bare fulle styrker som kan blandes. Skru dimmeren på den grønne ned til halvparten, så gir rødt $(255, 0, 0)$ og halvt grønt $(0, 128, 0)$ til sammen $(255, 128, 0)$, som er oransje. Legger du litt av den tredje fargen oppå, blir fargen blekere, fordi du i praksis blander inn litt hvitt.</p>
+        <h3>Komplementærfarger</h3>
+        <p>Gult er rødt pluss grønt. Mangler det bare blått for å bli hvitt, kaller vi gult og blått <strong>komplementærfarger</strong>. Prøv det: legg en gul spot (rødt og grønt fullt på i samme spot) oppå en blå, og overlappet blir hvitt. Cyan og rødt, og magenta og grønt, virker på samme måte.</p>
+        <h3>Maling virker motsatt</h3>
+        <p>Blander du maling, går det andre veien. Papiret er hvitt, og hvert pigment <em>tar bort</em> noe av lyset ved å absorbere det. Jo mer du blander, jo mørkere blir det, og cyan, magenta og gult sammen gir nesten sort. Det kalles <strong>subtraktiv</strong> fargeblanding, og det er derfor skrivere bruker de tre fargene pluss sort, mens skjermer, projektorer og scenelys bruker rødt, grønt og blått.</p>
+        <p>Glidebryteren for fargetemperatur farger lyset fra hver spot litt varmere (lavere kelvin, mer rødlig) eller kaldere (høyere kelvin, mer blålig), slik en lystekniker gjør med filtre. 6500 K regnes som nøytralt dagslys og endrer ingenting.</p>
+      </div>
+      <div id="modal-content-utforskning" hidden>
+        <h2 data-i18n="card-utforskning-label">Forslag til utforskning</h2>
+        <p class="sim-modal-empty" data-i18n="card-utforskning-empty">Ingen forslag til utforskning er lagt til for denne simuleringen ennå.</p>
+      </div>
+      <div id="modal-content-lignende-heading" hidden>
+        <h2 data-i18n="card-lignende-label">Lignende simuleringer</h2>
+      </div>
+    </div><!-- /.sim-content-width -->
+    </div>
+  </section>
+
+  <script src="/js/theme.js" defer></script>
+  <script src="/js/i18n.js" defer></script>
+  <script src="/js/sim-cards.js" defer></script>
+
+  <footer class="site-footer">
+    <div class="wide">
+      <div class="footer-contact">
+        <p class="footer-contact-heading" data-i18n="footer-contact-heading">Lære med KI</p>
+        <p class="footer-contact-text"><span data-i18n="footer-contact-p1">Denne siden samler nyttige interaktive simuleringer laget med KI. Har du laget en simulering, må du gjerne </span><a href="mailto:vidarsko@gmail.com" data-i18n="footer-contact-link1">sende den til meg</a><span data-i18n="footer-contact-p2">, eller les mer på </span><a href="https://xn--lremedki-j0a.no/lag-interaktive-simuleringer" data-i18n="footer-contact-link2">min blogg om å lære med KI</a>.</p>
+      </div>
+      <div class="footer-bottom">
+        <p data-i18n="footer-copyright">Copyright 2026 – Skolesim</p>
+        <nav><a href="/personvernerklaering/" data-i18n="footer-privacy">Personvernerklæring</a></nav>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulering av kryssende E- og B-felt</title>
+
+    <!-- Readex Pro, selvhostet på skolesim.no -->
+    <link rel="stylesheet" href="/css/fonts.css">
+
+    <!-- Tailwind CSS (play-CDN, låst versjon) -->
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+        // raft-paletten til skolesim.no
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        raft: {
+                            bg: '#EBE8E6', panel: '#F1EEEC', fg: '#1D1F25', fg2: '#3A3D45',
+                            accent: '#C26148', 'accent-hover': '#AC5039',
+                            line: '#D5CFC9', muted: '#7A6860', muted2: '#5F534D',
+                            tint: '#F6EAE6', 'tint-line': '#E3C4B9', track: '#DCD6D2'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Readex Pro"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif']
+                    },
+                    borderRadius: { DEFAULT: '3px', lg: '8px', xl: '8px' }
+                }
+            }
+        };
+    </script>
+    <style>
+        body { background-color: #EBE8E6; color: #1D1F25; margin: 0; padding: 0; }
+        canvas { display: block; width: 100%; height: 100%; background-color: #F1EEEC; border-radius: 8px; border: 1px solid #D5CFC9; }
+
+        /* Custom slider styling */
+        input[type=range] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: #C26148;
+            cursor: pointer;
+            margin-top: -6px;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #DCD6D2;
+            border-radius: 2px;
+        }
+        input[type=range]::-moz-range-thumb {
+            height: 16px; width: 16px; border: none; border-radius: 50%;
+            background: #C26148; cursor: pointer;
+        }
+        input[type=range]::-moz-range-track {
+            height: 4px; background: #DCD6D2; border-radius: 2px;
+        }
+        input[type=range]:focus { outline: none; }
+    </style>
+</head>
+<body class="px-4 pt-4 md:px-6 md:pt-6">
+<div class="flex flex-col md:flex-row gap-4 md:gap-6 mb-4 md:mb-6">
+
+    <!-- Kontrollpanel -->
+    <div class="w-full md:w-80 md:shrink-0 bg-white p-6 rounded-xl border border-raft-line flex flex-col gap-6">
+        <div>
+            <h1 class="text-xl font-bold text-raft-fg">Ladd partikkel i E- og B&#8209;felt</h1>
+            <p class="text-sm text-raft-muted mt-1">Juster parametrene for å se hvordan Lorentz-kraften påvirker partikkelen.</p>
+        </div>
+
+        <div class="space-y-4">
+            <!-- Partikkelladning -->
+            <div>
+                <div class="flex justify-between items-center">
+                    <label class="block text-sm font-medium text-raft-fg2">Ladning (q)</label>
+                    <input type="number" id="q-input" min="-5" max="5" step="0.1" value="-1" class="w-16 text-sm font-mono text-raft-fg2 bg-raft-panel border border-raft-line rounded px-2 py-1 text-right focus:outline-none focus:ring-1 focus:ring-raft-accent">
+                </div>
+                <input type="range" id="q-slider" min="-5" max="5" step="0.1" value="-1" class="mt-2">
+            </div>
+
+            <!-- Startfart -->
+            <div>
+                <div class="flex justify-between items-center">
+                    <label class="block text-sm font-medium text-raft-fg2">Startfart (v₀)</label>
+                    <input type="number" id="v-input" min="1" max="15" step="0.1" value="5" class="w-16 text-sm font-mono text-raft-fg2 bg-raft-panel border border-raft-line rounded px-2 py-1 text-right focus:outline-none focus:ring-1 focus:ring-raft-accent">
+                </div>
+                <input type="range" id="v-slider" min="1" max="15" step="0.1" value="5" class="mt-2">
+            </div>
+
+            <!-- E-felt -->
+            <div>
+                <div class="flex justify-between items-center">
+                    <label class="block text-sm font-medium text-raft-fg2">E-felt (Elektrisk)</label>
+                    <input type="number" id="e-input" min="-10" max="10" step="0.1" value="0" class="w-16 text-sm font-mono text-raft-fg2 bg-raft-panel border border-raft-line rounded px-2 py-1 text-right focus:outline-none focus:ring-1 focus:ring-raft-accent">
+                </div>
+                <input type="range" id="e-slider" min="-10" max="10" step="0.1" value="0" class="mt-2">
+                <p class="text-xs text-raft-muted mt-1">Styrer spenningen mellom platene. + peker nedover, - peker oppover.</p>
+            </div>
+
+            <!-- B-felt -->
+            <div>
+                <div class="flex justify-between items-center">
+                    <label class="block text-sm font-medium text-raft-fg2">B-felt (Magnetisk)</label>
+                    <input type="number" id="b-input" min="-10" max="10" step="0.1" value="0" class="w-16 text-sm font-mono text-raft-fg2 bg-raft-panel border border-raft-line rounded px-2 py-1 text-right focus:outline-none focus:ring-1 focus:ring-raft-accent">
+                </div>
+                <input type="range" id="b-slider" min="-10" max="10" step="0.1" value="0" class="mt-2">
+                <p class="text-xs text-raft-muted mt-1">+ ut av skjermen (prikker), - inn i skjermen (kryss).</p>
+            </div>
+
+            <!-- Simuleringshastighet -->
+            <div>
+                <div class="flex justify-between items-center">
+                    <label class="block text-sm font-medium text-raft-fg2">Simuleringshastighet</label>
+                    <input type="number" id="speed-input" min="1" max="50" step="1" value="10" class="w-16 text-sm font-mono text-raft-fg2 bg-raft-panel border border-raft-line rounded px-2 py-1 text-right focus:outline-none focus:ring-1 focus:ring-raft-accent">
+                </div>
+                <input type="range" id="speed-slider" min="1" max="50" step="1" value="10" class="mt-2">
+            </div>
+        </div>
+
+        <!-- Knapper -->
+        <div class="flex gap-2 mt-2">
+            <button id="btn-start" class="flex-1 bg-raft-accent hover:bg-raft-accent-hover text-white font-semibold py-2 px-4 rounded transition">Start</button>
+            <button id="btn-reset" class="flex-1 bg-raft-muted hover:bg-raft-muted2 text-white font-semibold py-2 px-4 rounded transition">Nullstill</button>
+        </div>
+
+        <!-- Pedagogisk info -->
+        <div class="mt-auto bg-raft-tint p-4 rounded-lg border border-raft-tint-line flex flex-col gap-3">
+            <div>
+                <h3 class="text-sm font-bold text-raft-fg mb-1">Live Data</h3>
+                <div class="grid grid-cols-2 gap-x-2 text-xs text-raft-fg2 font-mono">
+                    <div>v_x: <span id="out-vx">0.00</span></div>
+                    <div>v_y: <span id="out-vy">0.00</span></div>
+                    <div>|F_E|: <span id="out-fe">0.00</span></div>
+                    <div>|F_B|: <span id="out-fb">0.00</span></div>
+                </div>
+                <p class="text-xs text-raft-muted mt-1">v_y er positiv oppover.</p>
+            </div>
+            <hr class="border-raft-tint-line">
+            <div>
+                <h3 class="text-sm font-bold text-raft-fg mb-2">Lorentz-kraften</h3>
+                <p class="text-xs text-raft-fg2 mb-1">
+                    <span class="inline-block w-3 h-3 bg-orange-400 rounded-full mr-1 align-middle"></span>
+                    <b>F_E = qE</b> (Elektrisk)
+                </p>
+                <p class="text-xs text-raft-fg2 mb-1">
+                    <span class="inline-block w-3 h-3 bg-green-500 rounded-full mr-1 align-middle"></span>
+                    <b>F_B = q(v × B)</b> (Magnetisk)
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Simuleringsområde. Fast høyde: lerretet måler forelderen sin, og i en
+         iframe som skal vokse med innholdet kan ikke høyden hentes fra 100vh. -->
+    <div class="w-full md:w-auto md:flex-1 min-w-0 h-[420px] md:h-auto md:min-h-[640px] relative">
+        <div id="canvas-wrap" class="absolute inset-0">
+            <canvas id="sim-canvas"></canvas>
+        </div>
+    </div>
+</div>
+
+    <script>
+        const canvas = document.getElementById('sim-canvas');
+        const ctx = canvas.getContext('2d');
+        const FONT_STACK = '"Readex Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+
+        // UI Elements
+        const qSlider = document.getElementById('q-slider');
+        const vSlider = document.getElementById('v-slider');
+        const eSlider = document.getElementById('e-slider');
+        const bSlider = document.getElementById('b-slider');
+        const speedSlider = document.getElementById('speed-slider');
+
+        const qInput = document.getElementById('q-input');
+        const vInput = document.getElementById('v-input');
+        const eInput = document.getElementById('e-input');
+        const bInput = document.getElementById('b-input');
+        const speedInput = document.getElementById('speed-input');
+
+        const outVx = document.getElementById('out-vx');
+        const outVy = document.getElementById('out-vy');
+        const outFe = document.getElementById('out-fe');
+        const outFb = document.getElementById('out-fb');
+        const btnStart = document.getElementById('btn-start');
+        const btnReset = document.getElementById('btn-reset');
+
+        // State variables
+        let isRunning = false;
+        let finished = false; // partikkelen har truffet en plate eller forlatt lerretet
+        let animationId;
+
+        // Physics variables
+        let q = -1; // Charge (-1 for electron, 1 for proton)
+        let m = 1;  // Mass (normalized)
+        let v0 = 5;
+        let E = 0;
+        let B = 0;
+
+        let p = {
+            x: 0, y: 0,
+            vx: 0, vy: 0
+        };
+        let trail = [];
+        const MAX_TRAIL = 20000;
+
+        // Constants & Scales
+        const dt = 0.01; // Mindre time step for jevnere simulering
+        let simSpeed = 10; // Steg per frame
+        const forceScale = 15; // Visuell skalering av kraftpiler
+        const physicsScale = 10; // Piksel per fysikk-enhet
+        let plateGap = 300; // Avstand mellom platene i piksler
+
+        // Felles funksjon for å oppdatere fysikk-variabler fra state
+        function updatePhysicsState() {
+            q = parseFloat(qSlider.value);
+            v0 = parseFloat(vSlider.value);
+            E = parseFloat(eSlider.value);
+            B = parseFloat(bSlider.value);
+            simSpeed = parseInt(speedSlider.value);
+
+            if(!isRunning && trail.length <= 1) {
+                resetParticle();
+            }
+            draw();
+        }
+
+        // Synkroniser slider -> input
+        function handleSlider(slider, input) {
+            input.value = slider.value;
+            updatePhysicsState();
+        }
+
+        // Synkroniser input -> slider
+        function handleInput(input, slider) {
+            slider.value = input.value;
+            input.value = slider.value; // Sikrer at verdien holder seg innenfor min/max/step til slideren
+            updatePhysicsState();
+        }
+
+        // Event listeners for slidere
+        qSlider.addEventListener('input', () => handleSlider(qSlider, qInput));
+        vSlider.addEventListener('input', () => handleSlider(vSlider, vInput));
+        eSlider.addEventListener('input', () => handleSlider(eSlider, eInput));
+        bSlider.addEventListener('input', () => handleSlider(bSlider, bInput));
+        speedSlider.addEventListener('input', () => handleSlider(speedSlider, speedInput));
+
+        // Event listeners for input-felt
+        qInput.addEventListener('change', () => handleInput(qInput, qSlider));
+        vInput.addEventListener('change', () => handleInput(vInput, vSlider));
+        eInput.addEventListener('change', () => handleInput(eInput, eSlider));
+        bInput.addEventListener('change', () => handleInput(bInput, bSlider));
+        speedInput.addEventListener('change', () => handleInput(speedInput, speedSlider));
+
+        // Resize handling
+        function resize() {
+            // Lerretet fyller forelderen (som har fast høyde, se markupen)
+            const rect = document.getElementById('canvas-wrap').getBoundingClientRect();
+            canvas.width = Math.max(100, Math.floor(rect.width));
+            canvas.height = Math.max(100, Math.floor(rect.height));
+
+            plateGap = canvas.height * 0.7; // Platene tar opp 70% av høyden
+
+            if(!isRunning && trail.length <= 1) {
+                resetParticle();
+            }
+            draw();
+        }
+        window.addEventListener('resize', resize);
+
+        // Fysikk-kalkuleringer
+        function resetParticle() {
+            p.x = 50; // Start litt inn fra venstre
+            p.y = canvas.height / 2; // Midt på Y-aksen
+            p.vx = v0 * physicsScale; // Skaler opp hastighet for visning
+            p.vy = 0;
+            finished = false;
+            trail = [];
+            trail.push({x: p.x, y: p.y});
+        }
+
+        function setStartButton(running) {
+            if (running) {
+                btnStart.textContent = "Pause";
+                btnStart.classList.replace('bg-raft-accent', 'bg-raft-fg');
+                btnStart.classList.replace('hover:bg-raft-accent-hover', 'hover:bg-raft-fg2');
+            } else {
+                btnStart.textContent = finished ? "Start" : "Fortsett";
+                btnStart.classList.replace('bg-raft-fg', 'bg-raft-accent');
+                btnStart.classList.replace('hover:bg-raft-fg2', 'hover:bg-raft-accent-hover');
+            }
+        }
+
+        function toggleSim() {
+            isRunning = !isRunning;
+            setStartButton(isRunning);
+            if(isRunning) {
+                gameLoop();
+            } else {
+                cancelAnimationFrame(animationId);
+            }
+        }
+
+        btnStart.addEventListener('click', () => {
+            // Etter at partikkelen har truffet en plate, starter et nytt kast forfra
+            if(trail.length === 0 || finished) resetParticle();
+            toggleSim();
+        });
+
+        btnReset.addEventListener('click', () => {
+            isRunning = false;
+            cancelAnimationFrame(animationId);
+            resetParticle();
+            setStartButton(false);
+            btnStart.textContent = "Start";
+            draw();
+        });
+
+        // Lorentz-kraften F = q(E + v × B), m = 1.
+        // Skjermkoordinater: x mot høyre, y NEDOVER. B er z-komponenten, positiv UT av skjermen.
+        // I et høyrehåndssystem med y opp gir v × B = (vy_opp·B, -vx·B). Med y_skjerm = -y_opp blir det
+        //   a_x = -q·B·vy / m,   a_y = +q·B·vx / m      (vy, a_y i skjermretning)
+        // Sjekk: positiv ladning mot høyre, B ut av skjermen -> kraft nedover på skjermen (x̂ × ẑ = -ŷ).
+        // Positiv E peker nedover (fra den øvre (+) til den nedre (-) plata): a_y = +q·E / m.
+        //
+        // Integrator: Boris-metoden. Halvt E-spark, eksakt rotasjon av farten i B-feltet,
+        // halvt E-spark. Bevarer farten nøyaktig i et rent B-felt, så banen blir en lukket
+        // sirkel og ikke en spiral utover (Euler-steget som sto her før økte farten med
+        // opptil 12 % per steg ved |qB| = 50).
+        function lorentzParts() {
+            const a_y_E = (q * E * physicsScale) / m;         // px/s²
+            const a_x_B = (-q * B * p.vy) / m;                 // px/s² (p.vy er i px/s)
+            const a_y_B = ( q * B * p.vx) / m;
+            return { a_y_E, a_x_B, a_y_B };
+        }
+
+        function updatePhysics() {
+            const half = 0.5 * dt * (q * E * physicsScale) / m;
+            // Halvt E-spark
+            let vx = p.vx;
+            let vy = p.vy + half;
+            // Rotasjon i B-feltet: dv/dt = ω(-vy, vx), ω = qB/m
+            const th = (q * B / m) * dt;
+            const c = Math.cos(th), s = Math.sin(th);
+            const rx = vx * c - vy * s;
+            const ry = vx * s + vy * c;
+            // Halvt E-spark
+            p.vx = rx;
+            p.vy = ry + half;
+
+            // Oppdater posisjon
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+
+            // Oppdater live data for UI (fysiske enheter, m = 1 så |F| = |a|)
+            const f = lorentzParts();
+            outVx.textContent = (p.vx / physicsScale).toFixed(2);
+            outVy.textContent = (-p.vy / physicsScale).toFixed(2);
+            outFe.textContent = (Math.abs(f.a_y_E) / physicsScale).toFixed(2);
+            outFb.textContent = (Math.hypot(f.a_x_B, f.a_y_B) / physicsScale).toFixed(2);
+
+            // Lagre spor når partikkelen har flyttet seg minst 2 px
+            const last = trail[trail.length - 1];
+            if (!last || Math.hypot(p.x - last.x, p.y - last.y) >= 2) {
+                trail.push({x: p.x, y: p.y});
+                if (trail.length > MAX_TRAIL) trail.shift();
+            }
+
+            // Sjekk om partikkelen treffer plater eller går ut av skjermen
+            const plateTop = (canvas.height - plateGap) / 2;
+            const plateBottom = plateTop + plateGap;
+
+            if (p.x > canvas.width || p.y < plateTop || p.y > plateBottom || p.x < 0) {
+                finished = true;
+                toggleSim(); // Stop
+            }
+        }
+
+        // Tegnefunksjoner
+        function drawArrow(fromX, fromY, toX, toY, color, label) {
+            const headlen = 8; // lengde på pilhodet
+            const dx = toX - fromX;
+            const dy = toY - fromY;
+            const angle = Math.atan2(dy, dx);
+
+            if(Math.abs(dx) < 0.1 && Math.abs(dy) < 0.1) return; // For liten til å tegnes
+
+            ctx.strokeStyle = color;
+            ctx.fillStyle = color;
+            ctx.lineWidth = 2;
+
+            ctx.beginPath();
+            ctx.moveTo(fromX, fromY);
+            ctx.lineTo(toX, toY);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(toX, toY);
+            ctx.lineTo(toX - headlen * Math.cos(angle - Math.PI / 6), toY - headlen * Math.sin(angle - Math.PI / 6));
+            ctx.lineTo(toX - headlen * Math.cos(angle + Math.PI / 6), toY - headlen * Math.sin(angle + Math.PI / 6));
+            ctx.lineTo(toX, toY);
+            ctx.fill();
+
+            // Tegn label
+            ctx.font = "12px " + FONT_STACK;
+            ctx.textAlign = "left";
+            ctx.textBaseline = "alphabetic";
+            ctx.fillText(label, toX + 5, toY + 5);
+        }
+
+        function drawBackground() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const plateTop = (canvas.height - plateGap) / 2;
+            const plateBottom = plateTop + plateGap;
+
+            // Farger platene basert på E-felt retning
+            let topColor = "#A2948B"; // nøytral
+            let bottomColor = "#A2948B";
+            if (E > 0) {
+                topColor = "#ef4444"; // rød (+)
+                bottomColor = "#3b82f6"; // blå (-)
+            } else if (E < 0) {
+                topColor = "#3b82f6"; // blå (-)
+                bottomColor = "#ef4444"; // rød (+)
+            }
+
+            // Tegn E-felt plater
+            ctx.fillStyle = topColor;
+            ctx.fillRect(0, plateTop - 10, canvas.width, 10);
+
+            ctx.fillStyle = bottomColor;
+            ctx.fillRect(0, plateBottom, canvas.width, 10);
+
+            // Tegn E-felt linjer (svakt), fra + til - plata
+            if (E !== 0) {
+                for (let i = 20; i < canvas.width; i += 40) {
+                    if (E > 0) drawArrow(i, plateTop, i, plateBottom, "rgba(122, 104, 96, 0.25)", "");
+                    else       drawArrow(i, plateBottom, i, plateTop, "rgba(122, 104, 96, 0.25)", "");
+                }
+            }
+
+            // Tegn B-felt (Kryss = inn(-), Prikker = ut(+))
+            if (B !== 0) {
+                ctx.strokeStyle = "rgba(95, 83, 77, 0.3)";
+                ctx.fillStyle = "rgba(95, 83, 77, 0.3)";
+                ctx.lineWidth = 1;
+                const spacing = 40;
+                for (let x = spacing; x < canvas.width; x += spacing) {
+                    for (let y = plateTop + 20; y < plateBottom; y += spacing) {
+                        if (B < 0) {
+                            // Kryss (inn)
+                            ctx.beginPath();
+                            ctx.moveTo(x - 4, y - 4); ctx.lineTo(x + 4, y + 4);
+                            ctx.moveTo(x + 4, y - 4); ctx.lineTo(x - 4, y + 4);
+                            ctx.stroke();
+                        } else {
+                            // Prikk (ut)
+                            ctx.beginPath();
+                            ctx.arc(x, y, 2, 0, Math.PI * 2);
+                            ctx.fill();
+                            ctx.beginPath();
+                            ctx.arc(x, y, 6, 0, Math.PI * 2);
+                            ctx.stroke();
+                        }
+                    }
+                }
+            }
+        }
+
+        function draw() {
+            drawBackground();
+
+            // Tegn spor
+            if(trail.length > 1) {
+                ctx.beginPath();
+                ctx.strokeStyle = q < 0 ? "rgba(59, 130, 246, 0.5)" : (q > 0 ? "rgba(239, 68, 68, 0.5)" : "rgba(162, 148, 139, 0.6)");
+                ctx.lineWidth = 2;
+                ctx.setLineDash([5, 5]);
+                ctx.moveTo(trail[0].x, trail[0].y);
+                for(let i=1; i<trail.length; i++) {
+                    ctx.lineTo(trail[i].x, trail[i].y);
+                }
+                ctx.stroke();
+                ctx.setLineDash([]); // Reset
+            }
+
+            // Tegn Partikkel
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 6, 0, Math.PI * 2);
+            ctx.fillStyle = q < 0 ? "#3b82f6" : (q > 0 ? "#ef4444" : "#A2948B");
+            ctx.fill();
+
+            // Tegn fortegn inni partikkel
+            ctx.fillStyle = "white";
+            ctx.font = "10px monospace";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(q < 0 ? "-" : (q > 0 ? "+" : "0"), p.x, p.y);
+
+            // Tegn Kraftvektorer på partikkelen (samme formler som i updatePhysics)
+            const f = lorentzParts();
+            // F_E (Elektrisk)
+            if (E !== 0 && q !== 0) {
+                const fe_y = (f.a_y_E / physicsScale) * forceScale;
+                drawArrow(p.x, p.y, p.x, p.y + fe_y, "#fb923c", "FE"); // Oransje
+            }
+
+            // F_B (Magnetisk)
+            if (B !== 0 && (p.vx !== 0 || p.vy !== 0)) {
+                const fb_x = (f.a_x_B / physicsScale) * forceScale;
+                const fb_y = (f.a_y_B / physicsScale) * forceScale;
+                drawArrow(p.x, p.y, p.x + fb_x, p.y + fb_y, "#22c55e", "FB"); // Grønn
+            }
+        }
+
+        function gameLoop() {
+            if(!isRunning) return;
+
+            // Kjør fysikk flere ganger per frame for glattere beregning, styrt av hastighets-slideren
+            for(let i=0; i<simSpeed; i++){
+                if(isRunning) updatePhysics();
+            }
+
+            draw();
+            if (isRunning) animationId = requestAnimationFrame(gameLoop);
+        }
+
+        // Init
+        setTimeout(() => {
+            resize();
+            updatePhysicsState();
+        }, 100);
+
+    </script>
+</body>
+</html>

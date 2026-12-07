@@ -1,0 +1,2415 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+  <title>HR-diagrammet og stjerneutvikling — Skolesim.no</title>
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/analytics.js"></script>
+  <script>MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };</script>
+  <script id="mathjax-js" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+  <script id="i18n-dict" type="application/json">
+  {
+    "nav-alle-sim": {"no": "Alle simuleringer", "en": "All simulations"},
+    "nav-fagoversikt": {"no": "Fagoversikt", "en": "Subjects"},
+    "nav-om-meg": {"no": "Om meg", "en": "About"},
+    "footer-copyright": {"no": "Copyright 2026 – Skolesim", "en": "Copyright 2026 – Skolesim"},
+    "footer-privacy": {"no": "Personvernerklæring", "en": "Privacy policy"},
+    "theme-toggle-aria": {"no": "Bytt fargetema", "en": "Toggle color theme"},
+    "sim-warning-text": {"no": "Simuleringene på denne siden er KI-genererte, så dobbeltsjekk at de fungerer som de skal før du bruker dem i undervisningen.", "en": "The simulations on this page are AI-generated, so double-check that they work as intended before using them in teaching."},
+    "footer-contact-heading": {"no": "Lære med KI", "en": "Learning with AI"},
+    "footer-contact-p1": {"no": "Denne siden samler nyttige interaktive simuleringer laget med KI. Har du laget en simulering, må du gjerne ", "en": "This site collects useful interactive simulations made with AI. If you've made one, feel free to "},
+    "footer-contact-link1": {"no": "sende den til meg", "en": "send it to me"},
+    "footer-contact-p2": {"no": ", eller les mer på ", "en": ", or read more on "},
+    "footer-contact-link2": {"no": "min blogg om å lære med KI", "en": "my blog about learning with AI"},
+    "card-forklaring-label": {"no": "Forklaring", "en": "Explanation"},
+    "card-utforskning-label": {"no": "Forslag til utforskning", "en": "Ideas to explore"},
+    "card-lignende-label": {"no": "Lignende simuleringer", "en": "Similar simulations"},
+    "card-empty-label": {"no": "Kommer snart", "en": "Coming soon"},
+    "card-utforskning-empty": {"no": "Ingen forslag til utforskning er lagt til for denne simuleringen ennå.", "en": "No exploration suggestions have been added for this simulation yet."},
+    "card-lignende-empty": {"no": "Fant ingen lignende simuleringer ennå.", "en": "No similar simulations found yet."},
+    "sim-modal-close-aria": {"no": "Lukk", "en": "Close"}
+  }
+  </script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wide">
+      <p class="site-title"><a href="/">Skolesim</a></p>
+      <div class="header-right">
+        <nav>
+          <ul class="site-nav">
+            <li><a href="/alle-simuleringer/" data-i18n="nav-alle-sim">Alle simuleringer</a></li>
+            <li><a href="/#fagoversikt" data-i18n="nav-fagoversikt">Fagoversikt</a></li>
+            <li><a href="#" data-i18n="nav-om-meg">Om meg</a></li>
+          </ul>
+        </nav>
+        <div class="nav-controls">
+          <button class="theme-toggle" type="button" data-i18n-attr="aria-label:theme-toggle-aria" aria-label="Bytt fargetema" aria-pressed="false">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+          </button>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn" data-lang="no">NO</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wide">
+    <div class="sim-content-width" style="--sim-max-width:1100px">
+      <div class="post-badges"><a class="badge badge-subject" href="/alle-simuleringer/?fag=fysikk-1">Fysikk 1</a><a class="badge badge-topic" href="/alle-simuleringer/?tema=astrofysikk">Astrofysikk</a></div>
+      <h1>HR-diagrammet og stjerneutvikling</h1>
+      <div class="sim-warning">
+        <p><strong>❗ NB.</strong> <span data-i18n="sim-warning-text">Simuleringene på denne siden er KI-genererte, så dobbeltsjekk at de fungerer som de skal før du bruker dem i undervisningen.</span></p>
+      </div>
+      <p class="wp-block-paragraph">Innsendt av Ole Henrik Ishoel.</p>
+      <div class="wp-embed">
+<style>
+@scope (.wp-embed) {
+    /* Konvertert til raft-paletten (skolesim.no). Selve HR-diagrammet (mørk himmel,
+       stjernefarger, sonefarger, sporfarge) er beholdt som objekt-/datafarger. */
+    :scope {
+      --raft-bg: #EBE8E6;
+      --raft-panel: #FFFFFF;
+      --raft-inset: #F1EEEC;
+      --raft-fg: #1D1F25;
+      --raft-muted: #7A6860;
+      --raft-accent: #C26148;
+      --raft-accent-hover: #AC5039;
+      --raft-hairline: #D5CFC9;
+      --sky-diagram: #040711;
+      --track-color: #38bdf8;
+      --font-sans: "Readex Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+      display: block;
+      background-color: var(--raft-bg);
+      color: var(--raft-fg);
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.4;
+      padding: 8px 0 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1, h2, h3, h4, p, label {
+      margin: 0;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      height: 760px;
+      overflow: hidden;
+      background: var(--raft-inset);
+      border: 1px solid var(--raft-hairline);
+      border-radius: 8px;
+    }
+
+    /* Topplinje */
+    .topbar {
+      background: var(--raft-panel);
+      border-bottom: 1px solid var(--raft-hairline);
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 3px;
+      background: var(--raft-accent);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--raft-fg);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-badge {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 1px 8px;
+      border-radius: 3px;
+      background: #F6EAE6;
+      color: var(--raft-accent-hover);
+      border: 1px solid #E3C4B9;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--raft-muted);
+    }
+
+    .presets {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .preset-label {
+      font-size: 11px;
+      color: var(--raft-muted);
+      margin-right: 2px;
+    }
+
+    .preset-btn {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 8px;
+      border-radius: 3px;
+      background: var(--raft-panel);
+      color: var(--raft-fg);
+      border: 1px solid var(--raft-hairline);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .preset-btn:hover {
+      background: var(--raft-inset);
+      border-color: #A2948B;
+    }
+
+    .preset-btn.active {
+      background: var(--raft-accent);
+      border-color: var(--raft-accent);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    /* Arbeidsområde */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 430px);
+      gap: 10px;
+      padding: 10px;
+      min-height: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .panel {
+      background: var(--raft-panel);
+      border: 1px solid var(--raft-hairline);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .diagram-panel {
+      padding: 8px 10px 10px 10px;
+    }
+
+    .diagram-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-shrink: 0;
+    }
+
+    .legend-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      color: var(--raft-muted);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .line-solid {
+      width: 14px;
+      height: 2.5px;
+      background: var(--track-color);
+      border-radius: 2px;
+    }
+
+    .line-dashed {
+      width: 14px;
+      height: 0;
+      border-top: 1.5px dashed #A2948B;
+    }
+
+    .line-dotted {
+      width: 14px;
+      height: 0;
+      border-top: 1.5px dotted rgba(129, 140, 248, 0.9);
+    }
+
+    .toggle-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--raft-muted);
+    }
+
+    .toggle-label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-label input {
+      accent-color: var(--raft-accent);
+      cursor: pointer;
+    }
+
+    /* Selve diagrammet: mørk himmel beholdt (objektfarge) */
+    .canvas-wrapper {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--sky-diagram);
+    }
+
+    #hrCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    .canvas-hint {
+      flex-shrink: 0;
+      margin-top: 5px;
+      font-size: 10.5px;
+      color: var(--raft-muted);
+      text-align: right;
+    }
+
+    .tooltip {
+      display: none;
+      position: absolute;
+      z-index: 15;
+      pointer-events: none;
+      background: rgba(29, 31, 37, 0.96);
+      border: 1px solid rgba(213, 207, 201, 0.35);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 11px;
+      max-width: 225px;
+    }
+
+    /* Høyre kontroll- og telemetrikolonne */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 0;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .control-card {
+      padding: 10px 12px;
+      flex-shrink: 0;
+      gap: 9px;
+    }
+
+    .slider-block {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .slider-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .slider-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--raft-fg);
+    }
+
+    .slider-value-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+    }
+
+    .val-sky {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--raft-accent);
+    }
+
+    .val-amber {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--raft-fg);
+    }
+
+    .val-unit {
+      font-size: 10.5px;
+      color: var(--raft-muted);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      background: transparent;
+      cursor: pointer;
+      height: 18px;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 5px;
+      border-radius: 999px;
+      background: #DCD6D2;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -5px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--raft-accent);
+      border: 2px solid #FFFFFF;
+    }
+
+    input[type="range"]::-moz-range-track {
+      height: 5px;
+      border-radius: 999px;
+      background: #DCD6D2;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--raft-accent);
+      border: 2px solid #FFFFFF;
+    }
+
+    .scale-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 9.5px;
+      color: var(--raft-muted);
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--raft-hairline);
+    }
+
+    .timeline-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 10px;
+      color: var(--raft-muted);
+    }
+
+    .ms-label {
+      color: var(--raft-fg);
+      font-weight: 600;
+    }
+
+    /* Fasestripen beholder sine kategorifarger (data) */
+    .phase-bar {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--raft-bg);
+      overflow: hidden;
+      display: flex;
+      border: 1px solid var(--raft-hairline);
+      margin-top: 2px;
+    }
+
+    .playback-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 2px;
+    }
+
+    .btn-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 3px;
+      border: none;
+      background: var(--raft-accent);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--raft-accent-hover);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 9px;
+      border-radius: 3px;
+      border: 1px solid var(--raft-hairline);
+      background: var(--raft-panel);
+      color: var(--raft-fg);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--raft-inset);
+    }
+
+    .speed-box {
+      display: flex;
+      align-items: center;
+      background: var(--raft-inset);
+      border: 1px solid var(--raft-hairline);
+      border-radius: 3px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .speed-label {
+      font-size: 10px;
+      color: var(--raft-muted);
+      padding: 0 5px;
+    }
+
+    .speed-btn {
+      border: none;
+      background: transparent;
+      color: var(--raft-muted);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .speed-btn:hover {
+      color: var(--raft-fg);
+    }
+
+    .speed-btn.active {
+      background: var(--raft-accent);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    /* Telemetrikort */
+    .telemetry-card {
+      padding: 10px 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .phase-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .phase-eyebrow {
+      font-size: 9.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--raft-accent);
+      display: block;
+    }
+
+    .phase-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--raft-fg);
+      line-height: 1.25;
+      margin-top: 1px;
+    }
+
+    .spectral-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 3px;
+      background: #F6EAE6;
+      color: var(--raft-accent-hover);
+      border: 1px solid #E3C4B9;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .metric-box {
+      background: var(--raft-inset);
+      border: 1px solid var(--raft-hairline);
+      border-radius: 8px;
+      padding: 6px 8px;
+      min-width: 0;
+    }
+
+    .metric-label {
+      font-size: 10px;
+      color: var(--raft-muted);
+    }
+
+    .metric-val {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--raft-fg);
+      margin-top: 1px;
+    }
+
+    .metric-sub {
+      font-size: 9.5px;
+      color: var(--raft-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Størrelsessammenligning */
+    .compare-box {
+      background: var(--raft-inset);
+      border: 1px solid var(--raft-hairline);
+      border-radius: 8px;
+      padding: 6px 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .compare-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .compare-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--raft-fg);
+    }
+
+    .compare-sub {
+      font-size: 10px;
+      color: var(--raft-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Liten «verdensrom»-flate for størrelsessammenligningen (objektfarge) */
+    .compare-canvas-wrap {
+      width: 104px;
+      height: 44px;
+      background: #090f1f;
+      border-radius: 3px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    #sizeCompareCanvas {
+      display: block;
+      width: 104px;
+      height: 44px;
+    }
+
+    /* Forklaringsboks */
+    .physics-box {
+      background: #F6EAE6;
+      border: 1px solid #E3C4B9;
+      border-radius: 8px;
+      padding: 8px 10px;
+      flex: 1;
+      min-height: 62px;
+      overflow-y: auto;
+    }
+
+    .physics-header {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--raft-accent-hover);
+      margin-bottom: 3px;
+    }
+
+    .physics-text {
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--raft-fg);
+    }
+
+    /* Smale skjermer */
+    @media (max-width: 900px) {
+      .app-shell {
+        height: auto;
+        overflow: visible;
+      }
+      .workspace {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(360px, 52vh) auto;
+        height: auto;
+        overflow: visible;
+      }
+      .sidebar {
+        overflow-y: visible;
+      }
+      .brand-sub, .preset-label {
+        display: none;
+      }
+    }
+}
+</style>
+
+  <div class="app-shell">
+    <!-- Topplinje -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2L14.8 8.8L22 9.5L16.5 14.2L18.2 21.3L12 17.5L5.8 21.3L7.5 14.2L2 9.5L9.2 8.8L12 2Z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">
+            <span>Hertzsprung-Russell-diagram</span>
+            <span class="brand-badge">Stjerneutvikling</span>
+          </div>
+          <div class="brand-sub">Interaktiv simulering av stjerners livsløp som funksjon av initialmasse</div>
+        </div>
+      </div>
+
+      <div class="presets">
+        <span class="preset-label">Forhåndsvalg:</span>
+        <button type="button" class="preset-btn" data-mass="0.2">Rød dverg (0,2 M☉)</button>
+        <button type="button" class="preset-btn active" data-mass="1.0">Sola (1,0 M☉)</button>
+        <button type="button" class="preset-btn" data-mass="2.1">Sirius A (2,1 M☉)</button>
+        <button type="button" class="preset-btn" data-mass="5.0">Kjempe (5,0 M☉)</button>
+        <button type="button" class="preset-btn" data-mass="15.0">Superkjempe (15 M☉)</button>
+        <button type="button" class="preset-btn" data-mass="35.0">Hyperkjempe (35 M☉)</button>
+      </div>
+    </header>
+
+    <!-- Hovedarbeidsområde -->
+    <main class="workspace">
+      <!-- Venstre: HR-diagram Canvas -->
+      <section class="panel diagram-panel">
+        <div class="diagram-toolbar">
+          <div class="legend-group">
+            <span class="legend-item"><span class="line-solid"></span> Tilbakelagt spor</span>
+            <span class="legend-item"><span class="line-dashed"></span> Fremtidig bane</span>
+            <span class="legend-item"><span class="line-dotted"></span> Konstant radius</span>
+          </div>
+          <div class="toggle-group">
+            <label class="toggle-label">
+              <input type="checkbox" id="toggleRadii" checked>
+              <span>Radiuslinjer</span>
+            </label>
+            <label class="toggle-label">
+              <input type="checkbox" id="toggleRefStars" checked>
+              <span>Referansestjerner</span>
+            </label>
+            <label class="toggle-label">
+              <input type="checkbox" id="toggleZones" checked>
+              <span>Soner</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="canvasContainer" class="canvas-wrapper">
+          <canvas id="hrCanvas"></canvas>
+          <div id="canvasTooltip" class="tooltip"></div>
+        </div>
+        <p class="canvas-hint">Tips: Klikk eller dra langs sporet i diagrammet for å spole i tid</p>
+      </section>
+
+      <!-- Høyre: Kontroller & Telemetri -->
+      <aside class="sidebar">
+        <!-- Kontrollpanel -->
+        <div class="panel control-card">
+          <!-- Initialmasse -->
+          <div class="slider-block">
+            <div class="slider-header">
+              <label for="massSlider" class="slider-title">Initialmasse (M)</label>
+              <div class="slider-value-wrap">
+                <span id="massDisplay" class="val-sky">1,00</span>
+                <span class="val-unit">M☉ (solmasser)</span>
+              </div>
+            </div>
+            <input type="range" id="massSlider" min="0" max="1000" value="384">
+            <div class="scale-ticks">
+              <span>0,1 M☉</span>
+              <span>0,5</span>
+              <span>1,0</span>
+              <span>3,0</span>
+              <span>10</span>
+              <span>40 M☉</span>
+            </div>
+          </div>
+
+          <hr class="divider">
+
+          <!-- Alder / Levetid -->
+          <div class="slider-block">
+            <div class="slider-header">
+              <label for="ageSlider" class="slider-title">Stjernens alder (t)</label>
+              <div class="slider-value-wrap">
+                <span id="ageDisplay" class="val-amber">0 år</span>
+                <span id="ageSubDisplay" class="val-unit">(Fødsel (0 Myr))</span>
+              </div>
+            </div>
+            <input type="range" id="ageSlider" min="0" max="1000" value="0">
+            <div class="timeline-meta">
+              <span>0 år</span>
+              <span id="msDurationLabel" class="ms-label">Hovedserie: ~10,0 Gyr</span>
+              <span id="totalDurationLabel">Slutt: ~17,5 Gyr</span>
+            </div>
+            <div id="phaseTimelineBar" class="phase-bar"></div>
+          </div>
+
+          <!-- Avspillingskontroller -->
+          <div class="playback-row">
+            <div class="btn-group">
+              <button type="button" id="playPauseBtn" class="btn-primary">
+                <svg id="playIcon" width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <svg id="pauseIcon" width="13" height="13" fill="currentColor" viewBox="0 0 24 24" style="display:none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                <span id="playBtnText">Spill av</span>
+              </button>
+              <button type="button" id="resetBtn" class="btn-secondary" title="Start fra stjernens fødsel">
+                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                </svg>
+                <span>Nullstill</span>
+              </button>
+            </div>
+
+            <div class="speed-box">
+              <span class="speed-label">Fart:</span>
+              <button type="button" class="speed-btn active" data-speed="1">1x</button>
+              <button type="button" class="speed-btn" data-speed="3">3x</button>
+              <button type="button" class="speed-btn" data-speed="8">8x</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Telemetri & Forklaring -->
+        <div class="panel telemetry-card">
+          <div class="phase-header">
+            <div>
+              <span class="phase-eyebrow">Utviklingsfase</span>
+              <p id="phaseNameDisplay" class="phase-title">Hovedserien (Gul/hvit dverg)</p>
+            </div>
+            <span id="spectralBadge" class="spectral-badge">Klasse G2V</span>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <div class="metric-label">Overflatetemp. (T<sub>eff</sub>)</div>
+              <div id="tempDisplay" class="metric-val">5 772 K</div>
+              <div id="colorNameDisplay" class="metric-sub">Hvit / gulhvit</div>
+            </div>
+
+            <div class="metric-box">
+              <div class="metric-label">Lysstyrke (L / L☉)</div>
+              <div id="lumDisplay" class="metric-val">1,00 L☉</div>
+              <div id="lumSubDisplay" class="metric-sub">3,83 × 10²⁶ W</div>
+            </div>
+
+            <div class="metric-box">
+              <div class="metric-label">Radius (R / R☉)</div>
+              <div id="radiusDisplay" class="metric-val">1,00 R☉</div>
+              <div id="radiusKmDisplay" class="metric-sub">696 340 km</div>
+            </div>
+
+            <div class="metric-box">
+              <div class="metric-label">Spektralklasse & Masse</div>
+              <div id="currentMassDisplay" class="metric-val">1,00 M☉</div>
+              <div id="remnantLabel" class="metric-sub">100 % av startmasse</div>
+            </div>
+          </div>
+
+          <!-- Størrelsessammenligning -->
+          <div class="compare-box">
+            <div class="compare-info">
+              <div class="compare-title">Størrelse vs. Sola (1 R☉)</div>
+              <div id="scaleNote" class="compare-sub">Skala: 1,00× Solas radius</div>
+            </div>
+            <div class="compare-canvas-wrap">
+              <canvas id="sizeCompareCanvas"></canvas>
+            </div>
+          </div>
+
+          <!-- Astrofysisk forklaring -->
+          <div class="physics-box">
+            <div class="physics-header">
+              <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <span>Hva skjer i kjernen nå?</span>
+            </div>
+            <p id="physicsExplanation" class="physics-text">
+              I stjernens kjerne fusjonerer hydrogen til helium via proton-proton-kjeden. Det utoverrettede strålingstrykket er i nøyaktig likevekt med gravitasjonen.
+            </p>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Canvas-tekst: samme skrifttype som resten av skolesim.no (ctx.font forstår ikke var(...))
+      const FONT = '"Readex Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+
+      /**
+       * =========================================================================
+       * KONSTANTER OG REFERANSESTJERNER
+       * =========================================================================
+       */
+      const REFERENCE_STARS = [
+        { name: "Sola", temp: 5772, lum: 1.0, type: "G2V (Hovedserien)", desc: "Vår egen stjerne, 4,6 milliarder år gammel." },
+        { name: "Sirius A", temp: 9940, lum: 25.4, type: "A1V (Hovedserien)", desc: "Nattehimmelens klareste stjerne, ca. 2,1 M☉." },
+        { name: "Proxima Centauri", temp: 3042, lum: 0.0017, type: "M5.5Ve (Rød dverg)", desc: "Solas nærmeste nabostjerne, 0,12 M☉." },
+        { name: "Alpha Centauri A", temp: 5790, lum: 1.52, type: "G2V (Hovedserien)", desc: "Svært lik Sola, 1,1 M☉." },
+        { name: "Vega", temp: 9602, lum: 40.1, type: "A0V (Hovedserien)", desc: "Blåhvit hovedseriestjerne, ca. 2,1 M☉." },
+        { name: "Arcturus", temp: 4286, lum: 170, type: "K0III (Rød kjempe)", desc: "Oransje kjempe som har forlatt hovedserien." },
+        { name: "Aldebaran", temp: 3910, lum: 439, type: "K5III (Rød kjempe)", desc: "Rød kjempe i stjernebildet Tyren." },
+        { name: "Betelgeuse", temp: 3500, lum: 126000, type: "M1Ia (Rød superkjempe)", desc: "Enorm rød superkjempe i Orion på vei mot supernova." },
+        { name: "Rigel", temp: 12100, lum: 120000, type: "B8Ia (Blå superkjempe)", desc: "Svært lyssterk blå superkjempe i Orion." },
+        { name: "Deneb", temp: 8525, lum: 196000, type: "A2Ia (Hvit superkjempe)", desc: "En av de mest lyssterke stjernene i vår del av galaksen." },
+        { name: "Sirius B", temp: 25200, lum: 0.056, type: "DA2 (Hvit dverg)", desc: "Kompakt stjernerest på størrelse med Jorda." },
+        { name: "Procyon B", temp: 7740, lum: 0.00055, type: "DQZ (Hvit dverg)", desc: "Gammel, avkjølt hvit dverg." }
+      ];
+
+      const HR_BOUNDS = {
+        logTMin: Math.log10(2500),   // Høyre kant (kaldest: 2 500 K)
+        logTMax: Math.log10(42000),  // Venstre kant (varmest: 42 000 K)
+        logLMin: -5.2,               // Nederst (10^-5.2 L☉)
+        logLMax: 6.5                 // Øverst (10^6.5 L☉)
+      };
+
+      const state = {
+        mass: 1.0,
+        progress: 0,
+        ageGyr: 0,
+        hasUserAdjustedAge: false,
+        isPlaying: false,
+        speed: 1,
+        track: [],
+        sampledTrack: [],
+        totalTimeGyr: 17.5,
+        msTimeGyr: 10.0,
+        showRefStars: true,
+        showZones: true,
+        showRadii: true,
+        hoveredStar: null,
+        isScrubbing: false
+      };
+
+      // DOM-referanser
+      const canvas = document.getElementById("hrCanvas");
+      const ctx = canvas.getContext("2d");
+      const container = document.getElementById("canvasContainer");
+      const sizeCanvas = document.getElementById("sizeCompareCanvas");
+      const sizeCtx = sizeCanvas.getContext("2d");
+
+      const massSlider = document.getElementById("massSlider");
+      const ageSlider = document.getElementById("ageSlider");
+      const playPauseBtn = document.getElementById("playPauseBtn");
+      const resetBtn = document.getElementById("resetBtn");
+      const tooltip = document.getElementById("canvasTooltip");
+
+      /**
+       * =========================================================================
+       * ASTROFYSISKE BEREGNINGER
+       * =========================================================================
+       */
+      function safeLog10(val) {
+        return Math.log10(Math.max(1e-12, val));
+      }
+
+      function calculateMainSequenceLifetime(M) {
+        const safeM = Math.max(0.08, M);
+        let L_ms;
+        if (safeM < 0.43) {
+          L_ms = 0.23 * Math.pow(safeM, 2.3);
+        } else if (safeM < 2.0) {
+          L_ms = Math.pow(safeM, 4.0);
+        } else if (safeM < 20.0) {
+          L_ms = 1.4 * Math.pow(safeM, 3.5);
+        } else {
+          // Fortsetter 1,4·M^3,5 kontinuerlig ved 20 M☉ (L ∝ M). Var 32000·M, et hopp på ×13 ved 20 M☉.
+          L_ms = 1.4 * Math.pow(20, 3.5) * (safeM / 20);
+        }
+        let t_ms = 10.0 * (safeM / Math.max(1e-6, L_ms));
+        if (safeM < 0.35) {
+          t_ms *= 2.2;
+        }
+        return Math.max(0.002, t_ms);
+      }
+
+      function calculateZAMS(M) {
+        const safeM = Math.max(0.08, M);
+        let L;
+        if (safeM < 0.43) {
+          L = 0.23 * Math.pow(safeM, 2.3);
+        } else if (safeM < 2.0) {
+          L = Math.pow(safeM, 3.85);
+        } else if (safeM < 20.0) {
+          L = 1.35 * Math.pow(safeM, 3.45);
+        } else {
+          L = 1.35 * Math.pow(20, 3.45) * Math.pow(safeM / 20, 2.5);
+        }
+
+        let T;
+        if (safeM < 0.5) {
+          T = 2750 + 2150 * Math.pow(Math.max(0, (safeM - 0.08) / 0.42), 0.72);
+        } else if (safeM <= 1.5) {
+          T = 5772 * Math.pow(safeM, 0.56);
+        } else if (safeM <= 10) {
+          T = 5772 * Math.pow(safeM, 0.54);
+        } else {
+          T = 5772 * Math.pow(10, 0.54) * Math.pow(safeM / 10, 0.32);
+        }
+        T = Math.max(2700, Math.min(41000, T));
+
+        return { L: Math.max(1e-4, L), T };
+      }
+
+      /**
+       * Genererer utviklingsspor med ikkelineær u-fordeling [0..1] slik at
+       * hurtige faser etter hovedserien (~45 % av slideren) er enkle å studere.
+       */
+      function generateEvolutionTrack(M) {
+        const t_ms = calculateMainSequenceLifetime(M);
+        const zams = calculateZAMS(M);
+        const t_pre = Math.min(0.15, 0.05 * Math.pow(Math.max(0.1, M), -2.2));
+        const waypoints = [];
+
+        // 1. Protostjerne / Hayashi & Henyey (u: 0.00 -> 0.08)
+        const protoStartT = M < 2 ? 3200 : 4200;
+        const protoStartL = zams.L * (M < 1 ? 18 : (M < 8 ? 8 : 3.5));
+
+        waypoints.push({
+          u: 0.0,
+          age: 0.0,
+          T: protoStartT,
+          L: protoStartL,
+          curMass: M,
+          phase: "Protostjerne (Hayashi-spor)",
+          desc: "En kald gass- og støvsky trekker seg sammen under sin egen tyngdekraft. Kjernen er ennå ikke varm nok for hydrogenfusjon; energien kommer fra gravitasjonskollaps."
+        });
+
+        waypoints.push({
+          u: 0.045,
+          age: t_pre * 0.6,
+          T: M < 1.5 ? protoStartT * 1.05 : (protoStartT + zams.T) * 0.45,
+          L: Math.max(zams.L * 0.85, protoStartL * 0.25),
+          curMass: M,
+          phase: "Pre-hovedserie (Kontraksjon)",
+          desc: "Kjernetemperaturen stiger mot 10 millioner kelvin. Stjernen krymper og blir tettere før kjernefusjonen tennes."
+        });
+
+        // 2. Hovedserien ZAMS -> TAMS (u: 0.08 -> 0.55)
+        const msPhaseName = M < 0.5
+          ? "Hovedserien (Rød dverg)"
+          : (M < 1.5 ? "Hovedserien (Gul/hvit dverg)" : (M < 8 ? "Hovedserien (Blåhvit stjerne)" : "Hovedserien (Massiv O/B-stjerne)"));
+
+        waypoints.push({
+          u: 0.08,
+          age: t_pre,
+          T: zams.T,
+          L: zams.L,
+          curMass: M,
+          phase: msPhaseName,
+          desc: M >= 1.3
+            ? "Hydrogenfusjonen har tent i kjernen (ZAMS). På grunn av høy kjernetemperatur dominerer CNO-syklusen energiproduksjonen."
+            : "Hydrogenfusjonen har tent i kjernen (ZAMS). Proton-proton-kjeden omdanner hydrogen til helium i stabil hydrostatisk likevekt."
+        });
+
+        waypoints.push({
+          u: 0.31,
+          age: t_pre + t_ms * 0.5,
+          T: zams.T * (M > 2 ? 0.94 : 1.02),
+          L: zams.L * 1.35,
+          curMass: M * (M > 15 ? 0.95 : 0.999),
+          phase: msPhaseName,
+          desc: "Stjernen tilbringer rundt 90 % av sitt aktive liv på hovedserien. Etter hvert som hydrogen blir til helium i kjernen, øker tettheten og lysstyrken gradvis."
+        });
+
+        const t_tams = t_pre + t_ms;
+        waypoints.push({
+          u: 0.55,
+          age: t_tams,
+          T: zams.T * (M > 1.5 ? 0.82 : 0.96),
+          L: zams.L * 1.9,
+          curMass: M * (M > 15 ? 0.88 : 0.998),
+          phase: "Slutten av hovedserien (TAMS)",
+          desc: "Hydrogenet i selve kjernen er brukt opp. Kjernen trekker seg sammen og varmer opp gasslagene rundt."
+        });
+
+        // 3. Etter hovedserien (u: 0.55 -> 1.00 = 45 % av slideren)
+        if (M < 0.5) {
+          // Rød dverg -> Blå dverg -> Helium-hvit dverg
+          const t_end = t_tams * 1.15;
+          waypoints.push({
+            u: 0.72,
+            age: t_tams + (t_end - t_tams) * 0.4,
+            T: zams.T * 1.35,
+            L: zams.L * 2.4,
+            curMass: M * 0.99,
+            phase: "Blå dverg (Sen fase)",
+            desc: "Fordi røde dverger er fullt konvektive, har nesten alt hydrogen blitt til helium. Stjernen blir varmere og krymper uten å bli en rød kjempe."
+          });
+
+          waypoints.push({
+            u: 0.86,
+            age: t_tams + (t_end - t_tams) * 0.7,
+            T: 16000,
+            L: 0.015,
+            curMass: M * 0.98,
+            phase: "Helium-hvit dverg (Ung)",
+            desc: "Kjernen blir aldri varm nok (100 mill. K) til å fusjonere helium. Stjernen kollapser til en kompakt helium-hvit dverg."
+          });
+
+          waypoints.push({
+            u: 1.0,
+            age: t_end,
+            T: 4200,
+            L: 0.0001,
+            curMass: M * 0.98,
+            phase: "Avkjølt hvit dverg",
+            desc: "Stjerneresten stråler sakte ut sin gjenværende varme over ufattelige tidsrom og vil til slutt bli en kald svart dverg."
+          });
+
+        } else if (M <= 8.0) {
+          // Sol-lignende (0.5 - 2.0 M☉) & Mellomtung (2.0 - 8.0 M☉)
+          const postMsDuration = t_ms * (M < 2.0 ? 0.25 : 0.35);
+          const wdMass = Math.min(1.35, 0.43 + 0.105 * M);
+
+          waypoints.push({
+            u: 0.61,
+            age: t_tams + postMsDuration * 0.25,
+            T: Math.max(4600, zams.T * (M >= 2.0 ? 0.55 : 0.68)),
+            L: zams.L * 2.6,
+            curMass: M * 0.995,
+            phase: M >= 2.0 ? "Hertzsprung-gapet (Subkjempe)" : "Subkjempe (Skallbrenning)",
+            desc: M >= 2.0
+              ? "Stjernen krysser raskt gjennom Hertzsprung-gapet mot høyre i HR-diagrammet mens en inert heliumkjerne trekker seg sammen."
+              : "Hydrogen fusjonerer nå i et skall rundt en inert heliumkjerne. De ytre lagene utvider seg og kjøles ned."
+          });
+
+          const rgbL = Math.max(400, 1200 * Math.pow(M, 1.3));
+          const rgbT = Math.max(3150, 3900 - M * 75);
+          waypoints.push({
+            u: 0.69,
+            age: t_tams + postMsDuration * 0.55,
+            T: rgbT,
+            L: rgbL,
+            curMass: M * 0.92,
+            phase: "Rød kjempe (RGB)",
+            desc: M <= 2.0
+              ? "Stjernen svulmer opp til over 100 ganger sin opprinnelige radius. På toppen av kjempegrenen utløses et 'helium-flash' i den degenererte kjernen."
+              : "Enorm konvektiv kappe driver lysstyrken kraftig opp, mens overflatetemperaturen faller til rundt 3 500 K før helium tennes."
+          });
+
+          const hbL = Math.max(45, 55 * Math.pow(M, 1.8));
+          const hbT = M < 2.0 ? 4850 : Math.min(11500, 5200 + M * 750);
+          waypoints.push({
+            u: 0.76,
+            age: t_tams + postMsDuration * 0.80,
+            T: hbT,
+            L: hbL,
+            curMass: M * 0.85,
+            phase: M >= 2.0 ? "Blå løkke (Heliumbrenning)" : "Horisontalgrein / Rød klump",
+            desc: M >= 2.0
+              ? "Stjernen gjør en 'blå løkke' mot varmere temperaturer mens helium fusjonerer stabilt til karbon og oksygen i kjernen via trippel-alfa-prosessen."
+              : "Etter helium-flashet fusjonerer helium stabilt til karbon og oksygen i kjernen via trippel-alfa-prosessen, med et brennende hydrogenskall utenfor."
+          });
+
+          const agbL = Math.max(2500, 3800 * Math.pow(M, 1.25));
+          const agbT = Math.max(2950, 3450 - M * 55);
+          waypoints.push({
+            u: 0.82,
+            age: t_tams + postMsDuration * 0.96,
+            T: agbT,
+            L: agbL,
+            curMass: M * 0.65,
+            phase: "Asymptotisk kjempegren (AGB)",
+            desc: "Både hydrogen og helium er brukt opp i kjernen. Stjernen pulserer voldsomt med dobbel skallbrenning og blåser ut enorme mengder stjernevind."
+          });
+
+          waypoints.push({
+            u: 0.88,
+            age: t_tams + postMsDuration * 0.99,
+            T: 32000,
+            L: agbL * 0.75,
+            curMass: wdMass,
+            phase: "Planetarisk tåke (Post-AGB)",
+            desc: "De ytre gasslagene er kastet av og lyser opp som en planetarisk tåke rundt den blottlagte, glødende karbon-oksygen-kjernen."
+          });
+
+          waypoints.push({
+            u: 0.93,
+            age: t_tams + postMsDuration + 0.1,
+            T: 24000,
+            L: 0.08,
+            curMass: wdMass,
+            phase: "Hvit dverg (Ung)",
+            desc: "Kjernefusjonen har stanset helt. Stjernen er nå en ultratett hvit dverg på størrelse med Jorda, holdt oppe av elektrondegenereringstrykk."
+          });
+
+          waypoints.push({
+            u: 1.0,
+            age: t_tams + postMsDuration + 5.0,
+            T: 6200,
+            L: 0.0003,
+            curMass: wdMass,
+            phase: "Hvit dverg (Avkjølingsfase)",
+            desc: "Uten ny energiproduksjon kjøles den hvite dvergen langsomt ned gjennom milliarder av år og blir stadig lyssvakere."
+          });
+
+        } else {
+          // Massive stjerner (8.0 - 40.0 M☉)
+          const postMsDuration = t_ms * 0.14;
+          const isBlackHole = M > 20.0;
+          const remnantMass = isBlackHole ? (M * 0.35) : Math.min(2.1, 1.35 + (M - 8) * 0.06);
+
+          const sgL = zams.L * 2.1;
+          waypoints.push({
+            u: 0.64,
+            age: t_tams + postMsDuration * 0.35,
+            T: Math.max(11000, zams.T * 0.52),
+            L: sgL,
+            curMass: M * 0.82,
+            phase: "Blå superkjempe",
+            desc: "Stjernen beveger seg nesten horisontalt mot høyre i HR-diagrammet med enorm lysstyrke mens helium tennes i kjernen."
+          });
+
+          const rsgT = M > 25 ? 16500 : 3650;
+          waypoints.push({
+            u: 0.79,
+            age: t_tams + postMsDuration * 0.88,
+            T: rsgT,
+            L: sgL * 1.15,
+            curMass: M * (M > 25 ? 0.52 : 0.65),
+            phase: M > 25 ? "Wolf-Rayet-stjerne (WR)" : "Rød superkjempe",
+            desc: M > 25
+              ? "Ekstrem strålingsvind har blåst bort hele hydrogenkappen og blottlagt den glødende helium-/karbonkjernen. Tyngre grunnstoffer fusjonerer raskt frem mot jern."
+              : "Løkhinne-struktur i kjernen: tyngre og tyngre grunnstoffer (karbon, neon, oksygen, silisium) fusjonerer i lag helt til en jernkjerne dannes."
+          });
+
+          const t_sn = t_tams + postMsDuration;
+          waypoints.push({
+            u: 0.90,
+            age: t_sn,
+            T: 28000,
+            L: 1800000,
+            curMass: M * 0.60,
+            phase: "Supernova (Kjernekollaps)",
+            desc: "Jernkjernen kan ikke gi mer fusjonsenergi og kollapser på brøkdelen av et sekund! Sjokkbølgen sprenger stjernen i en supernova som i noen uker kan lyse like sterkt som en hel galakse – langt over toppen av diagrammet."
+          });
+
+          waypoints.push({
+            u: 1.0,
+            age: t_sn + 0.001,
+            T: isBlackHole ? 2600 : 38000,
+            L: isBlackHole ? 0.000012 : 0.00004,
+            curMass: remnantMass,
+            phase: isBlackHole ? "Sort hull (Stjernerest)" : "Nøytronstjerne / Pulsar",
+            desc: isBlackHole
+              ? "Kjernen var tyngre enn Tolman-Oppenheimer-Volkoff-grensen (~2,2 M☉) og kollapset til et sort hull på ca. " + remnantMass.toFixed(1).replace(".", ",") + " M☉."
+              : "Restkjernen ble presset sammen til en nøytronstjerne (" + remnantMass.toFixed(2).replace(".", ",") + " M☉) med diameter på bare ~20 km – der én teskje veier milliarder av tonn."
+          });
+        }
+
+        return {
+          waypoints,
+          msTimeGyr: t_ms,
+          totalTimeGyr: waypoints[waypoints.length - 1].age
+        };
+      }
+
+      function getStarStateAtProgress(track, u) {
+        if (!track || track.length === 0) {
+          return { u: 0, age: 0, T: 5772, L: 1, R: 1, curMass: 1, phase: "Hovedserien", desc: "" };
+        }
+        const clampedU = Math.max(0, Math.min(1, Number.isFinite(u) ? u : 0));
+
+        let idx = 0;
+        if (clampedU >= track[track.length - 1].u) {
+          idx = track.length - 2;
+        } else {
+          for (let i = 0; i < track.length - 1; i++) {
+            if (clampedU >= track[i].u && clampedU <= track[i + 1].u) {
+              idx = i;
+              break;
+            }
+          }
+        }
+
+        const p1 = track[idx];
+        const p2 = track[idx + 1];
+        const span = p2.u - p1.u;
+        const localT = span > 1e-9 ? Math.max(0, Math.min(1, (clampedU - p1.u) / span)) : 0;
+        const s = localT * localT * (3 - 2 * localT);
+
+        const logT1 = safeLog10(p1.T);
+        const logT2 = safeLog10(p2.T);
+        const logL1 = safeLog10(p1.L);
+        const logL2 = safeLog10(p2.L);
+
+        const T = Math.pow(10, logT1 + (logT2 - logT1) * s);
+        const L = Math.pow(10, logL1 + (logL2 - logL1) * s);
+        const age = p1.age + (p2.age - p1.age) * localT;
+        const curMass = p1.curMass + (p2.curMass - p1.curMass) * localT;
+        const R = Math.sqrt(Math.max(1e-12, L)) * Math.pow(5772 / Math.max(100, T), 2);
+        const activePoint = localT < 0.65 ? p1 : p2;
+
+        return {
+          u: clampedU,
+          age,
+          T,
+          L,
+          R,
+          curMass,
+          phase: activePoint.phase,
+          desc: activePoint.desc
+        };
+      }
+
+      function temperatureToRGB(kelvin) {
+        const temp = Math.max(2000, Math.min(40000, kelvin)) / 100;
+        let r, g, b;
+
+        if (temp <= 66) {
+          r = 255;
+          g = 99.4708025861 * Math.log(Math.max(1, temp)) - 161.1195681661;
+          if (temp <= 19) {
+            b = 0;
+          } else {
+            b = 138.5177312231 * Math.log(Math.max(1, temp - 10)) - 305.0447927307;
+          }
+        } else {
+          r = 329.698727446 * Math.pow(Math.max(1, temp - 60), -0.1332047592);
+          g = 288.1221695283 * Math.pow(Math.max(1, temp - 60), -0.0755148492);
+          b = 255;
+        }
+
+        r = Math.round(Math.max(0, Math.min(255, r)));
+        g = Math.round(Math.max(0, Math.min(255, g)));
+        b = Math.round(Math.max(0, Math.min(255, b)));
+
+        return { r, g, b, css: "rgb(" + r + "," + g + "," + b + ")" };
+      }
+
+      function getSpectralInfo(T, phase) {
+        if (phase.indexOf("Sort hull") !== -1) {
+          return { code: "Sort hull", colorName: "Sender ikke ut lys selv", noClass: true };
+        }
+        if (phase.indexOf("Nøytronstjerne") !== -1) {
+          return { code: "Nøytronstjerne", colorName: "Ekstremt varm / røntgen", noClass: true };
+        }
+        if (phase.indexOf("Supernova") !== -1) {
+          return { code: "Supernova", colorName: "Eksplosjon", noClass: true };
+        }
+
+        // Hvite dverger: D + sammensetning (A = hydrogen, den vanligste) + temperaturindeks 50 400 K / T
+        // («Hovedserien (Gul/hvit dverg)» er ikke en hvit dverg)
+        if (/hvit dverg/i.test(phase) && !/hovedserien/i.test(phase)) {
+          const idx = Math.max(1, Math.min(9, Math.round(50400 / Math.max(1000, T))));
+          return { code: "DA" + idx, colorName: T >= 10000 ? "Blåhvit" : (T >= 6000 ? "Hvit" : "Gulhvit") };
+        }
+
+        // Luminositetsklasse etter fase (Subkjempe må sjekkes før «kjempe»)
+        let suffix;
+        if (/superkjempe|hyperkjempe|wolf-rayet/i.test(phase)) suffix = "Ia";
+        else if (/subkjempe/i.test(phase)) suffix = "IV";
+        else if (/kjempe|horisontalgrein|blå løkke/i.test(phase)) suffix = "III";
+        else if (/protostjerne|pre-hovedserie|post-agb/i.test(phase)) suffix = "";
+        else suffix = "V";
+        const prefix = "";
+
+        let letter = "G";
+        let sub = 2;
+        let colorName = "Hvit";
+
+        if (T >= 30000) {
+          letter = "O"; sub = Math.max(0, Math.min(9, Math.floor((42000 - T) / 1300)));
+          colorName = "Dyp blåhvit";
+        } else if (T >= 10000) {
+          letter = "B"; sub = Math.max(0, Math.min(9, Math.floor((30000 - T) / 2200)));
+          colorName = "Blåhvit";
+        } else if (T >= 7500) {
+          letter = "A"; sub = Math.max(0, Math.min(9, Math.floor((10000 - T) / 270)));
+          colorName = "Hvit (svakt blålig)";
+        } else if (T >= 6000) {
+          letter = "F"; sub = Math.max(0, Math.min(9, Math.floor((7500 - T) / 165)));
+          colorName = "Hvit";
+        } else if (T >= 5200) {
+          letter = "G"; sub = Math.max(0, Math.min(9, Math.floor((6000 - T) / 88)));
+          colorName = "Hvit / gulhvit";
+        } else if (T >= 3700) {
+          letter = "K"; sub = Math.max(0, Math.min(9, Math.floor((5200 - T) / 165)));
+          colorName = "Oransje";
+        } else {
+          letter = "M"; sub = Math.max(0, Math.min(9, Math.floor((3700 - T) / 130)));
+          colorName = "Oransjerød / rød";
+        }
+
+        if (/wolf-rayet/i.test(phase)) {
+          return { code: "WR", colorName };
+        }
+        return {
+          code: prefix + letter + sub + suffix,
+          colorName
+        };
+      }
+
+      function formatNorwegianNumber(num, decimals) {
+        if (decimals === undefined) decimals = 2;
+        if (!Number.isFinite(num)) return "0";
+        if (num >= 10000) {
+          return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+        }
+        if (num >= 100) {
+          return num.toFixed(1).replace(".", ",");
+        }
+        if (num >= 1) {
+          return num.toFixed(decimals).replace(".", ",");
+        }
+        if (num >= 0.01) {
+          return num.toFixed(3).replace(".", ",");
+        }
+        return num.toExponential(2).replace(".", ",");
+      }
+
+      function formatAge(ageGyr) {
+        if (!Number.isFinite(ageGyr) || ageGyr <= 0) {
+          return { main: "0 år", sub: "Fødsel (0 Myr)" };
+        }
+        if (ageGyr < 0.001) {
+          const kyr = ageGyr * 1000000;
+          return {
+            main: formatNorwegianNumber(kyr, 0) + " tusen år",
+            sub: formatNorwegianNumber(ageGyr * 1000, 4) + " Myr"
+          };
+        }
+        if (ageGyr < 0.1) {
+          const myr = ageGyr * 1000;
+          return {
+            main: formatNorwegianNumber(myr, 1) + " Myr",
+            sub: formatNorwegianNumber(ageGyr, 4) + " Gyr"
+          };
+        }
+        const myr = Math.round(ageGyr * 1000);
+        return {
+          main: formatNorwegianNumber(ageGyr, 2) + " Gyr",
+          sub: myr.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " Myr"
+        };
+      }
+
+      /**
+       * =========================================================================
+       * TEGNING AV HR-DIAGRAM PÅ CANVAS
+       * =========================================================================
+       */
+      function getPlotArea(width, height) {
+        const isMobile = width < 500;
+        return {
+          left: isMobile ? 50 : 66,
+          right: width - (isMobile ? 16 : 24),
+          top: isMobile ? 42 : 48,
+          bottom: height - (isMobile ? 44 : 50)
+        };
+      }
+
+      function hrToPixel(T, L, plot, noClamp) {
+        // noClamp: brukes for radiuslinjene, som skal gå rett ut av diagrammet (klippes av ctx.clip)
+        const logT = noClamp ? safeLog10(T) : safeLog10(Math.max(2500, Math.min(42000, T)));
+        const logL = noClamp ? safeLog10(L) : safeLog10(Math.max(1e-5, Math.min(3e6, L)));
+
+        const normX = (HR_BOUNDS.logTMax - logT) / (HR_BOUNDS.logTMax - HR_BOUNDS.logTMin);
+        const normY = (HR_BOUNDS.logLMax - logL) / (HR_BOUNDS.logLMax - HR_BOUNDS.logLMin);
+
+        return {
+          x: plot.left + normX * (plot.right - plot.left),
+          y: plot.top + normY * (plot.bottom - plot.top)
+        };
+      }
+
+      function drawHRZones(plot) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(plot.left, plot.top, plot.right - plot.left, plot.bottom - plot.top);
+        ctx.clip();
+
+        // Hovedserie-båndet (diagonalt bånd fra varmt/lyst til kaldt/svakt)
+        const msPtsTop = [
+          hrToPixel(38000, 450000, plot),
+          hrToPixel(15000, 1800, plot),
+          hrToPixel(7500, 18, plot),
+          hrToPixel(5772, 2.2, plot),
+          hrToPixel(4000, 0.25, plot),
+          hrToPixel(2700, 0.004, plot)
+        ];
+        const msPtsBot = [
+          hrToPixel(2700, 0.0005, plot),
+          hrToPixel(4000, 0.04, plot),
+          hrToPixel(5772, 0.45, plot),
+          hrToPixel(7500, 4.0, plot),
+          hrToPixel(15000, 350, plot),
+          hrToPixel(38000, 90000, plot)
+        ];
+
+        ctx.beginPath();
+        msPtsTop.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+        msPtsBot.forEach(p => ctx.lineTo(p.x, p.y));
+        ctx.closePath();
+        ctx.fillStyle = "rgba(56, 189, 248, 0.065)";
+        ctx.fill();
+
+        // Superkjemper (øverst)
+        const sgPos = hrToPixel(8500, 160000, plot);
+        ctx.fillStyle = "rgba(168, 85, 247, 0.06)";
+        ctx.beginPath();
+        ctx.ellipse(sgPos.x, sgPos.y, (plot.right - plot.left) * 0.34, (plot.bottom - plot.top) * 0.09, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Kjemper (midten til høyre)
+        const gPos = hrToPixel(4300, 220, plot);
+        ctx.fillStyle = "rgba(251, 146, 60, 0.065)";
+        ctx.beginPath();
+        ctx.ellipse(gPos.x, gPos.y, (plot.right - plot.left) * 0.16, (plot.bottom - plot.top) * 0.13, -0.25, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Hvite dverger (nederst til venstre)
+        const wdPos = hrToPixel(15000, 0.003, plot);
+        ctx.fillStyle = "rgba(125, 211, 252, 0.06)";
+        ctx.beginPath();
+        ctx.ellipse(wdPos.x, wdPos.y, (plot.right - plot.left) * 0.18, (plot.bottom - plot.top) * 0.10, 0.38, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Sone-etiketter
+        ctx.font = "600 10.5px " + FONT;
+        ctx.fillStyle = "rgba(148, 163, 184, 0.42)";
+        ctx.textAlign = "center";
+
+        ctx.fillText("SUPERKJEMPER (Ia / Ib)", sgPos.x, sgPos.y - 4);
+        ctx.fillText("KJEMPER (III)", gPos.x, gPos.y);
+        ctx.fillText("HVITE DVERGER", wdPos.x, wdPos.y + 4);
+
+        const msLabelPos = hrToPixel(7600, 5.5, plot);
+        ctx.save();
+        ctx.translate(msLabelPos.x, msLabelPos.y);
+        ctx.rotate(0.55);
+        ctx.fillStyle = "rgba(56, 189, 248, 0.45)";
+        ctx.fillText("HOVEDSERIEN (V)", 0, 0);
+        ctx.restore();
+
+        ctx.restore();
+      }
+
+      function drawConstantRadiusLines(plot) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(plot.left, plot.top, plot.right - plot.left, plot.bottom - plot.top);
+        ctx.clip();
+
+        const radii = [
+          { R: 0.01, label: "0,01 R☉", labelT: 15000 },
+          { R: 0.1,  label: "0,1 R☉",  labelT: 11000 },
+          { R: 1.0,  label: "1 R☉",    labelT: 8500 },
+          { R: 10,   label: "10 R☉",   labelT: 6200 },
+          { R: 100,  label: "100 R☉",  labelT: 4600 },
+          { R: 1000, label: "1000 R☉", labelT: 3600 }
+        ];
+
+        ctx.setLineDash([2, 4]);
+        ctx.strokeStyle = "rgba(129, 140, 248, 0.28)";
+        ctx.lineWidth = 1;
+        ctx.font = "9.5px " + FONT;
+        ctx.fillStyle = "rgba(129, 140, 248, 0.55)";
+
+        radii.forEach(item => {
+          const T1 = 42000;
+          const L1 = Math.pow(item.R, 2) * Math.pow(T1 / 5772, 4);
+          const T2 = 2500;
+          const L2 = Math.pow(item.R, 2) * Math.pow(T2 / 5772, 4);
+
+          const p1 = hrToPixel(T1, L1, plot, true);
+          const p2 = hrToPixel(T2, L2, plot, true);
+
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.stroke();
+
+          const labelL = Math.pow(item.R, 2) * Math.pow(item.labelT / 5772, 4);
+          const lp = hrToPixel(item.labelT, labelL, plot, true);
+          if (lp.x > plot.left + 15 && lp.x < plot.right - 45 && lp.y > plot.top + 14 && lp.y < plot.bottom - 12) {
+            ctx.fillText(item.label, lp.x + 3, lp.y - 3);
+          }
+        });
+
+        ctx.restore();
+      }
+
+      function drawAxesAndGrid(W, H, plot) {
+        ctx.save();
+
+        // Horisontale rutenettlinjer (Lysstyrke log10)
+        ctx.font = "10.5px " + FONT;
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+
+        for (let exp = -5; exp <= 6; exp++) {
+          const L = Math.pow(10, exp);
+          const { y } = hrToPixel(5772, L, plot);
+          if (y < plot.top || y > plot.bottom) continue;
+
+          ctx.strokeStyle = exp === 0 ? "rgba(56, 189, 248, 0.25)" : "rgba(30, 45, 82, 0.5)";
+          ctx.lineWidth = exp === 0 ? 1.2 : 1;
+          ctx.beginPath();
+          ctx.moveTo(plot.left, y);
+          ctx.lineTo(plot.right, y);
+          ctx.stroke();
+
+          ctx.fillStyle = exp === 0 ? "#7dd3fc" : "#64748b";
+          const label = exp === 0 ? "1" : (exp === 1 ? "10" : (exp === -1 ? "0,1" : "10^" + exp));
+          ctx.fillText(label, plot.left - 7, y);
+        }
+
+        // Vertikale rutenettlinjer (Temperatur K)
+        const tempTicks = [40000, 20000, 10000, 6000, 4000, 3000];
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+
+        tempTicks.forEach(T => {
+          const { x } = hrToPixel(T, 1, plot);
+          if (x < plot.left || x > plot.right) return;
+
+          ctx.strokeStyle = "rgba(30, 45, 82, 0.5)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(x, plot.top);
+          ctx.lineTo(x, plot.bottom);
+          ctx.stroke();
+
+          ctx.fillStyle = "#64748b";
+          ctx.fillText((T / 1000) + "k", x, plot.bottom + 7);
+        });
+
+        // Spektralklasser øverst (O B A F G K M)
+        const spectralClasses = [
+          { letter: "O", T: 34000, color: "#9bb0ff" },
+          { letter: "B", T: 17000, color: "#aabfff" },
+          { letter: "A", T: 8600,  color: "#cad7ff" },
+          { letter: "F", T: 6600,  color: "#f8f7ff" },
+          { letter: "G", T: 5550,  color: "#fff4ea" },
+          { letter: "K", T: 4400,  color: "#ffd2a1" },
+          { letter: "M", T: 3100,  color: "#ffcc6f" }
+        ];
+
+        ctx.font = "700 11.5px " + FONT;
+        ctx.textBaseline = "bottom";
+        spectralClasses.forEach(sc => {
+          const { x } = hrToPixel(sc.T, 1, plot);
+          if (x >= plot.left + 8 && x <= plot.right - 8) {
+            ctx.fillStyle = sc.color;
+            ctx.fillText(sc.letter, x, plot.top - 7);
+          }
+        });
+
+        // Aksetitler
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "500 10.5px " + FONT;
+        ctx.textAlign = "center";
+        ctx.fillText("Effektiv overflatetemperatur T_eff (Kelvin)  →  Kalde", (plot.left + plot.right) / 2, H - 14);
+        ctx.fillText("Spektralklasse (O B A F G K M)", (plot.left + plot.right) / 2, 14);
+
+        ctx.save();
+        ctx.translate(14, (plot.top + plot.bottom) / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.fillText("Lysstyrke (L / L☉)", 0, 0);
+        ctx.restore();
+
+        // Ramme
+        ctx.strokeStyle = "rgba(51, 75, 133, 0.75)";
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(plot.left, plot.top, plot.right - plot.left, plot.bottom - plot.top);
+
+        ctx.restore();
+      }
+
+      function drawReferenceStars(plot) {
+        ctx.save();
+        REFERENCE_STARS.forEach(star => {
+          const pos = hrToPixel(star.temp, star.lum, plot);
+          star._px = pos.x;
+          star._py = pos.y;
+
+          const col = temperatureToRGB(star.temp);
+          const isHovered = state.hoveredStar && state.hoveredStar.name === star.name;
+
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, isHovered ? 5.5 : 3.2, 0, Math.PI * 2);
+          ctx.fillStyle = isHovered ? col.css : "rgba(" + col.r + "," + col.g + "," + col.b + ",0.6)";
+          ctx.fill();
+
+          if (star.name === "Sola" || isHovered) {
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.8)";
+            ctx.lineWidth = 1.1;
+            ctx.stroke();
+          }
+
+          ctx.font = isHovered ? "600 10.5px " + FONT : "10px " + FONT;
+          ctx.fillStyle = isHovered ? "#ffffff" : "rgba(148, 163, 184, 0.68)";
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          ctx.fillText(star.name === "Sola" ? "Sola (☉)" : star.name, pos.x + 6, pos.y);
+        });
+        ctx.restore();
+      }
+
+      function drawEvolutionTrack(plot) {
+        if (!state.track || state.track.length < 2) return;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(plot.left, plot.top, plot.right - plot.left, plot.bottom - plot.top);
+        ctx.clip();
+
+        // Fremtidig bane (stiplet)
+        ctx.beginPath();
+        const samples = 160;
+        for (let i = 0; i <= samples; i++) {
+          const u = i / samples;
+          const st = getStarStateAtProgress(state.track, u);
+          const p = hrToPixel(st.T, st.L, plot);
+          if (i === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        }
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.38)";
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        // Tilbakelagt bane (opplyst heltrukken)
+        if (state.progress > 0) {
+          ctx.beginPath();
+          const pastSamples = Math.max(2, Math.floor(samples * state.progress));
+          for (let i = 0; i <= pastSamples; i++) {
+            const u = (i / pastSamples) * state.progress;
+            const st = getStarStateAtProgress(state.track, u);
+            const p = hrToPixel(st.T, st.L, plot);
+            if (i === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          }
+          ctx.setLineDash([]);
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = 2.6;
+          ctx.shadowColor = "rgba(56, 189, 248, 0.65)";
+          ctx.shadowBlur = 8;
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+        }
+
+        // ZAMS-startpunkt
+        const zamsPt = state.track.find(w => w.u === 0.08);
+        if (zamsPt) {
+          const pz = hrToPixel(zamsPt.T, zamsPt.L, plot);
+          ctx.beginPath();
+          ctx.arc(pz.x, pz.y, 3, 0, Math.PI * 2);
+          ctx.fillStyle = "#38bdf8";
+          ctx.fill();
+        }
+
+        ctx.restore();
+      }
+
+      function drawCurrentStar(star, plot) {
+        const pos = hrToPixel(star.T, star.L, plot);
+        const col = temperatureToRGB(star.T);
+
+        ctx.save();
+
+        if (star.phase.indexOf("Sort hull") !== -1) {
+          const grad = ctx.createRadialGradient(pos.x, pos.y, 3, pos.x, pos.y, 16);
+          grad.addColorStop(0, "#000000");
+          grad.addColorStop(0.45, "#a855f7");
+          grad.addColorStop(1, "rgba(168, 85, 247, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, 16, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, 5, 0, Math.PI * 2);
+          ctx.fillStyle = "#000000";
+          ctx.strokeStyle = "#e879f9";
+          ctx.lineWidth = 1.5;
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+          return;
+        }
+
+        const visualRadius = Math.max(5.5, Math.min(20, 8.5 + safeLog10(Math.max(0.01, star.R)) * 3.8));
+        const glowRadius = visualRadius * (star.phase.indexOf("Supernova") !== -1 ? 3.5 : 2.4);
+
+        const glow = ctx.createRadialGradient(pos.x, pos.y, visualRadius * 0.2, pos.x, pos.y, glowRadius);
+        glow.addColorStop(0, "rgba(" + col.r + "," + col.g + "," + col.b + ",0.95)");
+        glow.addColorStop(0.45, "rgba(" + col.r + "," + col.g + "," + col.b + ",0.35)");
+        glow.addColorStop(1, "rgba(" + col.r + "," + col.g + "," + col.b + ",0)");
+
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, glowRadius, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, visualRadius, 0, Math.PI * 2);
+        ctx.fillStyle = col.css;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, visualRadius * 0.55, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.78)";
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, visualRadius + 5, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.55)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      function renderHRDiagram() {
+        const rect = container.getBoundingClientRect();
+        const W = Math.max(220, Math.floor(rect.width));
+        const H = Math.max(220, Math.floor(rect.height));
+        const dpr = window.devicePixelRatio || 1;
+
+        const targetW = Math.floor(W * dpr);
+        const targetH = Math.floor(H * dpr);
+        if (canvas.width !== targetW || canvas.height !== targetH) {
+          canvas.width = targetW;
+          canvas.height = targetH;
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const plot = getPlotArea(W, H);
+
+        // Bakgrunn
+        ctx.fillStyle = "#040711";
+        ctx.fillRect(0, 0, W, H);
+
+        const bgGrad = ctx.createRadialGradient(
+          plot.left + (plot.right - plot.left) * 0.45,
+          plot.top + (plot.bottom - plot.top) * 0.5,
+          20,
+          plot.left + (plot.right - plot.left) * 0.5,
+          plot.top + (plot.bottom - plot.top) * 0.5,
+          Math.max(W, H) * 0.7
+        );
+        bgGrad.addColorStop(0, "#0b1328");
+        bgGrad.addColorStop(1, "#040711");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(plot.left, plot.top, plot.right - plot.left, plot.bottom - plot.top);
+
+        if (state.showZones) drawHRZones(plot);
+        if (state.showRadii) drawConstantRadiusLines(plot);
+        drawAxesAndGrid(W, H, plot);
+        if (state.showRefStars) drawReferenceStars(plot);
+        drawEvolutionTrack(plot);
+
+        const currentStar = getStarStateAtProgress(state.track, state.progress);
+        drawCurrentStar(currentStar, plot);
+      }
+
+      /**
+       * Tegner visuell størrelsessammenligning med automatisk zoom-skala
+       */
+      function renderSizeComparison(star) {
+        const W = 104;
+        const H = 44;
+        const dpr = window.devicePixelRatio || 1;
+        if (sizeCanvas.width !== Math.floor(W * dpr) || sizeCanvas.height !== Math.floor(H * dpr)) {
+          sizeCanvas.width = Math.floor(W * dpr);
+          sizeCanvas.height = Math.floor(H * dpr);
+        }
+        sizeCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        sizeCtx.clearRect(0, 0, W, H);
+
+        const col = temperatureToRGB(star.T);
+        const centerY = H / 2 - 4;
+        const sunX = 26;
+        const starX = 72;
+
+        // Dynamisk zoom-skalering basert på forholdet R / R☉
+        let sunPx = 8;
+        let starPx = 8;
+        let scaleText = "Skala: 1,00× Solas radius";
+
+        if (star.phase.indexOf("Sort hull") !== -1) {
+          sunPx = 11;
+          starPx = 3;
+          scaleText = "Zoom: Kompakt sort hull";
+        } else if (star.R < 0.05) {
+          // Hvit dverg / nøytronstjerne: vis Sola stor og stjernen som prikk
+          sunPx = 13;
+          starPx = Math.max(1.8, sunPx * Math.max(0.01, star.R));
+          scaleText = "Zoom: Kompakt rest (" + formatNorwegianNumber(star.R, 3) + " R☉)";
+        } else if (star.R <= 3.5) {
+          // Nær solstørrelse: direkte proporsjonal visning!
+          const maxR = Math.max(1, star.R);
+          const pxPerSolar = 12 / maxR;
+          sunPx = Math.max(3.5, pxPerSolar);
+          starPx = Math.max(3.5, pxPerSolar * star.R);
+          scaleText = "Direkte skala: " + formatNorwegianNumber(star.R, 2) + "× Sola";
+        } else {
+          // Kjempe / Superkjempe: krymp Sola til prikk og vis kjempen stor
+          starPx = 14.5;
+          sunPx = Math.max(1.6, starPx / Math.pow(star.R, 0.55));
+          scaleText = "Utzoomet: " + formatNorwegianNumber(star.R, 0) + "× Solas radius";
+        }
+
+        document.getElementById("scaleNote").textContent = scaleText;
+
+        // Tegn Sola
+        sizeCtx.beginPath();
+        sizeCtx.arc(sunX, centerY, sunPx, 0, Math.PI * 2);
+        sizeCtx.fillStyle = "#fde047";
+        sizeCtx.fill();
+
+        sizeCtx.font = "9px " + FONT;
+        sizeCtx.fillStyle = "#94a3b8";
+        sizeCtx.textAlign = "center";
+        sizeCtx.fillText("Sola", sunX, H - 3);
+
+        // Tegn valgt stjerne
+        if (star.phase.indexOf("Sort hull") !== -1) {
+          sizeCtx.beginPath();
+          sizeCtx.arc(starX, centerY, 4.5, 0, Math.PI * 2);
+          sizeCtx.fillStyle = "#000000";
+          sizeCtx.strokeStyle = "#c084fc";
+          sizeCtx.lineWidth = 1.5;
+          sizeCtx.fill();
+          sizeCtx.stroke();
+        } else {
+          const g = sizeCtx.createRadialGradient(starX, centerY, 0.5, starX, centerY, starPx * 1.3);
+          g.addColorStop(0, col.css);
+          g.addColorStop(0.75, col.css);
+          g.addColorStop(1, "rgba(0,0,0,0)");
+          sizeCtx.fillStyle = g;
+          sizeCtx.beginPath();
+          sizeCtx.arc(starX, centerY, starPx * 1.3, 0, Math.PI * 2);
+          sizeCtx.fill();
+        }
+
+        sizeCtx.fillStyle = "#cbd5e1";
+        sizeCtx.fillText("Stjernen", starX, H - 3);
+      }
+
+      /**
+       * =========================================================================
+       * UI-OPPDATERING & INTERAKSJON
+       * =========================================================================
+       */
+      function rebuildModel(keepRelativePhase) {
+        const model = generateEvolutionTrack(state.mass);
+        state.track = model.waypoints;
+        state.msTimeGyr = model.msTimeGyr;
+        state.totalTimeGyr = model.totalTimeGyr;
+
+        // Pre-sample punkter langs sporet for rask klikk/dra-spoling i diagrammet
+        state.sampledTrack = [];
+        for (let i = 0; i <= 250; i++) {
+          const u = i / 250;
+          const st = getStarStateAtProgress(state.track, u);
+          state.sampledTrack.push({ u, T: st.T, L: st.L });
+        }
+
+        if (!keepRelativePhase || !state.hasUserAdjustedAge) {
+          state.progress = 0;
+        }
+
+        document.getElementById("msDurationLabel").textContent =
+          "Hovedserie: ~" + formatAge(state.msTimeGyr).main;
+        document.getElementById("totalDurationLabel").textContent =
+          "Slutt: ~" + formatAge(state.totalTimeGyr).main;
+
+        const bar = document.getElementById("phaseTimelineBar");
+        bar.innerHTML =
+          '<div style="width:8%;background:rgba(245,158,11,0.75);height:100%;" title="Protostjerne"></div>' +
+          '<div style="width:47%;background:rgba(56,189,248,0.85);height:100%;" title="Hovedserien"></div>' +
+          '<div style="width:33%;background:rgba(251,113,133,0.85);height:100%;" title="Kjempe / Superkjempe"></div>' +
+          '<div style="width:12%;background:rgba(129,140,248,0.85);height:100%;" title="Sluttstadium"></div>';
+
+        updatePresetHighlight();
+        updateUI();
+      }
+
+      function updatePresetHighlight() {
+        document.querySelectorAll(".preset-btn").forEach(btn => {
+          const m = parseFloat(btn.getAttribute("data-mass"));
+          if (Math.abs(m - state.mass) < 0.03) {
+            btn.classList.add("active");
+          } else {
+            btn.classList.remove("active");
+          }
+        });
+      }
+
+      function updateUI() {
+        const star = getStarStateAtProgress(state.track, state.progress);
+        state.ageGyr = star.age;
+
+        document.getElementById("massDisplay").textContent = formatNorwegianNumber(state.mass, 2);
+        const ageFormatted = formatAge(star.age);
+        document.getElementById("ageDisplay").textContent = ageFormatted.main;
+        document.getElementById("ageSubDisplay").textContent = "(" + ageFormatted.sub + ")";
+        ageSlider.value = Math.round(state.progress * 1000);
+
+        document.getElementById("phaseNameDisplay").textContent = star.phase;
+        const spec = getSpectralInfo(star.T, star.phase);
+        const badge = document.getElementById("spectralBadge");
+        badge.textContent = spec.noClass
+          ? spec.code
+          : ("Klasse " + spec.code);
+
+        document.getElementById("lumDisplay").textContent = formatNorwegianNumber(star.L, 2) + " L☉";
+        const watts = star.L * 3.828e26;
+        document.getElementById("lumSubDisplay").textContent = watts.toExponential(2).replace(".", ",") + " W";
+
+        document.getElementById("tempDisplay").textContent =
+          Math.round(star.T).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " K";
+        document.getElementById("colorNameDisplay").textContent = spec.colorName;
+
+        if (star.phase.indexOf("Sort hull") !== -1) {
+          const rsKm = 2.95 * star.curMass;
+          document.getElementById("radiusDisplay").textContent = formatNorwegianNumber(rsKm, 1) + " km";
+          document.getElementById("radiusKmDisplay").textContent = "Schwarzschild-radius";
+        } else if (star.phase.indexOf("Nøytronstjerne") !== -1) {
+          document.getElementById("radiusDisplay").textContent = "~11 km";
+          document.getElementById("radiusKmDisplay").textContent = "0,000016 R☉";
+        } else {
+          document.getElementById("radiusDisplay").textContent = formatNorwegianNumber(star.R, 2) + " R☉";
+          const km = star.R * 696340;
+          document.getElementById("radiusKmDisplay").textContent = km > 1e8
+            ? (km / 1e6).toFixed(0) + " mill. km"
+            : Math.round(km).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " km";
+        }
+
+        document.getElementById("currentMassDisplay").textContent =
+          spec.code + " • " + formatNorwegianNumber(star.curMass, 2) + " M☉";
+        const massPct = Math.round((star.curMass / Math.max(0.01, state.mass)) * 100);
+        document.getElementById("remnantLabel").textContent = massPct + " % av initialmasse";
+
+        document.getElementById("physicsExplanation").textContent = star.desc;
+
+        renderHRDiagram();
+        renderSizeComparison(star);
+      }
+
+      function sliderToMass(val) {
+        const minLog = Math.log10(0.1);
+        const maxLog = Math.log10(40.0);
+        const logM = minLog + (val / 1000) * (maxLog - minLog);
+        return Math.pow(10, logM);
+      }
+
+      function massToSlider(mass) {
+        const minLog = Math.log10(0.1);
+        const maxLog = Math.log10(40.0);
+        const logM = safeLog10(Math.max(0.1, Math.min(40, mass)));
+        return Math.round(((logM - minLog) / (maxLog - minLog)) * 1000);
+      }
+
+      function setPresetMass(M) {
+        state.mass = M;
+        state.hasUserAdjustedAge = false;
+        massSlider.value = massToSlider(M);
+        rebuildModel(false);
+      }
+
+      function setSpeed(spd) {
+        state.speed = spd;
+        document.querySelectorAll(".speed-btn").forEach(btn => {
+          const active = Number(btn.getAttribute("data-speed")) === spd;
+          if (active) btn.classList.add("active");
+          else btn.classList.remove("active");
+        });
+      }
+
+      function togglePlay() {
+        state.isPlaying = !state.isPlaying;
+        if (state.isPlaying) {
+          state.hasUserAdjustedAge = true;
+          if (state.progress >= 0.999) {
+            state.progress = 0;
+          }
+        }
+        document.getElementById("playIcon").style.display = state.isPlaying ? "none" : "inline";
+        document.getElementById("pauseIcon").style.display = state.isPlaying ? "inline" : "none";
+        document.getElementById("playBtnText").textContent = state.isPlaying ? "Pause" : "Spill av";
+      }
+
+      /**
+       * Finner nærmeste punkt på stjernens utviklingsspor ved klikk/dra i HR-diagrammet
+       */
+      function scrubTrackAtClientXY(clientX, clientY, maxDistPx) {
+        const rect = canvas.getBoundingClientRect();
+        const mx = clientX - rect.left;
+        const my = clientY - rect.top;
+        const plot = getPlotArea(rect.width, rect.height);
+
+        let bestDist = Infinity;
+        let bestU = null;
+
+        for (let i = 0; i < state.sampledTrack.length; i++) {
+          const pt = state.sampledTrack[i];
+          const px = hrToPixel(pt.T, pt.L, plot);
+          const d = Math.hypot(mx - px.x, my - px.y);
+          if (d < bestDist) {
+            bestDist = d;
+            bestU = pt.u;
+          }
+        }
+
+        if (bestU !== null && bestDist <= maxDistPx) {
+          state.hasUserAdjustedAge = true;
+          state.progress = bestU;
+          updateUI();
+          return true;
+        }
+        return false;
+      }
+
+      // Event Listeners for kontroller
+      document.querySelectorAll(".preset-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const m = parseFloat(btn.getAttribute("data-mass"));
+          if (Number.isFinite(m)) setPresetMass(m);
+        });
+      });
+
+      document.querySelectorAll(".speed-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const s = Number(btn.getAttribute("data-speed"));
+          if (Number.isFinite(s)) setSpeed(s);
+        });
+      });
+
+      massSlider.addEventListener("input", e => {
+        state.mass = sliderToMass(Number(e.target.value));
+        rebuildModel(true);
+      });
+
+      ageSlider.addEventListener("input", e => {
+        state.hasUserAdjustedAge = true;
+        state.progress = Number(e.target.value) / 1000;
+        updateUI();
+      });
+
+      playPauseBtn.addEventListener("click", togglePlay);
+
+      resetBtn.addEventListener("click", () => {
+        state.hasUserAdjustedAge = false;
+        state.progress = 0;
+        updateUI();
+      });
+
+      document.getElementById("toggleRefStars").addEventListener("change", e => {
+        state.showRefStars = e.target.checked;
+        renderHRDiagram();
+      });
+
+      document.getElementById("toggleZones").addEventListener("change", e => {
+        state.showZones = e.target.checked;
+        renderHRDiagram();
+      });
+
+      document.getElementById("toggleRadii").addEventListener("change", e => {
+        state.showRadii = e.target.checked;
+        renderHRDiagram();
+      });
+
+      // Interaksjon på HR-canvas (klikk/dra langs sporet + tooltip for referansestjerner)
+      canvas.addEventListener("pointerdown", e => {
+        if (scrubTrackAtClientXY(e.clientX, e.clientY, 42)) {
+          state.isScrubbing = true;
+          if (state.isPlaying) togglePlay();
+          canvas.setPointerCapture(e.pointerId);
+        }
+      });
+
+      canvas.addEventListener("pointermove", e => {
+        if (state.isScrubbing) {
+          scrubTrackAtClientXY(e.clientX, e.clientY, 9999);
+          tooltip.style.display = "none";
+          return;
+        }
+
+        if (!state.showRefStars) {
+          tooltip.style.display = "none";
+          return;
+        }
+
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+
+        let found = null;
+        for (let i = 0; i < REFERENCE_STARS.length; i++) {
+          const star = REFERENCE_STARS[i];
+          if (star._px !== undefined) {
+            if (Math.hypot(mx - star._px, my - star._py) < 14) {
+              found = star;
+              break;
+            }
+          }
+        }
+
+        if (found !== state.hoveredStar) {
+          state.hoveredStar = found;
+          renderHRDiagram();
+        }
+
+        if (found) {
+          tooltip.innerHTML =
+            '<div style="font-weight:600;color:#FDFDFD;">' + found.name + "</div>" +
+            '<div style="color:#E3C4B9;font-size:10.5px;">' + found.type + "</div>" +
+            '<div style="color:#DCD6D2;margin-top:3px;">' + found.desc + "</div>" +
+            '<div style="color:#A2948B;font-size:10px;margin-top:3px;">T: ' +
+            found.temp + " K • L: " + formatNorwegianNumber(found.lum) + " L☉</div>";
+          tooltip.style.left = Math.min(rect.width - 230, mx + 12) + "px";
+          tooltip.style.top = Math.max(8, my - 18) + "px";
+          tooltip.style.display = "block";
+          canvas.style.cursor = "pointer";
+        } else {
+          tooltip.style.display = "none";
+          canvas.style.cursor = "crosshair";
+        }
+      });
+
+      canvas.addEventListener("pointerup", e => {
+        if (state.isScrubbing) {
+          state.isScrubbing = false;
+          try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+        }
+      });
+
+      canvas.addEventListener("pointerleave", () => {
+        state.hoveredStar = null;
+        tooltip.style.display = "none";
+        renderHRDiagram();
+      });
+
+      // Animasjonsløkke
+      let lastTimestamp = 0;
+      function animationLoop(timestamp) {
+        if (!lastTimestamp) lastTimestamp = timestamp;
+        const dt = Math.min(0.1, (timestamp - lastTimestamp) / 1000);
+        lastTimestamp = timestamp;
+
+        if (state.isPlaying) {
+          const deltaProgress = dt * 0.055 * state.speed;
+          state.progress += deltaProgress;
+
+          if (state.progress >= 1.0) {
+            state.progress = 1.0;
+            togglePlay();
+          }
+          updateUI();
+        }
+
+        requestAnimationFrame(animationLoop);
+      }
+
+      // Responsiv skalering med ResizeObserver
+      if (typeof ResizeObserver !== "undefined") {
+        const resizeObserver = new ResizeObserver(() => {
+          renderHRDiagram();
+        });
+        resizeObserver.observe(container);
+      }
+      window.addEventListener("resize", renderHRDiagram);
+
+      // Oppstart
+      setPresetMass(1.0);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => updateUI());
+      }
+      requestAnimationFrame(() => {
+        renderHRDiagram();
+        requestAnimationFrame(animationLoop);
+      });
+    })();
+  </script>
+
+      </div><!-- /.wp-embed -->
+
+      <div class="sim-cards-section">
+        <div class="sim-cards">
+          <button class="sim-card" type="button" data-modal="forklaring" style="background-image:url('/media/card-forklaring.jpg')">
+            <span class="sim-card-label" data-i18n="card-forklaring-label">Forklaring</span>
+          </button>
+          <button class="sim-card" type="button" data-modal="utforskning" style="background-image:url('/media/card-utforskning.jpg')">
+            <span class="sim-card-label" data-i18n="card-utforskning-label">Forslag til utforskning</span>
+          </button>
+          <button class="sim-card" type="button" data-modal="lignende" style="background-image:url('/media/card-lignende.jpg')">
+            <span class="sim-card-label" data-i18n="card-lignende-label">Lignende simuleringer</span>
+          </button>
+          <div class="sim-card sim-card--empty" aria-hidden="true">
+            <span class="sim-card-label" data-i18n="card-empty-label">Kommer snart</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-modal-overlay" id="simModalOverlay" hidden>
+        <div class="sim-modal" role="dialog" aria-modal="true">
+          <button class="sim-modal-close" type="button" data-i18n-attr="aria-label:sim-modal-close-aria" aria-label="Lukk">&times;</button>
+          <div class="sim-modal-body" id="simModalBody"></div>
+        </div>
+      </div>
+
+      <!-- Hidden templates, copied into the popup above by /js/sim-cards.js -->
+      <div id="modal-content-forklaring" hidden>
+        <h2 data-i18n="card-forklaring-label">Forklaring</h2>
+        <p>Sola har en overflatetemperatur på 5772 K og sender ut en bestemt mengde lys hvert sekund. Kall den lysmengden $L_\odot$, og sett et punkt for Sola i et diagram med temperatur bortover og lysstyrke oppover. Gjør det samme for Sirius, Betelgeuse og tusenvis av andre stjerner, og du får et <strong>Hertzsprung–Russell-diagram</strong> (HR-diagram). Stjernene havner ikke hvor som helst: de fleste ligger langs et skrått bånd, og resten samler seg i noen få klynger.</p>
+        <p>Diagrammet har to særheter du må vite om. Temperaturen <em>synker</em> mot høyre: varme, blåhvite stjerner står til venstre, kalde, røde til høyre. Og lysstyrken står på en logaritmisk skala, der hvert steg oppover betyr ti ganger mer lys. Det er nødvendig fordi stjernene spenner fra en hundretusendel av Solas lysstyrke til en million ganger mer.</p>
+        <h3>Hovedserien: der stjernene lever mesteparten av livet</h3>
+        <p>Det skrå båndet heter <strong>hovedserien</strong>. Der ligger alle stjerner som smelter hydrogen til helium i kjernen, og det er massen som bestemmer hvor på båndet en stjerne havner. Dra massen i simuleringen fra 0,2 til 15 solmasser, og se startpunktet flytte seg oppover mot venstre: tyngre stjerner er både varmere og mye mer lyssterke.</p>
+        <p>Det har en pris. En stjerne med dobbelt så stor masse som Sola har dobbelt så mye drivstoff, men lyser omtrent 16 ganger sterkere. Den bruker altså opp hydrogenet på rundt $2/16$ av Solas tid. Sola holder på i omtrent 10 milliarder år, så du kan regne grovt slik:</p>
+        <p>$$t \approx 10\ \text{milliarder år} \cdot \frac{M/M_\odot}{L/L_\odot}$$</p>
+        <p>For den doble sola gir det litt over én milliard år. En stjerne på 15 solmasser er ferdig etter omtrent ti millioner år, mens en rød dverg på 0,2 solmasser kan holde på i hundrevis av milliarder år. Ingen røde dverger har derfor rukket å forlate hovedserien ennå: universet er bare 13,8 milliarder år gammelt.</p>
+        <h3>Når hydrogenet i kjernen tar slutt</h3>
+        <p>Trykk «Spill av» med Sola valgt. I milliarder av år flytter punktet seg nesten ikke. Så går hydrogenet i kjernen tom, og stjernen begynner å bevege seg: de ytre lagene blåses opp og kjøles ned, og punktet vandrer mot høyre og oppover til den blir en <strong>rød kjempe</strong>. Etter hvert kaster stjernen av seg de ytre lagene, og igjen ligger den varme, lille kjernen, en <strong>hvit dverg</strong>, nede til venstre. Der kjøles den langsomt ned og glir nedover mot høyre.</p>
+        <p>Velger du en stjerne på mer enn rundt 8 solmasser, går det annerledes. Den blir en superkjempe, smelter stadig tyngre grunnstoffer helt fram til jern, og ender i en supernova. Det som blir igjen, er en nøytronstjerne eller et sort hull. Ingen av dem hører egentlig hjemme i et HR-diagram, så simuleringen bare markerer dem i kanten.</p>
+        <p>Legg merke til at tidslinjen ikke er jevn. De korte, dramatiske fasene etter hovedserien har fått nesten halve glidebryteren, selv om de til sammen varer en liten brøkdel av stjernens liv. Ellers ville du ikke sett dem i det hele tatt.</p>
+        <h3>Radiuslinjene</h3>
+        <p>De prikkede linjene viser stjerner med samme radius. De kommer fra Stefan–Boltzmanns lov: en varm flate stråler mer per kvadratmeter, og en stor flate har flere kvadratmeter. Målt i forhold til Sola blir det</p>
+        <p>$$\frac{L}{L_\odot} = \left(\frac{R}{R_\odot}\right)^2 \left(\frac{T}{T_\odot}\right)^4$$</p>
+        <p>Betelgeuse er bare 3500 K varm, men lyser omtrent 126 000 ganger sterkere enn Sola. Løser du for radien, får du $R \approx \sqrt{126\,000}\cdot(5772/3500)^2 \approx 960\,R_\odot$. Lagt der Sola er, ville Betelgeuse nådd langt forbi Mars, nesten ut til Jupiter. Et punkt øverst til høyre i diagrammet er altså en enorm stjerne, og et punkt nederst til venstre en bitteliten en.</p>
+        <p>Husk at simuleringen er en forenkling: sporene er tegnet gjennom noen få typiske punkter for hver masse, ikke regnet ut fra fullstendige stjernemodeller. Formen og rekkefølgen stemmer, men tallene er omtrentlige.</p>
+      </div>
+      <div id="modal-content-utforskning" hidden>
+        <h2 data-i18n="card-utforskning-label">Forslag til utforskning</h2>
+        <p class="sim-modal-empty" data-i18n="card-utforskning-empty">Ingen forslag til utforskning er lagt til for denne simuleringen ennå.</p>
+      </div>
+      <div id="modal-content-lignende-heading" hidden>
+        <h2 data-i18n="card-lignende-label">Lignende simuleringer</h2>
+      </div>
+    </div><!-- /.sim-content-width -->
+    </div>
+  </section>
+
+  <script src="/js/theme.js" defer></script>
+  <script src="/js/i18n.js" defer></script>
+  <script src="/js/sim-cards.js" defer></script>
+
+  <footer class="site-footer">
+    <div class="wide">
+      <div class="footer-contact">
+        <p class="footer-contact-heading" data-i18n="footer-contact-heading">Lære med KI</p>
+        <p class="footer-contact-text"><span data-i18n="footer-contact-p1">Denne siden samler nyttige interaktive simuleringer laget med KI. Har du laget en simulering, må du gjerne </span><a href="mailto:vidarsko@gmail.com" data-i18n="footer-contact-link1">sende den til meg</a><span data-i18n="footer-contact-p2">, eller les mer på </span><a href="https://xn--lremedki-j0a.no/lag-interaktive-simuleringer" data-i18n="footer-contact-link2">min blogg om å lære med KI</a>.</p>
+      </div>
+      <div class="footer-bottom">
+        <p data-i18n="footer-copyright">Copyright 2026 – Skolesim</p>
+        <nav><a href="/personvernerklaering/" data-i18n="footer-privacy">Personvernerklæring</a></nav>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

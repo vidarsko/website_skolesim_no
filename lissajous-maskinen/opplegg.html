@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lissajous-maskinen</title>
+    <link rel="stylesheet" href="/css/fonts.css">
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+        // raft-editorial-paletten (skolesim.no) for alt rundt lerretet. Selve tegningen
+        // (mørk skjerm, cyan og magenta hjul, grønt spor) er kunstverket og står urørt.
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        raft: {
+                            bg: '#EBE8E6',
+                            panel: '#F1EEEC',
+                            fg: '#1D1F25',
+                            'fg-hover': '#3A3D45',
+                            accent: '#C26148',
+                            'accent-hover': '#AC5039',
+                            line: '#D5CFC9',
+                            muted: '#7A6860',
+                            'muted-hover': '#5F534D',
+                            track: '#DCD6D2'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Readex Pro"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            background-color: #EBE8E6;
+            color: #1D1F25;
+            font-family: "Readex Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        canvas {
+            background-color: #0f172a;
+            border-radius: 8px;
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        /* Fargeprikk som knytter kontrollgruppa til hjulet sitt på lerretet */
+        .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+    </style>
+</head>
+<body class="px-4 pt-4 md:px-6 md:pt-6 flex flex-col items-center">
+
+    <header class="mb-6 text-center max-w-3xl">
+        <p class="text-raft-muted text-lg">
+            Utforsk hvordan to roterende hjul kan skape fantastiske, uendelige mønstre.
+        </p>
+    </header>
+
+    <main class="mb-4 md:mb-6 w-full max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Kontrollpanel -->
+        <aside class="lg:col-span-4 bg-raft-panel border border-raft-line p-5 rounded-lg flex flex-col gap-5">
+
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-raft-line pb-3">
+                <h2 class="text-xl font-semibold text-raft-fg">Kontroller</h2>
+                <div class="flex gap-2">
+                    <button id="play-btn" class="bg-raft-accent hover:bg-raft-accent-hover text-white py-2 px-3 rounded-[3px] font-semibold transition-colors flex items-center justify-center gap-1" title="Spill av">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" /></svg>
+                        Play
+                    </button>
+                    <button id="pause-btn" class="bg-raft-muted hover:bg-raft-muted-hover text-white py-2 px-3 rounded-[3px] font-semibold transition-colors flex items-center justify-center gap-1" title="Pause">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v4a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd" /></svg>
+                        Pause
+                    </button>
+                </div>
+            </div>
+
+            <!-- X-kontroller -->
+            <div class="p-3 border border-raft-line border-l-4 border-l-cyan-400 bg-white/60 rounded-lg flex flex-col gap-3">
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-medium text-raft-fg"><span class="swatch bg-cyan-400"></span>Fart: Øvre hjul (X)</label>
+                    <div class="flex items-center gap-3">
+                        <input type="range" id="freqX-slider" min="0.1" max="10" step="0.1" value="3" class="w-full h-2 rounded-lg appearance-none cursor-pointer bg-raft-track accent-cyan-500">
+                        <input type="number" id="freqX-number" min="0.1" max="10" step="0.1" value="3" class="w-16 bg-white border border-raft-line text-center rounded-[3px] py-1 focus:outline-none focus:border-raft-accent text-raft-fg font-semibold">
+                    </div>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-medium text-raft-fg">Størrelse: Øvre hjul</label>
+                    <div class="flex items-center gap-3">
+                        <input type="range" id="radiusX-slider" min="10" max="150" step="1" value="100" class="w-full h-2 rounded-lg appearance-none cursor-pointer bg-raft-track accent-cyan-500">
+                        <input type="number" id="radiusX-number" min="10" max="150" step="1" value="100" class="w-16 bg-white border border-raft-line text-center rounded-[3px] py-1 focus:outline-none focus:border-raft-accent text-raft-fg font-semibold">
+                    </div>
+                </div>
+                <label class="flex items-center gap-2 cursor-pointer text-sm text-raft-fg">
+                    <input type="checkbox" id="revX" class="w-4 h-4 accent-cyan-500 rounded"> Snu rotasjonsretning (X)
+                </label>
+            </div>
+
+            <!-- Y-kontroller -->
+            <div class="p-3 border border-raft-line border-l-4 border-l-fuchsia-400 bg-white/60 rounded-lg flex flex-col gap-3">
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-medium text-raft-fg"><span class="swatch bg-fuchsia-400"></span>Fart: Venstre hjul (Y)</label>
+                    <div class="flex items-center gap-3">
+                        <input type="range" id="freqY-slider" min="0.1" max="10" step="0.1" value="2" class="w-full h-2 rounded-lg appearance-none cursor-pointer bg-raft-track accent-fuchsia-500">
+                        <input type="number" id="freqY-number" min="0.1" max="10" step="0.1" value="2" class="w-16 bg-white border border-raft-line text-center rounded-[3px] py-1 focus:outline-none focus:border-raft-accent text-raft-fg font-semibold">
+                    </div>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-medium text-raft-fg">Størrelse: Venstre hjul</label>
+                    <div class="flex items-center gap-3">
+                        <input type="range" id="radiusY-slider" min="10" max="150" step="1" value="100" class="w-full h-2 rounded-lg appearance-none cursor-pointer bg-raft-track accent-fuchsia-500">
+                        <input type="number" id="radiusY-number" min="10" max="150" step="1" value="100" class="w-16 bg-white border border-raft-line text-center rounded-[3px] py-1 focus:outline-none focus:border-raft-accent text-raft-fg font-semibold">
+                    </div>
+                </div>
+                <label class="flex items-center gap-2 cursor-pointer text-sm text-raft-fg">
+                    <input type="checkbox" id="revY" class="w-4 h-4 accent-fuchsia-500 rounded"> Snu rotasjonsretning (Y)
+                </label>
+            </div>
+
+            <!-- Faseforskyvning -->
+            <div class="flex flex-col gap-2">
+                <label class="text-sm font-medium text-raft-fg">Fase (Forsprang i grader)</label>
+                <div class="flex items-center gap-3">
+                    <input type="range" id="phase-slider" min="0" max="360" step="1" value="90" class="w-full h-2 rounded-lg appearance-none cursor-pointer bg-raft-track accent-raft-accent">
+                    <input type="number" id="phase-number" min="0" max="360" step="1" value="90" class="w-16 bg-white border border-raft-line text-center rounded-[3px] py-1 focus:outline-none focus:border-raft-accent text-raft-fg font-semibold">
+                </div>
+            </div>
+
+            <!-- Action knapper nederst i panelet -->
+            <div class="flex flex-col gap-3 mt-2">
+                <button id="reset-btn" class="bg-white hover:bg-raft-panel text-raft-fg border border-raft-line font-semibold py-3 px-4 rounded-[3px] transition-colors flex items-center justify-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd" />
+                    </svg>
+                    Nullstill
+                </button>
+                <button id="download-btn" class="bg-raft-fg hover:bg-raft-fg-hover text-white font-semibold py-3 px-4 rounded-[3px] transition-colors flex items-center justify-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd" />
+                    </svg>
+                    Last ned kurven (SVG)
+                </button>
+            </div>
+        </aside>
+
+        <!-- Canvas Område -->
+        <section class="lg:col-span-8 flex justify-center items-center w-full">
+            <canvas id="lissajous-canvas" width="800" height="800" class="w-full max-w-[800px] aspect-square"></canvas>
+        </section>
+    </main>
+
+    <script>
+        const canvas = document.getElementById('lissajous-canvas');
+        const ctx = canvas.getContext('2d');
+
+        const width = canvas.width;
+        const height = canvas.height;
+        const topCircle = { x: 500, y: 150 };
+        const leftCircle = { x: 150, y: 500 };
+        const drawingCenter = { x: 500, y: 500 };
+
+        const COLOR_TOP = '#22d3ee';      // Cyan
+        const COLOR_LEFT = '#e879f9';     // Fuchsia/Magenta
+        const COLOR_TRACE = '#4ade80';    // Neon Grønn
+
+        let isPlaying = false;
+        let time = 0;
+        let path = [];
+        let animationId;
+
+        function setupControls(sliderId, numberId) {
+            const slider = document.getElementById(sliderId);
+            const number = document.getElementById(numberId);
+
+            slider.addEventListener('input', () => {
+                number.value = slider.value;
+                path = [];
+                if (!isPlaying) drawFrame();
+            });
+            number.addEventListener('input', () => {
+                let val = parseFloat(number.value);
+                if (!isNaN(val)) {
+                    slider.value = val;
+                    path = [];
+                    if (!isPlaying) drawFrame();
+                }
+            });
+
+            slider.addEventListener('change', handleControlRelease);
+            number.addEventListener('change', () => {
+                let val = parseFloat(number.value);
+                const min = parseFloat(number.min);
+                const max = parseFloat(number.max);
+                if (isNaN(val)) val = min;
+                if (val < min) val = min;
+                if (val > max) val = max;
+                number.value = val;
+                slider.value = val;
+                handleControlRelease();
+            });
+        }
+
+        function handleControlRelease() {
+            time = 0;
+            path = [];
+            if (!isPlaying) drawFrame();
+        }
+
+        setupControls('freqX-slider', 'freqX-number');
+        setupControls('freqY-slider', 'freqY-number');
+        setupControls('phase-slider', 'phase-number');
+        setupControls('radiusX-slider', 'radiusX-number');
+        setupControls('radiusY-slider', 'radiusY-number');
+
+        document.getElementById('revX').addEventListener('change', handleControlRelease);
+        document.getElementById('revY').addEventListener('change', handleControlRelease);
+
+        document.getElementById('play-btn').addEventListener('click', () => {
+            if (!isPlaying) {
+                isPlaying = true;
+                animateLoop();
+            }
+        });
+
+        document.getElementById('pause-btn').addEventListener('click', () => {
+            isPlaying = false;
+            cancelAnimationFrame(animationId);
+        });
+
+        document.getElementById('reset-btn').addEventListener('click', () => {
+            isPlaying = false;
+            cancelAnimationFrame(animationId);
+            time = 0;
+            path = [];
+            drawFrame();
+        });
+
+        document.getElementById('download-btn').addEventListener('click', () => {
+            if (path.length < 2) {
+                const btn = document.getElementById('download-btn');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = "Maskinen må tegne først!";
+                btn.classList.replace('bg-raft-fg', 'bg-raft-accent');
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.classList.replace('bg-raft-accent', 'bg-raft-fg');
+                }, 2000);
+                return;
+            }
+
+            let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+            let d = "";
+
+            path.forEach((p, i) => {
+                if (p.x < minX) minX = p.x;
+                if (p.x > maxX) maxX = p.x;
+                if (p.y < minY) minY = p.y;
+                if (p.y > maxY) maxY = p.y;
+                if (i === 0) d += `M ${p.x.toFixed(2)} ${p.y.toFixed(2)} `;
+                else d += `L ${p.x.toFixed(2)} ${p.y.toFixed(2)} `;
+            });
+
+            const padding = 20;
+            const w = (maxX - minX) + padding * 2;
+            const h = (maxY - minY) + padding * 2;
+            const viewBox = `${minX - padding} ${minY - padding} ${w} ${h}`;
+
+            const svgContent = `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" width="${w}" height="${h}" style="background-color: transparent;">
+    <path d="${d}" fill="none" stroke="${COLOR_TRACE}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+</svg>`;
+
+            const blob = new Blob([svgContent], { type: "image/svg+xml;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = "lissajous-kurve.svg";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        });
+
+        function drawFrame() {
+            const freqX = parseFloat(document.getElementById('freqX-number').value);
+            const freqY = parseFloat(document.getElementById('freqY-number').value);
+            const phaseDeg = parseFloat(document.getElementById('phase-number').value);
+            const radiusX = parseFloat(document.getElementById('radiusX-number').value);
+            const radiusY = parseFloat(document.getElementById('radiusY-number').value);
+            const revX = document.getElementById('revX').checked ? -1 : 1;
+            const revY = document.getElementById('revY').checked ? -1 : 1;
+            
+            const phaseRad = phaseDeg * (Math.PI / 180);
+
+            ctx.clearRect(0, 0, width, height);
+
+            ctx.strokeStyle = '#1e293b'; 
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(drawingCenter.x - 180, drawingCenter.y); ctx.lineTo(drawingCenter.x + 180, drawingCenter.y);
+            ctx.moveTo(drawingCenter.x, drawingCenter.y - 180); ctx.lineTo(drawingCenter.x, drawingCenter.y + 180);
+            ctx.stroke();
+
+            // Legger på retningsmultiplikator (revX / revY) på tiden
+            const angleX = (freqX * time * revX) + phaseRad;
+            const angleY = (freqY * time * revY);
+
+            const dotX_Top = topCircle.x + radiusX * Math.cos(angleX);
+            const dotY_Top = topCircle.y + radiusX * Math.sin(angleX);
+
+            const dotX_Left = leftCircle.x + radiusY * Math.cos(angleY);
+            const dotY_Left = leftCircle.y + radiusY * Math.sin(angleY);
+
+            const drawX = dotX_Top;
+            const drawY = dotY_Left;
+
+            if (isPlaying || path.length === 0) {
+                path.push({ x: drawX, y: drawY });
+                if (path.length > 5000) {
+                    path.shift();
+                }
+            }
+
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+            ctx.lineWidth = 1.5;
+            ctx.setLineDash([8, 8]);
+            ctx.beginPath();
+            ctx.moveTo(dotX_Top, dotY_Top);
+            ctx.lineTo(drawX, drawY);
+            ctx.moveTo(dotX_Left, dotY_Left);
+            ctx.lineTo(drawX, drawY);
+            ctx.stroke();
+            ctx.setLineDash([]); 
+
+            ctx.lineWidth = 3;
+            
+            // X-sirkel
+            ctx.strokeStyle = COLOR_TOP;
+            ctx.beginPath();
+            ctx.arc(topCircle.x, topCircle.y, radiusX, 0, 2 * Math.PI);
+            ctx.stroke();
+
+            ctx.fillStyle = COLOR_TOP;
+            ctx.shadowBlur = 15;
+            ctx.shadowColor = COLOR_TOP;
+            ctx.beginPath();
+            ctx.arc(dotX_Top, dotY_Top, 6, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.shadowBlur = 0; 
+
+            // Y-sirkel
+            ctx.strokeStyle = COLOR_LEFT;
+            ctx.beginPath();
+            ctx.arc(leftCircle.x, leftCircle.y, radiusY, 0, 2 * Math.PI);
+            ctx.stroke();
+
+            ctx.fillStyle = COLOR_LEFT;
+            ctx.shadowBlur = 15;
+            ctx.shadowColor = COLOR_LEFT;
+            ctx.beginPath();
+            ctx.arc(dotX_Left, dotY_Left, 6, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.shadowBlur = 0;
+
+            // Spor
+            if (path.length > 1) {
+                ctx.beginPath();
+                ctx.strokeStyle = COLOR_TRACE;
+                ctx.lineWidth = 3;
+                
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = COLOR_TRACE;
+                
+                ctx.moveTo(path[0].x, path[0].y);
+                for (let i = 1; i < path.length; i++) {
+                    ctx.lineTo(path[i].x, path[i].y);
+                }
+                ctx.stroke();
+                ctx.shadowBlur = 0;
+            }
+
+            // Penn
+            ctx.fillStyle = '#ffffff';
+            ctx.shadowBlur = 15;
+            ctx.shadowColor = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(drawX, drawY, 5, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.shadowBlur = 0;
+        }
+
+        function animateLoop() {
+            if (!isPlaying) return;
+            drawFrame();
+            time += 0.02; 
+            animationId = requestAnimationFrame(animateLoop);
+        }
+
+        drawFrame();
+    </script>
+</body>
+</html>

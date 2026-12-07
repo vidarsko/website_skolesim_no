@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fysikk 1: Skråplan</title>
+
+    <!-- Readex Pro, selvhostet på skolesim.no -->
+    <link rel="stylesheet" href="/css/fonts.css">
+
+    <!-- Tailwind CSS (play-CDN, låst versjon) -->
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+        // raft-paletten til skolesim.no
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        raft: {
+                            bg: '#EBE8E6', panel: '#F1EEEC', fg: '#1D1F25', fg2: '#3A3D45',
+                            accent: '#C26148', 'accent-hover': '#AC5039',
+                            line: '#D5CFC9', muted: '#7A6860', muted2: '#5F534D',
+                            tint: '#F6EAE6', 'tint-line': '#E3C4B9', track: '#DCD6D2', steel: '#5B7C99'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Readex Pro"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif']
+                    },
+                    borderRadius: { DEFAULT: '3px', lg: '8px', xl: '8px' }
+                }
+            }
+        };
+    </script>
+
+    <!-- Chart.js og Zoom (krever Hammer.js). Laster blokkerende for stabilitet. -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js"></script>
+
+    <!-- KaTeX for formler. Laster blokkerende for stabilitet. -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+
+    <style>
+        body { background-color: #EBE8E6; color: #1D1F25; }
+        .canvas-container { width: 100%; max-width: 900px; margin: 0 auto; overflow: hidden; }
+        canvas { background: #F1EEEC; border-radius: 8px; border: 1px solid #D5CFC9; width: 100%; display: block; touch-action: none;}
+        .chart-container { position: relative; height: 250px; width: 100%; background: #fff; padding: 10px; border-radius: 8px; border: 1px solid #D5CFC9; margin-bottom: 1rem; }
+        .chart-container canvas { background: transparent; border: none; border-radius: 0; touch-action: auto; }
+        input[type=range], input[type=checkbox] { accent-color: #C26148; }
+    </style>
+</head>
+<body class="px-4 pt-4 md:px-6 md:pt-6">
+
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6 mb-4 md:mb-6">
+
+        <!-- Venstre kolonne: Simulering og Grafer -->
+        <div class="lg:col-span-2 space-y-4 min-w-0">
+
+            <div class="bg-white p-4 rounded-xl border border-raft-line">
+                <h1 class="text-2xl font-bold mb-4 text-raft-fg">Bevegelse på skråplan</h1>
+                <div class="canvas-container">
+                    <!-- Lerretet er økt til 400px høyde for bratte vinkler -->
+                    <canvas id="simCanvas" width="900" height="400"></canvas>
+                </div>
+            </div>
+
+            <!-- Grafer -->
+            <div id="s-container" class="chart-container">
+                <div class="absolute top-2 left-1/2 transform -translate-x-1/2 font-bold text-sm z-10" style="color:#C26148">Posisjon $s(t)$</div>
+                <canvas id="sChart"></canvas>
+            </div>
+
+            <div id="v-container" class="chart-container" style="display: none;">
+                <div class="absolute top-2 left-1/2 transform -translate-x-1/2 font-bold text-sm z-10" style="color:#5B7C99">Fart $v(t)$</div>
+                <canvas id="vChart"></canvas>
+            </div>
+
+            <div id="a-container" class="chart-container" style="display: none;">
+                <div class="absolute top-2 left-1/2 transform -translate-x-1/2 font-bold text-sm z-10" style="color:#1D1F25">Akselerasjon $a(t)$</div>
+                <canvas id="aChart"></canvas>
+            </div>
+
+        </div>
+
+        <!-- Høyre kolonne: Meny og Innstillinger -->
+        <div class="bg-white p-6 rounded-xl border border-raft-line h-fit flex flex-col gap-6 min-w-0">
+
+            <!-- Global Instilling: Fysikk & Geometri -->
+            <div class="bg-raft-tint p-4 rounded border border-raft-tint-line">
+                <h3 class="font-bold text-raft-fg mb-3 border-b border-raft-tint-line pb-1">Skråplanets helning</h3>
+                <label class="block text-sm font-semibold mb-1 text-raft-fg">Vinkel $\theta$: <span id="angleDisplay">30</span>°</label>
+                <input type="range" id="angleSlider" min="0" max="90" value="30" step="1" class="w-full cursor-pointer">
+            </div>
+
+            <!-- Global Instilling: Koordinatsystem -->
+            <div class="bg-raft-panel p-4 rounded border border-raft-line">
+                <h3 class="font-bold text-raft-fg mb-3 border-b border-raft-line pb-1">Koordinatsystem</h3>
+
+                <label class="block text-sm font-semibold mb-1">Legg nullpunkt ($s=0$) ved:</label>
+                <select id="zeroPoint" class="w-full p-2 mb-4 border border-raft-line rounded bg-white">
+                    <option value="0">Bunnen av planet</option>
+                    <option value="10">Midten av planet</option>
+                    <option value="20">Toppen av planet</option>
+                </select>
+
+                <label class="block text-sm font-semibold mb-1">Positiv retning er:</label>
+                <select id="posDir" class="w-full p-2 border border-raft-line rounded bg-white">
+                    <option value="1">Oppover skråplanet</option>
+                    <option value="-1">Nedover skråplanet</option>
+                </select>
+            </div>
+
+            <!-- Global Instilling: Synlighet -->
+            <div class="bg-raft-panel p-4 rounded border border-raft-line">
+                <h3 class="font-bold text-raft-fg mb-3 border-b border-raft-line pb-1">Grafer</h3>
+                <label class="flex items-center gap-2 mb-2 cursor-pointer">
+                    <input type="checkbox" id="check-s" checked class="w-4 h-4">
+                    <span>Posisjonsgraf $s(t)$</span>
+                </label>
+                <label class="flex items-center gap-2 mb-2 cursor-pointer">
+                    <input type="checkbox" id="check-v" class="w-4 h-4">
+                    <span>Fartsgraf $v(t)$</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" id="check-a" class="w-4 h-4">
+                    <span>Akselerasjonsgraf $a(t)$</span>
+                </label>
+            </div>
+
+            <!-- Interaksjonsvalg -->
+            <div>
+                <div class="flex border-b border-raft-line mb-4">
+                    <button id="tab-btn-manual" class="flex-1 py-2 font-bold text-raft-accent border-b-2 border-raft-accent">Manuell / Dra</button>
+                    <button id="tab-btn-command" class="flex-1 py-2 font-bold text-raft-muted hover:text-raft-muted2 border-b-2 border-transparent">Kommandoer</button>
+                </div>
+
+                <!-- Manuell Modus -->
+                <div id="panel-manual" style="display: flex;" class="flex-col gap-4">
+                    <div class="text-sm text-raft-muted2 p-3 bg-raft-tint border border-raft-tint-line rounded">
+                        <p class="mb-2"><strong>Dra og slipp!</strong></p>
+                        <p>Dra klossen langs planet for å klargjøre et kast. Grafene nullstilles mens du holder den.</p>
+                        <p class="mt-2">Gi slipp (kast klossen) for å starte graftegningen.</p>
+                    </div>
+                </div>
+
+                <!-- Kommando Modus -->
+                <div id="panel-command" style="display: none;" class="flex-col gap-4">
+                    <div id="command-list" class="space-y-2 max-h-40 overflow-y-auto bg-raft-panel p-2 rounded border border-raft-line min-h-[50px]">
+                        <!-- Kommandoer rendres her -->
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <select id="cmdType" class="w-full p-2 border border-raft-line rounded text-sm bg-white">
+                            <option value="pos">Sett posisjon 𝑠 (m)</option>
+                            <option value="fart">Gi startfart 𝑣 (m/s)</option>
+                            <option value="gli">La gli fritt i tid 𝑡 (s)</option>
+                        </select>
+                        <div class="flex gap-2">
+                            <input type="number" id="cmdVal" value="5" step="0.5" class="w-full p-2 border border-raft-line rounded text-sm text-center">
+                            <button id="addCmdBtn" class="w-full py-2 bg-raft-muted hover:bg-raft-muted2 text-white font-bold rounded text-sm transition">
+                                Legg til
+                            </button>
+                        </div>
+                    </div>
+
+                    <button id="startCmdBtn" class="w-full py-3 mt-2 bg-raft-accent hover:bg-raft-accent-hover text-white font-bold rounded transition">
+                        Kjør kommandoer
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tilbakestill grafer -->
+            <button id="resetViewBtn" class="w-full py-2 border border-raft-line text-raft-muted2 bg-white hover:bg-raft-panel font-bold rounded transition mt-auto">
+                Tøm og tilbakestill grafer
+            </button>
+
+        </div>
+    </div>
+
+    <script>
+        // --- 1. FYSIKK, GEOMETRI OG TILSTAND ---
+        const canvas = document.getElementById('simCanvas');
+        const ctx = canvas.getContext('2d');
+        const FONT_STACK = '"Readex Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+
+        // Globale Fysiske Konstanter
+        const L = 20; // 20 meter uansett
+        const g = 9.81;
+
+        // Dynamiske Variabler for Vinkel
+        let thetaDeg = 30;
+        let thetaRad = thetaDeg * Math.PI / 180;
+        let a_phys = -g * Math.sin(thetaRad); // Friksjonsfritt plan: a = -g sin(θ), positiv retning oppover planet
+
+        // Geometri (oppdateres i updateGeometry)
+        const padding = 60;
+        const pBottom = { x: padding, y: canvas.height - 40 };
+        let pTop = { x: 0, y: 0 };
+        let dx = 0, dy = 0;
+        let D_pixels = 0;
+        let visualAngle = 0;
+
+        function updateGeometry() {
+            thetaDeg = parseFloat(document.getElementById('angleSlider').value);
+            document.getElementById('angleDisplay').innerText = thetaDeg;
+            thetaRad = thetaDeg * Math.PI / 180;
+
+            // Oppdater akselerasjon langs planet
+            a_phys = -g * Math.sin(thetaRad);
+
+            // Dynamisk skalering: Planet skal fylle bredden (slakk) eller høyden (bratt)
+            const maxW = canvas.width - 2 * padding;
+            const maxH = canvas.height - padding - 40; // 40px padding top
+
+            if (thetaRad === 0) {
+                D_pixels = maxW;
+            } else if (thetaRad === Math.PI / 2) {
+                D_pixels = maxH;
+            } else {
+                D_pixels = Math.min(maxW / Math.cos(thetaRad), maxH / Math.sin(thetaRad));
+            }
+
+            visualAngle = -thetaRad; // Negativ fordi canvas Y går nedover
+            dx = D_pixels * Math.cos(visualAngle);
+            dy = D_pixels * Math.sin(visualAngle);
+
+            pTop.x = pBottom.x + dx;
+            pTop.y = pBottom.y + dy;
+
+            if (!isRunning) resetSimulation(true);
+        }
+
+        // Klossens SANNE fysiske tilstand (uavhengig av brukers grafer)
+        let physX = 0; // 0 = bunn, 20 = topp
+        let physV = 0;
+
+        let isRunning = false;
+        let isFreeSliding = false;
+        let activeMode = 'manual';
+        let time = 0;
+        let lastTimestamp = 0;
+
+        let dataS = [], dataV = [], dataA = [];
+
+        // Hjelpefunksjoner for Logisk Koordinatsystem
+        function getLogicalS() {
+            const zeroOffset = parseFloat(document.getElementById('zeroPoint').value);
+            const dirSign = parseFloat(document.getElementById('posDir').value);
+            return (physX - zeroOffset) * dirSign;
+        }
+        function getLogicalV() {
+            const dirSign = parseFloat(document.getElementById('posDir').value);
+            return physV * dirSign;
+        }
+        function getLogicalA() {
+            const dirSign = parseFloat(document.getElementById('posDir').value);
+            return a_phys * dirSign;
+        }
+
+        // Ett tidssteg med konstant akselerasjon. Bruker de eksakte formlene
+        // s = s0 + v0·dt + ½·a·dt² og v = v0 + a·dt, så posisjonen ikke drifter
+        // med bildefrekvensen (Euler-steget som sto her før ga ~0,1 m feil etter 2 s).
+        function stepMotion(dt) {
+            physX += physV * dt + 0.5 * a_phys * dt * dt;
+            physV += a_phys * dt;
+        }
+
+
+        // --- 2. GRAFER (Chart.js) ---
+        Chart.defaults.font.family = FONT_STACK;
+        Chart.defaults.color = '#7A6860';
+        const chartOptions = {
+            responsive: true, maintainAspectRatio: false, animation: false,
+            plugins: {
+                legend: { display: false },
+                zoom: { pan: { enabled: true, mode: 'xy' }, zoom: { wheel: { enabled: true }, pinch: { enabled: true }, mode: 'xy' } }
+            },
+            scales: { x: { type: 'linear', position: 'bottom', min: 0, max: 5, title: { display: true, text: 'Tid t (s)' } } }
+        };
+
+        const ctxS = document.getElementById('sChart').getContext('2d');
+        const sChart = new Chart(ctxS, { type: 'line', data: { datasets: [{ data: [], borderColor: '#C26148', borderWidth: 2, pointRadius: 0, tension: 0.1 }] }, options: Object.assign({}, chartOptions, { scales: { x: chartOptions.scales.x, y: { title: { display: true, text: 'Posisjon s (m)' } } } }) });
+
+        const ctxV = document.getElementById('vChart').getContext('2d');
+        const vChart = new Chart(ctxV, { type: 'line', data: { datasets: [{ data: [], borderColor: '#5B7C99', borderWidth: 2, pointRadius: 0, tension: 0.1 }] }, options: Object.assign({}, chartOptions, { scales: { x: chartOptions.scales.x, y: { title: { display: true, text: 'Fart v (m/s)' } } } }) });
+
+        const ctxA = document.getElementById('aChart').getContext('2d');
+        const aChart = new Chart(ctxA, { type: 'line', data: { datasets: [{ data: [], borderColor: '#1D1F25', borderWidth: 2, pointRadius: 0, tension: 0.1 }] }, options: Object.assign({}, chartOptions, { scales: { x: chartOptions.scales.x, y: { title: { display: true, text: 'Akselerasjon a (m/s²)' } } } }) });
+
+        function updateChartsData() {
+            sChart.data.datasets[0].data = dataS;
+            vChart.data.datasets[0].data = dataV;
+            aChart.data.datasets[0].data = dataA;
+
+            [sChart, vChart, aChart].forEach(c => {
+                if (time > 0 && time >= c.options.scales.x.max) {
+                    let range = c.options.scales.x.max - c.options.scales.x.min;
+                    c.options.scales.x.max = time + 0.5;
+                    c.options.scales.x.min = c.options.scales.x.max - range;
+                }
+                c.update();
+            });
+        }
+
+        function resetSimulation(keepPosition = false) {
+            isRunning = false;
+            isFreeSliding = false;
+            physV = 0;
+            if(!keepPosition) physX = 0;
+            time = 0;
+            dataS = []; dataV = []; dataA = [];
+
+            [sChart, vChart, aChart].forEach(c => {
+                c.resetZoom();
+                c.options.scales.x.min = 0;
+                c.options.scales.x.max = 5;
+            });
+            updateChartsData();
+        }
+
+        // Lyttere for endring av geometri og koordinatsystem
+        document.getElementById('angleSlider').addEventListener('input', updateGeometry);
+        document.getElementById('posDir').addEventListener('change', () => resetSimulation(true));
+        document.getElementById('zeroPoint').addEventListener('change', () => resetSimulation(true));
+
+
+        // --- 3. TEGNING PÅ LERRET (Canvas) ---
+        let isDragging = false;
+        let dragHistory = [];
+
+        function renderCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Tegn selve bakken
+            ctx.beginPath();
+            ctx.moveTo(pBottom.x, pBottom.y);
+            ctx.lineTo(pTop.x, pTop.y);
+            ctx.lineTo(pTop.x, pBottom.y + 40);
+            ctx.lineTo(pBottom.x, pBottom.y + 40);
+            ctx.closePath();
+            ctx.fillStyle = '#DCD6D2';
+            ctx.fill();
+
+            // Tegn strek for skråplanet
+            ctx.beginPath();
+            ctx.moveTo(pBottom.x, pBottom.y);
+            ctx.lineTo(pTop.x, pTop.y);
+            ctx.strokeStyle = '#5F534D';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            // Tegn Tallinjen langs planet
+            ctx.save();
+            ctx.translate(pBottom.x, pBottom.y);
+            ctx.rotate(visualAngle);
+
+            const zeroLog = parseFloat(document.getElementById('zeroPoint').value);
+            const dirSign = parseFloat(document.getElementById('posDir').value);
+
+            ctx.fillStyle = '#1D1F25';
+            ctx.font = '14px ' + FONT_STACK;
+            ctx.textAlign = 'center';
+
+            for(let physM = 0; physM <= L; physM += 2) {
+                let px = (physM / L) * D_pixels;
+                ctx.beginPath();
+                ctx.moveTo(px, 0);
+                ctx.lineTo(px, 15);
+                ctx.lineWidth = 1;
+                ctx.strokeStyle = '#A2948B';
+                ctx.stroke();
+
+                let logicVal = (physM - zeroLog) * dirSign;
+                ctx.fillText(logicVal + " m", px, 30);
+            }
+            ctx.restore();
+
+            // Tegn Klossen PÅ planet
+            ctx.save();
+            const blockPx = pBottom.x + (physX / L) * dx;
+            const blockPy = pBottom.y + (physX / L) * dy;
+
+            ctx.translate(blockPx, blockPy);
+            ctx.rotate(visualAngle);
+
+            ctx.fillStyle = isDragging ? '#AC5039' : '#C26148';
+            ctx.fillRect(-25, -30, 50, 30);
+            ctx.strokeStyle = isDragging ? '#1D1F25' : '#AC5039';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(-25, -30, 50, 30);
+            ctx.restore();
+
+            requestAnimationFrame(renderCanvas);
+        }
+
+        // Hjelpefunksjon: Mus til Fysisk X
+        function getMouseToPhysX(e) {
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+            const mx = (e.clientX - rect.left) * scaleX;
+            const my = (e.clientY - rect.top) * scaleY;
+
+            const vx = mx - pBottom.x;
+            const vy = my - pBottom.y;
+            const ux = dx / D_pixels;
+            const uy = dy / D_pixels;
+
+            const dot = vx * ux + vy * uy;
+            let frac = dot / D_pixels;
+            if (frac < 0) frac = 0;
+            if (frac > 1) frac = 1;
+            return frac * L;
+        }
+
+
+        // --- 4. INTERAKSJON (Dra og slipp) ---
+        // Pointer-hendelser i stedet for mus, så det også virker med finger på nettbrett.
+        canvas.addEventListener('pointerdown', (e) => {
+            if (activeMode !== 'manual') return;
+            resetSimulation(true);
+            isDragging = true;
+            try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+            physX = getMouseToPhysX(e);
+            physV = 0;
+            dragHistory = [{ t: performance.now(), x: physX }];
+
+            dataS.push({ x: 0, y: getLogicalS() });
+            updateChartsData();
+        });
+
+        canvas.addEventListener('pointermove', (e) => {
+            if (!isDragging) return;
+            physX = getMouseToPhysX(e);
+            dragHistory.push({ t: performance.now(), x: physX });
+            if (dragHistory.length > 5) dragHistory.shift();
+
+            dataS = [{ x: 0, y: getLogicalS() }];
+            updateChartsData();
+        });
+
+        function endDrag() {
+            if (!isDragging) return;
+            isDragging = false;
+
+            if (dragHistory.length >= 2) {
+                const first = dragHistory[0];
+                const last = dragHistory[dragHistory.length - 1];
+                const dt_kast = (last.t - first.t) / 1000;
+                if (dt_kast > 0.02) {
+                    physV = (last.x - first.x) / dt_kast;
+                } else {
+                    physV = 0;
+                }
+            }
+
+            lastTimestamp = performance.now();
+            isRunning = true;
+        }
+        window.addEventListener('pointerup', endDrag);
+        window.addEventListener('pointercancel', endDrag);
+
+
+        // --- 5. KOMMANDO-MODUS ---
+        let commandQueue = [];
+        let cmdIndex = 0;
+        let cmdTimer = 0;
+
+        document.getElementById('addCmdBtn').addEventListener('click', () => {
+            const t = document.getElementById('cmdType').value;
+            const v = parseFloat(document.getElementById('cmdVal').value);
+            if (isNaN(v)) return;
+            commandQueue.push({ type: t, val: v });
+            renderCommands();
+        });
+
+        function renderCommands() {
+            const list = document.getElementById('command-list');
+            list.innerHTML = commandQueue.map((c, i) => {
+                let text = "";
+                if(c.type === 'pos') text = `Sett posisjon $s = ${c.val}$ m`;
+                if(c.type === 'fart') text = `Gi startfart $v = ${c.val}$ m/s`;
+                if(c.type === 'gli') text = `Gli fritt i $t = ${c.val}$ s`;
+                return `
+                <div class="flex justify-between items-center text-sm p-1 border-b border-raft-line">
+                    <span>${text}</span>
+                    <button class="text-raft-accent hover:text-raft-accent-hover font-bold px-2" onclick="commandQueue.splice(${i}, 1); renderCommands();">X</button>
+                </div>
+            `}).join('');
+
+            renderMathInElement(list, {
+                delimiters: [ {left: '$', right: '$', display: false} ]
+            });
+        }
+
+        document.getElementById('startCmdBtn').addEventListener('click', () => {
+            if (commandQueue.length === 0) return alert('Legg til minst én kommando.');
+            resetSimulation(true);
+
+            cmdIndex = 0;
+            cmdTimer = 0;
+            lastTimestamp = performance.now();
+            isRunning = true;
+            isFreeSliding = false;
+        });
+
+
+        // --- 6. FYSIKKMOTOR OG HOVEDLØKKE ---
+        function physicsLoop() {
+            if (isRunning) {
+                const now = performance.now();
+                let dt = (now - lastTimestamp) / 1000;
+                if (dt > 0.1) dt = 0.1;
+                lastTimestamp = now;
+
+                if (activeMode === 'manual' || isFreeSliding) {
+                    stepMotion(dt);
+
+                    if (physX <= 0) {
+                        physX = 0; physV = 0;
+                        isRunning = false;
+                        isFreeSliding = false;
+                    }
+                    else if (physX >= L) {
+                        physX = L; physV = 0;
+                    }
+
+                    time += dt;
+                    recordFrameData();
+
+                } else if (activeMode === 'command') {
+                    if (cmdIndex < commandQueue.length) {
+                        const cmd = commandQueue[cmdIndex];
+                        const dirSign = parseFloat(document.getElementById('posDir').value);
+                        const zeroLog = parseFloat(document.getElementById('zeroPoint').value);
+
+                        if (cmd.type === 'pos') {
+                            physX = (cmd.val / dirSign) + zeroLog;
+                            if (physX < 0) physX = 0;
+                            if (physX > L) physX = L;
+                            physV = 0;
+                            cmdIndex++;
+
+                        } else if (cmd.type === 'fart') {
+                            physV = cmd.val * dirSign;
+                            cmdIndex++;
+
+                        } else if (cmd.type === 'gli') {
+                            stepMotion(dt);
+                            cmdTimer += dt;
+
+                            if (physX <= 0) {
+                                physX = 0; physV = 0; isRunning = false;
+                            } else if (physX >= L) {
+                                physX = L; physV = 0;
+                            }
+
+                            if (cmdTimer >= cmd.val && isRunning) {
+                                cmdTimer = 0;
+                                cmdIndex++;
+                            }
+
+                            time += dt;
+                            recordFrameData();
+                        }
+                    } else {
+                        isFreeSliding = true;
+                    }
+                }
+            }
+            requestAnimationFrame(physicsLoop);
+        }
+
+        function recordFrameData() {
+            dataS.push({ x: time, y: getLogicalS() });
+            dataV.push({ x: time, y: getLogicalV() });
+            dataA.push({ x: time, y: getLogicalA() });
+            updateChartsData();
+        }
+
+
+        // --- 7. UI BYTTING OG INIT ---
+        const TAB_ON = "flex-1 py-2 font-bold text-raft-accent border-b-2 border-raft-accent";
+        const TAB_OFF = "flex-1 py-2 font-bold text-raft-muted hover:text-raft-muted2 border-b-2 border-transparent";
+
+        document.getElementById('tab-btn-manual').addEventListener('click', () => {
+            activeMode = 'manual';
+            document.getElementById('panel-manual').style.display = 'flex';
+            document.getElementById('panel-command').style.display = 'none';
+            document.getElementById('tab-btn-manual').className = TAB_ON;
+            document.getElementById('tab-btn-command').className = TAB_OFF;
+            resetSimulation(true);
+        });
+
+        document.getElementById('tab-btn-command').addEventListener('click', () => {
+            activeMode = 'command';
+            document.getElementById('panel-command').style.display = 'flex';
+            document.getElementById('panel-manual').style.display = 'none';
+            document.getElementById('tab-btn-command').className = TAB_ON;
+            document.getElementById('tab-btn-manual').className = TAB_OFF;
+            resetSimulation(true);
+        });
+
+        ['s', 'v', 'a'].forEach(key => {
+            document.getElementById(`check-${key}`).addEventListener('change', (e) => {
+                document.getElementById(`${key}-container`).style.display = e.target.checked ? 'block' : 'none';
+            });
+        });
+
+        document.getElementById('resetViewBtn').addEventListener('click', () => resetSimulation(false));
+
+        // Start motoren og KaTeX når DOM er klar
+        document.addEventListener("DOMContentLoaded", () => {
+            updateGeometry();
+            renderCanvas();
+            requestAnimationFrame(physicsLoop);
+
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: '$$', right: '$$', display: true},
+                    {left: '$', right: '$', display: false}
+                ]
+            });
+        });
+    </script>
+</body>
+</html>

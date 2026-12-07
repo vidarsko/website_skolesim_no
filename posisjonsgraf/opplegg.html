@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="no"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fysikk 1: Posisjonsgraf (s-t-graf)</title>
+    <!-- Tailwind CSS for moderne styling -->
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <!-- skolesim.no: Tailwind-paletten er byttet til raft-style (se _private/CHANGELOG.md).
+         indigo = aksent (terrakotta), slate = varme gråtoner, emerald = dataserie 2 (stålblå). -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              indigo:  { 50:'#F6EAE6', 100:'#F0DAD2', 200:'#E3C4B9', 300:'#D9A796', 400:'#CE8670', 500:'#C8735B', 600:'#C26148', 700:'#AC5039', 800:'#8A3F2D', 900:'#6B3022', 950:'#4A2117' },
+              slate:   { 50:'#F1EEEC', 100:'#EBE8E6', 200:'#D5CFC9', 300:'#C4BBB4', 400:'#A2948B', 500:'#7A6860', 600:'#5F534D', 700:'#4A403B', 800:'#1D1F25', 900:'#3A3D45', 950:'#14161A' },
+              emerald: { 50:'#EEF2F6', 100:'#DDE5EC', 200:'#C0CEDB', 300:'#9DB2C4', 400:'#7B97AE', 500:'#6A89A3', 600:'#5B7C99', 700:'#4B677F', 800:'#3C5266', 900:'#2E3F4F', 950:'#1F2B36' }
+            },
+            fontFamily: { sans: ['"Readex Pro"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'] },
+            borderRadius: { DEFAULT: '3px', md: '3px', lg: '3px', xl: '8px' },
+            boxShadow: { '2xs': 'none', sm: 'none', DEFAULT: 'none', md: 'none' }
+          }
+        }
+      };
+    </script>
+    <link rel="stylesheet" href="/css/fonts.css">
+    <!-- Chart.js for dynamiske grafer -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1" crossorigin="anonymous"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@0.469.0" crossorigin="anonymous"></script>
+    <!-- KaTeX for ren matematikk-rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+    <style>
+        body {
+            user-select: none;
+        }
+        .katex {
+            text-transform: none;
+        }
+        input[type="checkbox"] {
+            accent-color: #C26148;
+        }
+        .canvas-container {
+            position: relative;
+            touch-action: none;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1EEEC;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D5CFC9;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #A2948B;
+        }
+    </style>
+</head>
+<body class="bg-[#EBE8E6] text-slate-800 flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white text-slate-800 border-b border-slate-200 p-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-indigo-50 p-2 rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="line-chart" aria-hidden="true" class="lucide lucide-line-chart w-7 h-7 text-indigo-600"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold leading-tight">Fysikk 1: Posisjonsgraf</h1>
+                    <p class="text-xs text-slate-500">Utforsk sammenhengen mellom bevegelse på linje og \(s-t\)-grafen</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hovedinnhold -->
+    <main class="max-w-7xl mx-auto w-full p-4 md:p-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Venstre kolonne: Simulering og Grafer (8/12) -->
+        <section class="lg:col-span-8 flex flex-col gap-5">
+            
+            <!-- Live Verdier / Dashboard Panel -->
+            <div class="grid grid-cols-3 gap-3 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                <div class="flex flex-col items-center justify-center p-2 rounded-lg bg-slate-50 border border-slate-200">
+                    <span class="text-xs text-slate-500 font-semibold uppercase tracking-wider">Tid (\(t\))</span>
+                    <span id="displayTime" class="text-2xl font-bold text-slate-800 font-mono">0.0</span>
+                </div>
+                <div class="flex flex-col items-center justify-center p-2 rounded-lg bg-indigo-50/50 border border-indigo-100">
+                    <span class="text-xs text-indigo-600 font-semibold uppercase tracking-wider">Posisjon (\(s\))</span>
+                    <span id="displayPos" class="text-2xl font-bold text-slate-800 font-mono">0.0</span>
+                </div>
+                <div class="flex flex-col items-center justify-center p-2 rounded-lg bg-amber-50/50 border border-amber-100">
+                    <span class="text-xs text-amber-600 font-semibold uppercase tracking-wider">Hastighet (\(v\))</span>
+                    <span id="displayVel" class="text-2xl font-bold text-slate-800 font-mono">0.0</span>
+                </div>
+            </div>
+
+            <!-- 1D Tallinje Canvas -->
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm relative overflow-hidden">
+                <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+                    <h2 class="text-sm font-bold text-slate-700 flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="move-horizontal" aria-hidden="true" class="lucide lucide-move-horizontal w-4 h-4 text-indigo-600"><path d="m18 8 4 4-4 4"></path><path d="M2 12h20"></path><path d="m6 8-4 4 4 4"></path></svg>
+                        Bevegelse på 1D Tallinje (\(-10\text{ m}\) til \(+10\text{ m}\))
+                    </h2>
+                    <span id="dragHint" class="text-xs text-amber-600 font-medium bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
+                        💡 Dra personen direkte med mus eller touch
+                    </span>
+                </div>
+                <div class="canvas-container bg-slate-50 rounded-lg overflow-hidden border border-slate-200 h-44 relative">
+                    <canvas id="canvas1D" class="w-full h-full block cursor-grab active:cursor-grabbing" width="860" height="176"></canvas>
+                </div>
+            </div>
+
+            <!-- Sanntids Grafer -->
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col gap-4">
+                <div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-100 pb-2">
+                    <h2 class="text-sm font-bold text-slate-700 flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trending-up" aria-hidden="true" class="lucide lucide-trending-up w-4 h-4 text-indigo-600"><path d="M16 7h6v6"></path><path d="m22 7-8.5 8.5-5-5L2 17"></path></svg>
+                        Sanntids Graf (\(s-t\))
+                    </h2>
+                    <div class="flex items-center gap-3">
+                        <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs font-medium text-slate-600">
+                            <input type="checkbox" id="chkShowTangent" class="rounded text-indigo-600 focus:ring-indigo-500" checked="">
+                            Vis momentantangent (\(v = \frac{\Delta s}{\Delta t}\))
+                        </label>
+                        <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs font-medium text-slate-600">
+                            <input type="checkbox" id="chkShowVelGraph" class="rounded text-indigo-600 focus:ring-indigo-500">
+                            Vis også \(v-t\)-graf
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Graf-område -->
+                <div class="relative w-full h-64">
+                    <canvas id="chartPos"></canvas>
+                </div>
+
+                <!-- Valgfri v-t Graf -->
+                <div id="velChartContainer" class="relative w-full h-40 hidden border-t border-slate-200 pt-3">
+                    <h3 class="text-xs font-bold text-slate-500 mb-1">Fartsgraf (\(v-t\))</h3>
+                    <canvas id="chartVel"></canvas>
+                </div>
+            </div>
+
+            <!-- Global Kontrollbar -->
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <button id="btnPlay" class="flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg font-medium text-sm transition shadow-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="play" aria-hidden="true" class="lucide lucide-play w-4 h-4"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg> <span id="lblPlay">Start</span>
+                    </button>
+                    <button id="btnReset" class="flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-lg font-medium text-sm transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="rotate-ccw" aria-hidden="true" class="lucide lucide-rotate-ccw w-4 h-4"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg> Nullstill
+                    </button>
+                </div>
+
+                <!-- Simuleringshastighet -->
+                <div class="flex items-center gap-2 text-xs font-medium text-slate-600">
+                    <span>Simuleringsfart:</span>
+                    <div class="inline-flex rounded-md shadow-sm" role="group">
+                        <button type="button" data-speed="0.5" class="btn-speed px-2.5 py-1.5 border border-slate-300 bg-white text-slate-700 rounded-l-lg hover:bg-slate-50">0.5x</button>
+                        <button type="button" data-speed="1.0" class="btn-speed px-2.5 py-1.5 border-t border-b border-slate-300 bg-indigo-50 text-indigo-700 font-bold">1x</button>
+                        <button type="button" data-speed="2.0" class="btn-speed px-2.5 py-1.5 border border-slate-300 bg-white text-slate-700 rounded-r-lg hover:bg-slate-50">2x</button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Høyre kolonne: Moduskontroll og Oppgaver (4/12) -->
+        <section class="lg:col-span-4 flex flex-col gap-5">
+            
+            <!-- Modusvelger Tabs -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-1.5 flex gap-1">
+                <button id="tabManual" class="flex-1 py-2 px-3 rounded-lg text-xs font-semibold transition flex items-center justify-center gap-1.5 bg-indigo-600 text-white shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="hand" aria-hidden="true" class="lucide lucide-hand w-3.5 h-3.5"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"></path><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"></path><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"></path><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path></svg> Manuell / Dra
+                </button>
+                <button id="tabCommand" class="flex-1 py-2 px-3 rounded-lg text-xs font-semibold transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-slate-100">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="list-ordered" aria-hidden="true" class="lucide lucide-list-ordered w-3.5 h-3.5"><path d="M11 5h10"></path><path d="M11 12h10"></path><path d="M11 19h10"></path><path d="M4 4h1v5"></path><path d="M4 9h2"></path><path d="M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02"></path></svg> Kommandoer
+                </button>
+                <button id="tabTasks" class="flex-1 py-2 px-3 rounded-lg text-xs font-semibold transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-slate-100">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="target" aria-hidden="true" class="lucide lucide-target w-3.5 h-3.5"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg> Match Grafen
+                </button>
+            </div>
+
+            <!-- Modus 1: Manuell Kontroll -->
+            <div id="panelManual" class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col gap-4">
+                <h3 class="text-sm font-bold text-slate-800 border-b pb-2 flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="hand" aria-hidden="true" class="lucide lucide-hand w-4 h-4 text-indigo-600"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"></path><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"></path><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"></path><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path></svg> Manuell Styring
+                </h3>
+
+                <div class="bg-amber-50 border border-amber-200 rounded-lg p-3.5 text-xs text-amber-900 flex flex-col gap-2 leading-relaxed">
+                    <div class="flex items-center gap-1.5 font-bold text-amber-950">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="mouse-pointer" aria-hidden="true" class="lucide lucide-mouse-pointer w-4 h-4 text-amber-600"><path d="M12.586 12.586 19 19"></path><path d="M3.688 3.037a.497.497 0 0 0-.651.651l6.5 15.999a.501.501 0 0 0 .947-.062l1.569-6.083a2 2 0 0 1 1.448-1.479l6.124-1.579a.5.5 0 0 0 .063-.947z"></path></svg>
+                        <span>Hvordan styre personen:</span>
+                    </div>
+                    <ol class="list-decimal list-inside space-y-1 text-slate-700">
+                        <li>Trykk <strong>Start</strong> på spilleren eller dra personen på 1D-tallinjen.</li>
+                        <li>Dra personen mot høyre for positiv posisjon (\(+s\)).</li>
+                        <li>Dra mot venstre for negativ posisjon (\(-s\)).</li>
+                        <li>Hold personen i ro for å lage en flat lineær kurve (\(v = 0\)).</li>
+                    </ol>
+                </div>
+
+                <div class="bg-indigo-50 border border-indigo-100 rounded-lg p-3 text-xs text-indigo-900 flex gap-2 items-start">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="lightbulb" aria-hidden="true" class="lucide lucide-lightbulb w-4 h-4 text-indigo-600 shrink-0 mt-0.5"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg>
+                    <span><strong>Pedagogisk tips:</strong> Legg merke til at stigningstallet til kurven øker når du beveger personen raskere!</span>
+                </div>
+            </div>
+
+            <!-- Modus 2: Kommandobygger -->
+            <div id="panelCommand" class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col gap-4 hidden">
+                <h3 class="text-sm font-bold text-slate-800 border-b pb-2 flex items-center justify-between">
+                    <span class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="code" aria-hidden="true" class="lucide lucide-code w-4 h-4 text-indigo-600"><path d="m16 18 6-6-6-6"></path><path d="m8 6-6 6 6 6"></path></svg> Bygg sekvens</span>
+                    <span id="totalTimeCmd" class="text-xs font-mono font-normal text-slate-500">Varighet: 0s</span>
+                </h3>
+
+                <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 flex flex-col gap-3">
+                    <div class="flex flex-col gap-1">
+                        <label class="text-xs font-semibold text-slate-700">Handlingstype</label>
+                        <select id="cmdType" class="text-xs border border-slate-300 rounded-md p-1.5 bg-white focus:ring-1 focus:ring-indigo-500">
+                            <option value="GOTO">Gå til posisjon s (m) over tid t (s)</option>
+                            <option value="WAIT">Stå i ro i t sekunder</option>
+                            <option value="VELOCITY">Beveg deg med fart v (m/s) i t sekunder</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2" id="cmdParams">
+                        <div id="paramBox1" class="flex flex-col gap-1">
+                            <label id="lblParam1" class="text-[11px] font-medium text-slate-600">Målposisjon s (m)</label>
+                            <input type="number" id="inpParam1" value="5" step="0.5" class="text-xs border border-slate-300 rounded p-1.5 font-mono">
+                        </div>
+                        <div id="paramBox2" class="flex flex-col gap-1">
+                            <label id="lblParam2" class="text-[11px] font-medium text-slate-600">Tid t (s)</label>
+                            <input type="number" id="inpParam2" value="3" min="0.5" step="0.5" class="text-xs border border-slate-300 rounded p-1.5 font-mono">
+                        </div>
+                    </div>
+
+                    <button id="btnAddCmd" class="w-full bg-slate-800 hover:bg-slate-900 text-white text-xs font-medium py-1.5 px-3 rounded flex items-center justify-center gap-1 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" aria-hidden="true" class="lucide lucide-plus w-3.5 h-3.5"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg> Legg til instruksjon
+                    </button>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                    <label class="text-xs font-semibold text-slate-700 flex justify-between">
+                        <span>Sekvensliste:</span>
+                        <button id="btnClearCmds" class="text-[11px] text-rose-600 hover:underline">Tøm alle</button>
+                    </label>
+                    <div id="cmdList" class="max-h-48 overflow-y-auto border border-slate-200 rounded-lg divide-y divide-slate-100 bg-slate-50 min-h-[80px] p-1">
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                    <span class="text-[11px] font-semibold text-slate-500">Hurtigeksempler:</span>
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <button id="btnPreset1" class="text-xs bg-slate-100 hover:bg-indigo-50 border border-slate-200 text-slate-700 py-1 px-2 rounded text-left transition">
+                            🏃 1. Fram og tilbake
+                        </button>
+                        <button id="btnPreset2" class="text-xs bg-slate-100 hover:bg-indigo-50 border border-slate-200 text-slate-700 py-1 px-2 rounded text-left transition">
+                            🛑 2. Bevegelse &amp; pause
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modus 3: Match Grafen Oppgaver -->
+            <div id="panelTasks" class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col gap-4 hidden">
+                <h3 class="text-sm font-bold text-slate-800 border-b pb-2 flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="target" aria-hidden="true" class="lucide lucide-target w-4 h-4 text-emerald-600"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg> Match Grafen!
+                </h3>
+
+                <div id="taskContainer" class="flex flex-col gap-3">
+                    <div class="bg-indigo-50/70 border border-indigo-100 p-3 rounded-lg flex flex-col gap-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-bold text-indigo-900" id="taskTitle">Utfordring 1</span>
+                            <span class="text-[10px] font-semibold bg-indigo-200 text-indigo-800 px-2 py-0.5 rounded-full" id="taskDifficulty">Enkel</span>
+                        </div>
+                        <p class="text-xs text-slate-700" id="taskDesc">
+                            Klarer du å gjenskape den stiplede linjen i grafen? Du kan enten dra personen manuelt eller bygge sekvenser med kommandoer!
+                        </p>
+                    </div>
+
+                    <button id="btnCheckMatch" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2 px-3 rounded-lg flex items-center justify-center gap-2 shadow-sm transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle-2" aria-hidden="true" class="lucide lucide-check-circle-2 w-4 h-4"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg> Sjekk hvor bra du matchet!
+                    </button>
+
+                    <div id="matchFeedback" class="text-xs p-3 rounded-lg hidden font-medium flex flex-col gap-1 border"></div>
+
+                    <div class="flex justify-between items-center border-t border-slate-100 pt-3">
+                        <button id="btnPrevTask" class="text-xs text-slate-500 hover:text-slate-800 flex items-center gap-1 disabled:opacity-30">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-left" aria-hidden="true" class="lucide lucide-chevron-left w-3.5 h-3.5"><path d="m15 18-6-6 6-6"></path></svg> Forrige
+                        </button>
+                        <span id="taskCounter" class="text-[11px] font-mono text-slate-400">1 / 4</span>
+                        <button id="btnNextTask" class="text-xs text-indigo-600 font-semibold hover:text-indigo-800 flex items-center gap-1">
+                            Neste <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true" class="lucide lucide-chevron-right w-3.5 h-3.5"><path d="m9 18 6-6-6-6"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fysikk-teorikort med ren LaTeX / KaTeX -->
+            <div class="bg-white text-slate-800 p-4 rounded-xl border border-slate-200 text-xs flex flex-col gap-2">
+                <div class="flex items-center gap-2 text-indigo-600 font-semibold">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="book-open" aria-hidden="true" class="lucide lucide-book-open w-4 h-4"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg>
+                    <span>Fysiske formler &amp; prinsipper</span>
+                </div>
+                <ul class="list-disc list-inside space-y-1.5 text-slate-700 leading-relaxed">
+                    <li><strong class="text-slate-800">Gjennomsnittsfart:</strong> \(v_{gj} = \frac{\Delta s}{\Delta t} = \frac{s_2 - s_1}{t_2 - t_1}\)</li>
+                    <li><strong class="text-slate-800">Momentanhastighet:</strong> Helningen til tangenten i et punkt på \(s-t\)-grafen.</li>
+                    <li><strong class="text-slate-800">Positiv fart (\(v &gt; 0\)):</strong> Bevegelse mot høyre.</li>
+                    <li><strong class="text-slate-800">Negativ fart (\(v &lt; 0\)):</strong> Bevegelse mot venstre.</li>
+                    <li><strong class="text-slate-800">Horisontal linje (\(v = 0\)):</strong> Personen står i ro.</li>
+                </ul>
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-3 text-center text-xs text-slate-500">
+        Fysikk 1 Læringsverktøy • Interaktiv Posisjonsgraf (\(s-t\)) Simulering
+    </footer>
+
+    <!-- JS Simulering Logikk -->
+    <script>
+        // Init Lucide ikoner
+        lucide.createIcons();
+
+        // Global Tilstand
+        const state = {
+            mode: 'manual', // 'manual', 'command', 'tasks'
+            running: false,
+            time: 0,
+            maxTime: 20,
+            pos: 0,
+            startPos: 0, // skolesim.no: oppgave 2 starter i s = -5 m
+            vel: 0,
+            timeSpeed: 1.0,
+            history: [{ t: 0, s: 0, v: 0 }],
+            isDragging: false,
+            commands: [],
+            currentTaskIndex: 0
+        };
+
+        // DOM Elementer
+        const canvas1D = document.getElementById('canvas1D');
+        const ctx1D = canvas1D.getContext('2d');
+        const displayTime = document.getElementById('displayTime');
+        const displayPos = document.getElementById('displayPos');
+        const displayVel = document.getElementById('displayVel');
+        const btnPlay = document.getElementById('btnPlay');
+        const lblPlay = document.getElementById('lblPlay');
+        const btnReset = document.getElementById('btnReset');
+        const chkShowTangent = document.getElementById('chkShowTangent');
+        const chkShowVelGraph = document.getElementById('chkShowVelGraph');
+        const velChartContainer = document.getElementById('velChartContainer');
+
+        function resizeCanvas() {
+            const rect = canvas1D.parentElement.getBoundingClientRect();
+            canvas1D.width = rect.width;
+            canvas1D.height = rect.height;
+            draw1DScene();
+        }
+        window.addEventListener('resize', resizeCanvas);
+
+        // skolesim.no: raft-typografi og -farger i grafene
+        Chart.defaults.font.family = '"Readex Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+        Chart.defaults.color = '#5F534D';
+
+        // Chart.js Oppsett for s-t graf (inkludert Målgraf for Oppgaver)
+        const ctxChartPos = document.getElementById('chartPos').getContext('2d');
+        const chartPos = new Chart(ctxChartPos, {
+            type: 'line',
+            data: {
+                datasets: [
+                    {
+                        label: 'Din graf s(t)',
+                        data: [],
+                        borderColor: '#C26148',
+                        backgroundColor: 'rgba(194, 97, 72, 0.1)',
+                        borderWidth: 2.5,
+                        pointRadius: 0,
+                        tension: 0.1,
+                        fill: true
+                    },
+                    {
+                        label: 'Nåværende punkt',
+                        data: [],
+                        borderColor: '#1D1F25',
+                        backgroundColor: '#1D1F25',
+                        pointRadius: 5,
+                        showLine: false
+                    },
+                    {
+                        label: 'Momentantangent',
+                        data: [],
+                        borderColor: '#f59e0b',
+                        borderWidth: 2,
+                        borderDash: [5, 5],
+                        pointRadius: 0,
+                        fill: false
+                    },
+                    {
+                        label: 'Målgraf (Oppgave)',
+                        data: [],
+                        borderColor: '#1D1F25',
+                        borderWidth: 2.5,
+                        borderDash: [6, 4],
+                        pointRadius: 0,
+                        tension: 0,
+                        fill: false
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: false,
+                scales: {
+                    x: {
+                        type: 'linear',
+                        title: { display: true, text: 'Tid t (sekunder)', font: { size: 12, weight: 'bold' } },
+                        min: 0,
+                        max: 20,
+                        grid: { color: '#EBE8E6' }
+                    },
+                    y: {
+                        title: { display: true, text: 'Posisjon s (meter)', font: { size: 12, weight: 'bold' } },
+                        min: -10,
+                        max: 10,
+                        grid: { color: '#EBE8E6' }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        labels: {
+                            filter: function(item) {
+                                if (item.text === 'Momentantangent' && !chkShowTangent.checked) return false;
+                                if (item.text === 'Målgraf (Oppgave)' && state.mode !== 'tasks') return false;
+                                return true;
+                            }
+                        }
+                    },
+                    tooltip: { enabled: true }
+                }
+            }
+        });
+
+        // Chart.js Oppsett for v-t graf
+        const ctxChartVel = document.getElementById('chartVel').getContext('2d');
+        const chartVel = new Chart(ctxChartVel, {
+            type: 'line',
+            data: {
+                datasets: [{
+                    label: 'Hastighet v(t)',
+                    data: [],
+                    borderColor: '#f59e0b',
+                    backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                    borderWidth: 2,
+                    pointRadius: 0,
+                    tension: 0,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: false,
+                scales: {
+                    x: { type: 'linear', min: 0, max: 20, grid: { color: '#EBE8E6' } },
+                    y: { title: { display: true, text: 'Fart v (m/s)', font: { size: 10 } }, min: -5, max: 5, grid: { color: '#EBE8E6' } }
+                },
+                plugins: { legend: { display: false } }
+            }
+        });
+
+        function mToPx(m) {
+            const margin = 40;
+            const usableWidth = canvas1D.width - 2 * margin;
+            return margin + ((m + 10) / 20) * usableWidth;
+        }
+
+        function pxToM(px) {
+            const margin = 40;
+            const usableWidth = canvas1D.width - 2 * margin;
+            let m = ((px - margin) / usableWidth) * 20 - 10;
+            return Math.max(-10, Math.min(10, m));
+        }
+
+        function draw1DScene() {
+            const w = canvas1D.width;
+            const h = canvas1D.height;
+            ctx1D.clearRect(0, 0, w, h);
+
+            ctx1D.fillStyle = '#F1EEEC';
+            ctx1D.fillRect(0, 0, w, h);
+
+            const centerY = h * 0.6;
+
+            ctx1D.beginPath();
+            ctx1D.strokeStyle = '#A2948B';
+            ctx1D.lineWidth = 3;
+            ctx1D.moveTo(30, centerY);
+            ctx1D.lineTo(w - 30, centerY);
+            ctx1D.stroke();
+
+            ctx1D.fillStyle = '#7A6860';
+            ctx1D.font = '11px monospace';
+            ctx1D.textAlign = 'center';
+
+            for (let m = -10; m <= 10; m += 2) {
+                const x = mToPx(m);
+                ctx1D.beginPath();
+                ctx1D.strokeStyle = m === 0 ? '#1D1F25' : '#A2948B';
+                ctx1D.lineWidth = m === 0 ? 3 : 1.5;
+                ctx1D.moveTo(x, centerY - 10);
+                ctx1D.lineTo(x, centerY + 10);
+                ctx1D.stroke();
+
+                ctx1D.fillText(`${m}m`, x, centerY + 25);
+            }
+
+            const zeroX = mToPx(0);
+            ctx1D.fillStyle = '#1D1F25';
+            ctx1D.fillText('ORIGO (0m)', zeroX, centerY + 40);
+
+            const personX = mToPx(state.pos);
+
+            if (Math.abs(state.vel) > 0.1) {
+                const vecLength = state.vel * 12;
+                ctx1D.beginPath();
+                ctx1D.strokeStyle = '#f59e0b';
+                ctx1D.lineWidth = 3;
+                ctx1D.moveTo(personX, centerY - 45);
+                ctx1D.lineTo(personX + vecLength, centerY - 45);
+                ctx1D.stroke();
+
+                const arrowSize = 6;
+                const dir = state.vel > 0 ? 1 : -1;
+                ctx1D.beginPath();
+                ctx1D.fillStyle = '#f59e0b';
+                ctx1D.moveTo(personX + vecLength, centerY - 45);
+                ctx1D.lineTo(personX + vecLength - dir * arrowSize, centerY - 45 - arrowSize);
+                ctx1D.lineTo(personX + vecLength - dir * arrowSize, centerY - 45 + arrowSize);
+                ctx1D.fill();
+
+                ctx1D.fillStyle = '#f59e0b';
+                ctx1D.font = '10px "Readex Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+                ctx1D.fillText(`v = ${state.vel.toFixed(1)} m/s`, personX + vecLength / 2, centerY - 52);
+            }
+
+            ctx1D.fillStyle = state.isDragging ? '#AC5039' : '#C26148';
+            ctx1D.strokeStyle = '#1D1F25';
+            ctx1D.lineWidth = 2;
+
+            ctx1D.beginPath();
+            ctx1D.arc(personX, centerY - 25, 9, 0, Math.PI * 2);
+            ctx1D.fill();
+            ctx1D.stroke();
+
+            ctx1D.beginPath();
+            ctx1D.moveTo(personX, centerY - 16);
+            ctx1D.lineTo(personX, centerY - 2);
+            ctx1D.stroke();
+
+            ctx1D.beginPath();
+            ctx1D.arc(personX, centerY, 5, 0, Math.PI * 2);
+            ctx1D.fillStyle = '#1D1F25';
+            ctx1D.fill();
+        }
+
+        function calculateVelocity() {
+            const h = state.history;
+            if (h.length < 3) return 0;
+            const pNow = h[h.length - 1];
+            const pPrev = h[Math.max(0, h.length - 5)];
+            const dt = pNow.t - pPrev.t;
+            if (dt <= 0.0001) return state.vel;
+            return (pNow.s - pPrev.s) / dt;
+        }
+
+        function updateTangentLine() {
+            if (!chkShowTangent.checked || state.history.length === 0) {
+                chartPos.data.datasets[2].data = [];
+                return;
+            }
+
+            const currentT = state.time;
+            const currentS = state.pos;
+            const v = state.vel;
+
+            const dtSpan = 3;
+            const t1 = Math.max(0, currentT - dtSpan);
+            const t2 = Math.min(state.maxTime, currentT + dtSpan);
+
+            const s1 = currentS + v * (t1 - currentT);
+            const s2 = currentS + v * (t2 - currentT);
+
+            chartPos.data.datasets[2].data = [
+                { x: t1, y: s1 },
+                { x: t2, y: s2 }
+            ];
+        }
+
+        let lastTimestamp = null;
+
+        function updateLoop(timestamp) {
+            if (!lastTimestamp) lastTimestamp = timestamp;
+            const deltaTime = (timestamp - lastTimestamp) / 1000;
+            lastTimestamp = timestamp;
+
+            if (state.running) {
+                const dt = deltaTime * state.timeSpeed;
+                state.time += dt;
+
+                if (state.mode === 'command' || (state.mode === 'tasks' && state.commands.length > 0 && !state.isDragging)) {
+                    evaluateCommands(state.time);
+                }
+
+                state.vel = calculateVelocity();
+                state.history.push({ t: state.time, s: state.pos, v: state.vel });
+
+                if (state.time >= state.maxTime) {
+                    state.running = false;
+                    updateUIState();
+                }
+            }
+
+            displayTime.textContent = state.time.toFixed(1);
+            displayPos.textContent = state.pos.toFixed(1);
+            displayVel.textContent = state.vel.toFixed(1);
+
+            const posPoints = state.history.map(p => ({ x: p.t, y: p.s }));
+            chartPos.data.datasets[0].data = posPoints;
+            chartPos.data.datasets[1].data = [{ x: state.time, y: state.pos }];
+            
+            updateTangentLine();
+            chartPos.update();
+
+            if (chkShowVelGraph.checked) {
+                chartVel.data.datasets[0].data = state.history.map(p => ({ x: p.t, y: p.v }));
+                chartVel.update();
+            }
+
+            draw1DScene();
+            requestAnimationFrame(updateLoop);
+        }
+
+        function evaluateCommands(currentTime) {
+            let accumulatedTime = 0;
+            let lastPos = state.startPos;
+
+            for (const cmd of state.commands) {
+                const startTime = accumulatedTime;
+                const endTime = startTime + cmd.duration;
+
+                if (currentTime >= startTime && currentTime <= endTime) {
+                    const progress = (currentTime - startTime) / cmd.duration;
+
+                    if (cmd.type === 'GOTO') {
+                        state.pos = lastPos + (cmd.targetS - lastPos) * progress;
+                    } else if (cmd.type === 'WAIT') {
+                        state.pos = lastPos;
+                    } else if (cmd.type === 'VELOCITY') {
+                        state.pos = lastPos + cmd.v * (currentTime - startTime);
+                    }
+
+                    state.pos = Math.max(-10, Math.min(10, state.pos));
+                    return;
+                }
+
+                if (cmd.type === 'GOTO') lastPos = cmd.targetS;
+                else if (cmd.type === 'WAIT') lastPos = lastPos;
+                else if (cmd.type === 'VELOCITY') lastPos = Math.max(-10, Math.min(10, lastPos + cmd.v * cmd.duration));
+
+                accumulatedTime = endTime;
+            }
+
+            if (currentTime > accumulatedTime) {
+                state.pos = lastPos;
+            }
+        }
+
+        // Interaksjon: Dra direkte på 1D Tallinje
+        function handlePointerDown(e) {
+            const rect = canvas1D.getBoundingClientRect();
+            const clickX = e.clientX - rect.left;
+            const personPx = mToPx(state.pos);
+
+            if (Math.abs(clickX - personPx) < 40) {
+                state.isDragging = true;
+            }
+        }
+
+        function handlePointerMove(e) {
+            if (!state.isDragging) return;
+            const rect = canvas1D.getBoundingClientRect();
+            const clickX = e.clientX - rect.left;
+            const newPos = pxToM(clickX);
+            
+            const dt = 0.05;
+            state.vel = (newPos - state.pos) / dt;
+            state.pos = newPos;
+
+            if (!state.running && state.time < state.maxTime) {
+                state.running = true;
+                updateUIState();
+            }
+        }
+
+        function handlePointerUp() {
+            state.isDragging = false;
+        }
+
+        canvas1D.addEventListener('pointerdown', handlePointerDown);
+        window.addEventListener('pointermove', handlePointerMove);
+        window.addEventListener('pointerup', handlePointerUp);
+
+        btnPlay.addEventListener('click', () => {
+            state.running = !state.running;
+            updateUIState();
+        });
+
+        btnReset.addEventListener('click', resetSimulation);
+
+        function resetSimulation() {
+            state.running = false;
+            state.time = 0;
+            state.pos = state.startPos;
+            state.vel = 0;
+            state.history = [{ t: 0, s: state.startPos, v: 0 }];
+            updateUIState();
+        }
+
+        function updateUIState() {
+            if (state.running) {
+                lblPlay.textContent = 'Pause';
+                btnPlay.classList.replace('bg-indigo-600', 'bg-amber-600');
+                btnPlay.classList.replace('hover:bg-indigo-700', 'hover:bg-amber-700');
+            } else {
+                lblPlay.textContent = 'Start';
+                btnPlay.classList.replace('bg-amber-600', 'bg-indigo-600');
+                btnPlay.classList.replace('hover:bg-amber-700', 'hover:bg-indigo-700');
+            }
+        }
+
+        document.querySelectorAll('.btn-speed').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.btn-speed').forEach(b => {
+                    b.classList.remove('bg-indigo-50', 'text-indigo-700', 'font-bold');
+                    b.classList.add('bg-white', 'text-slate-700');
+                });
+                btn.classList.add('bg-indigo-50', 'text-indigo-700', 'font-bold');
+                state.timeSpeed = parseFloat(btn.getAttribute('data-speed'));
+            });
+        });
+
+        chkShowVelGraph.addEventListener('change', (e) => {
+            velChartContainer.classList.toggle('hidden', !e.target.checked);
+        });
+
+        // Tab Modus Skifte
+        const tabManual = document.getElementById('tabManual');
+        const tabCommand = document.getElementById('tabCommand');
+        const tabTasks = document.getElementById('tabTasks');
+
+        const panelManual = document.getElementById('panelManual');
+        const panelCommand = document.getElementById('panelCommand');
+        const panelTasks = document.getElementById('panelTasks');
+
+        function setMode(mode) {
+            state.mode = mode;
+            state.startPos = 0;
+            resetSimulation();
+
+            [tabManual, tabCommand, tabTasks].forEach(t => {
+                t.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+                t.classList.add('text-slate-600', 'hover:bg-slate-100');
+            });
+
+            [panelManual, panelCommand, panelTasks].forEach(p => p.classList.add('hidden'));
+
+            if (mode === 'manual') {
+                tabManual.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+                panelManual.classList.remove('hidden');
+                document.getElementById('dragHint').classList.remove('hidden');
+                chartPos.data.datasets[3].data = [];
+            } else if (mode === 'command') {
+                tabCommand.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+                panelCommand.classList.remove('hidden');
+                document.getElementById('dragHint').classList.add('hidden');
+                chartPos.data.datasets[3].data = [];
+            } else if (mode === 'tasks') {
+                tabTasks.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+                panelTasks.classList.remove('hidden');
+                document.getElementById('dragHint').classList.remove('hidden');
+                loadTask(state.currentTaskIndex);
+            }
+            chartPos.update();
+        }
+
+        tabManual.addEventListener('click', () => setMode('manual'));
+        tabCommand.addEventListener('click', () => setMode('command'));
+        tabTasks.addEventListener('click', () => setMode('tasks'));
+
+        // Kommandobygger Logikk
+        const cmdType = document.getElementById('cmdType');
+        const lblParam1 = document.getElementById('lblParam1');
+        const inpParam1 = document.getElementById('inpParam1');
+        const lblParam2 = document.getElementById('lblParam2');
+        const inpParam2 = document.getElementById('inpParam2');
+        const btnAddCmd = document.getElementById('btnAddCmd');
+        const cmdList = document.getElementById('cmdList');
+        const btnClearCmds = document.getElementById('btnClearCmds');
+        const totalTimeCmd = document.getElementById('totalTimeCmd');
+
+        cmdType.addEventListener('change', () => {
+            const val = cmdType.value;
+            if (val === 'GOTO') {
+                lblParam1.textContent = 'Målposisjon s (m)';
+                inpParam1.value = '5';
+                lblParam1.parentElement.classList.remove('hidden');
+            } else if (val === 'WAIT') {
+                lblParam1.parentElement.classList.add('hidden');
+            } else if (val === 'VELOCITY') {
+                lblParam1.textContent = 'Hastighet v (m/s)';
+                inpParam1.value = '2';
+                lblParam1.parentElement.classList.remove('hidden');
+            }
+        });
+
+        btnAddCmd.addEventListener('click', () => {
+            const type = cmdType.value;
+            const p1 = parseFloat(inpParam1.value) || 0;
+            const duration = parseFloat(inpParam2.value) || 1;
+
+            let newCmd = { type, duration };
+            if (type === 'GOTO') newCmd.targetS = p1;
+            if (type === 'VELOCITY') newCmd.v = p1;
+
+            state.commands.push(newCmd);
+            renderCommandList();
+        });
+
+        btnClearCmds.addEventListener('click', () => {
+            state.commands = [];
+            renderCommandList();
+            resetSimulation();
+        });
+
+        function renderCommandList() {
+            cmdList.innerHTML = '';
+            let totT = 0;
+
+            if (state.commands.length === 0) {
+                cmdList.innerHTML = '<div class="text-xs text-slate-400 text-center py-4">Ingen kommandoer lagt til.</div>';
+                totalTimeCmd.textContent = 'Varighet: 0s';
+                return;
+            }
+
+            state.commands.forEach((cmd, idx) => {
+                totT += cmd.duration;
+                const div = document.createElement('div');
+                div.className = 'flex items-center justify-between p-2 text-xs bg-white rounded border border-slate-100 shadow-2xs';
+
+                let desc = '';
+                if (cmd.type === 'GOTO') desc = `🎯 Gå til <b>${cmd.targetS} m</b> på ${cmd.duration}s`;
+                else if (cmd.type === 'WAIT') desc = `🛑 Stå i ro i <b>${cmd.duration}s</b>`;
+                else if (cmd.type === 'VELOCITY') desc = `⚡ Beveg med v = <b>${cmd.v} m/s</b> i ${cmd.duration}s`;
+
+                div.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <span class="font-mono text-[10px] text-slate-400">#${idx + 1}</span>
+                        <span>${desc}</span>
+                    </div>
+                    <button onclick="removeCommand(${idx})" class="text-slate-400 hover:text-rose-600">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                `;
+                cmdList.appendChild(div);
+            });
+
+            totalTimeCmd.textContent = `Varighet: ${totT.toFixed(1)}s`;
+            lucide.createIcons();
+        }
+
+        window.removeCommand = function(idx) {
+            state.commands.splice(idx, 1);
+            renderCommandList();
+            resetSimulation();
+        };
+
+        document.getElementById('btnPreset1').addEventListener('click', () => {
+            state.commands = [
+                { type: 'GOTO', targetS: 6, duration: 3 },
+                { type: 'WAIT', duration: 2 },
+                { type: 'GOTO', targetS: -4, duration: 4 }
+            ];
+            renderCommandList();
+            resetSimulation();
+        });
+
+        document.getElementById('btnPreset2').addEventListener('click', () => {
+            state.commands = [
+                { type: 'VELOCITY', v: 3, duration: 2 },
+                { type: 'WAIT', duration: 3 },
+                { type: 'VELOCITY', v: -1.5, duration: 4 }
+            ];
+            renderCommandList();
+            resetSimulation();
+        });
+
+        // --- MATCH GRAFEN OPPGAVEMODUS ---
+        const matchTasks = [
+            {
+                title: "Utfordring 1: Jevn bevegelse og ro",
+                difficulty: "Enkel",
+                desc: "Beveg personen til s = 6 m i løpet av 4 sekunder, stå i ro i 3 sekunder, og gå tilbake til origo på 3 sekunder.",
+                targetPoints: [
+                    { t: 0, s: 0 },
+                    { t: 4, s: 6 },
+                    { t: 7, s: 6 },
+                    { t: 10, s: 0 }
+                ]
+            },
+            {
+                title: "Utfordring 2: Tur-retur med ulik fart",
+                difficulty: "Medium",
+                desc: "Start på s = -5 m. Beveg deg raskt til s = 5 m på 2 sekunder, og deretter sakte tilbake til s = -2 m over 6 sekunder.",
+                targetPoints: [
+                    { t: 0, s: -5 },
+                    { t: 2, s: 5 },
+                    { t: 8, s: -2 }
+                ]
+            },
+            {
+                title: "Utfordring 3: Trappetrinnsbevegelse",
+                difficulty: "Medium",
+                desc: "Gå fra origo til 3m (2s), paus i 2s, gå til 7m (2s), paus i 2s, og gå tilbake til 0m (2s).",
+                targetPoints: [
+                    { t: 0, s: 0 },
+                    { t: 2, s: 3 },
+                    { t: 4, s: 3 },
+                    { t: 6, s: 7 },
+                    { t: 8, s: 7 },
+                    { t: 10, s: 0 }
+                ]
+            },
+            {
+                title: "Utfordring 4: Sakte fartsøkning",
+                difficulty: "Vanskelig",
+                desc: "Gjenskap en jevn kurve fra origo opp til 8 meter over 8 sekunder.",
+                targetPoints: Array.from({ length: 9 }, (_, i) => ({ t: i, s: 0.125 * i * i }))
+            }
+        ];
+
+        function getTargetSAtTime(targetPoints, t) {
+            if (t <= targetPoints[0].t) return targetPoints[0].s;
+            if (t >= targetPoints[targetPoints.length - 1].t) return targetPoints[targetPoints.length - 1].s;
+
+            for (let i = 0; i < targetPoints.length - 1; i++) {
+                const p1 = targetPoints[i];
+                const p2 = targetPoints[i + 1];
+                if (t >= p1.t && t <= p2.t) {
+                    const ratio = (t - p1.t) / (p2.t - p1.t);
+                    return p1.s + ratio * (p2.s - p1.s);
+                }
+            }
+            return 0;
+        }
+
+        function loadTask(index) {
+            const task = matchTasks[index];
+            document.getElementById('taskTitle').textContent = task.title;
+            document.getElementById('taskDifficulty').textContent = task.difficulty;
+            document.getElementById('taskDesc').textContent = task.desc;
+            document.getElementById('taskCounter').textContent = `${index + 1} / ${matchTasks.length}`;
+
+            const feedback = document.getElementById('matchFeedback');
+            feedback.classList.add('hidden');
+
+            // Generer finoppløst Målgraf for Chart.js
+            const targetData = [];
+            const maxT = task.targetPoints[task.targetPoints.length - 1].t;
+            for (let t = 0; t <= maxT; t += 0.2) {
+                targetData.push({ x: t, y: getTargetSAtTime(task.targetPoints, t) });
+            }
+
+            chartPos.data.datasets[3].data = targetData;
+            chartPos.update();
+
+            state.startPos = task.targetPoints[0].s;
+            resetSimulation();
+
+            document.getElementById('btnPrevTask').disabled = index === 0;
+            document.getElementById('btnNextTask').disabled = index === matchTasks.length - 1;
+        }
+
+        document.getElementById('btnCheckMatch').addEventListener('click', () => {
+            const task = matchTasks[state.currentTaskIndex];
+            const userHistory = state.history;
+            const feedback = document.getElementById('matchFeedback');
+
+            if (userHistory.length < 5) {
+                feedback.className = 'text-xs p-3 rounded-lg bg-amber-50 text-amber-900 border border-amber-200 block';
+                feedback.innerHTML = '⚠️ <strong>Kjør simuleringen først!</strong> Beveg personen eller start avspillingen for å registrere en graf.';
+                return;
+            }
+
+            // Beregn RMSE (Root Mean Square Error) mellom brukergraf og målgraf
+            const maxT = task.targetPoints[task.targetPoints.length - 1].t;
+            let sumSquareError = 0;
+            let count = 0;
+
+            for (let t = 0; t <= maxT; t += 0.2) {
+                // Finn brukerens posisjon på tid t
+                let userS = 0;
+                let match = null, best = 0.25;
+                for (const p of userHistory) { const d = Math.abs(p.t - t); if (d < best) { best = d; match = p; } }
+                if (match) userS = match.s;
+                else if (userHistory.length > 0 && t > userHistory[userHistory.length - 1].t) {
+                    userS = userHistory[userHistory.length - 1].s;
+                }
+
+                const targetS = getTargetSAtTime(task.targetPoints, t);
+                sumSquareError += Math.pow(userS - targetS, 2);
+                count++;
+            }
+
+            const rmse = Math.sqrt(sumSquareError / count);
+            // Omjør RMSE til en prosent score (0-100%)
+            let score = Math.max(0, Math.round(100 - rmse * 18));
+
+            feedback.classList.remove('hidden');
+
+            if (score >= 85) {
+                feedback.className = 'text-xs p-3 rounded-lg bg-emerald-50 text-emerald-900 border border-emerald-200 block';
+                feedback.innerHTML = `🎉 <strong>Fantastisk! ${score}% Match!</strong><br>Du har mestret denne bevegelsetypen.`;
+            } else if (score >= 60) {
+                feedback.className = 'text-xs p-3 rounded-lg bg-amber-50 text-amber-900 border border-amber-200 block';
+                feedback.innerHTML = `👍 <strong>Godt forsøk! ${score}% Match.</strong><br>Prøv å justere farten litt mer for å treffe den stiplede linjen enda bedre.`;
+            } else {
+                feedback.className = 'text-xs p-3 rounded-lg bg-rose-50 text-rose-900 border border-rose-200 block';
+                feedback.innerHTML = `💪 <strong>${score}% Match.</strong><br>Nesten! Nullstill og prøv enten å dra jevnere eller justere sekundene i kommandolisten.`;
+            }
+        });
+
+        document.getElementById('btnPrevTask').addEventListener('click', () => {
+            if (state.currentTaskIndex > 0) {
+                state.currentTaskIndex--;
+                loadTask(state.currentTaskIndex);
+            }
+        });
+
+        document.getElementById('btnNextTask').addEventListener('click', () => {
+            if (state.currentTaskIndex < matchTasks.length - 1) {
+                state.currentTaskIndex++;
+                loadTask(state.currentTaskIndex);
+            }
+        });
+
+
+        // Oppstart og KaTeX Math-rendering
+        window.onload = function() {
+            resizeCanvas();
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: '\\(', right: '\\)', display: false},
+                    {left: '\\[', right: '\\]', display: true}
+                ]
+            });
+            requestAnimationFrame(updateLoop);
+        };
+    </script>
+
+</body></html>

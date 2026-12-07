@@ -563,5 +563,337 @@
     },
     "description": "Kortspill for to: svar uformelt på formelle situasjoner, og gjør svarene om til formell engelsk.",
     "image": "/media/kortspill-formell-og-uformell-engelsk.jpg"
+  },
+  {
+    "slug": "additiv-fargeteori",
+    "title": "Additiv fargeteori",
+    "dateAdded": "2026-12-07",
+    "subjects": [
+      {
+        "name": "Fysikk 1",
+        "slug": "fysikk-1",
+        "trinn": [
+          {
+            "name": "Vg2",
+            "slug": "vg2"
+          }
+        ]
+      }
+    ],
+    "topic": {
+      "name": "Lys og farger",
+      "slug": "lys-og-farger"
+    },
+    "description": "Tre følgespotter i rødt, grønt og blått: bland lyset og se hvordan farger oppstår når lys legges sammen.",
+    "image": "/media/additiv-fargeteori.jpg"
+  },
+  {
+    "slug": "bevegelsesgrafer",
+    "title": "Bevegelsesgrafer",
+    "dateAdded": "2026-12-07",
+    "subjects": [
+      {
+        "name": "Fysikk 1",
+        "slug": "fysikk-1",
+        "trinn": [
+          {
+            "name": "Vg2",
+            "slug": "vg2"
+          }
+        ]
+      }
+    ],
+    "topic": {
+      "name": "Bevegelse",
+      "slug": "bevegelse"
+    },
+    "description": "Styr en person og se posisjon, fart og akselerasjon tegnes som grafer, eller prøv å treffe en gitt graf.",
+    "image": "/media/bevegelsesgrafer.jpg"
+  },
+  {
+    "slug": "posisjonsgraf",
+    "title": "Posisjonsgraf",
+    "dateAdded": "2026-12-07",
+    "subjects": [
+      {
+        "name": "Fysikk 1",
+        "slug": "fysikk-1",
+        "trinn": [
+          {
+            "name": "Vg2",
+            "slug": "vg2"
+          }
+        ]
+      }
+    ],
+    "topic": {
+      "name": "Bevegelse",
+      "slug": "bevegelse"
+    },
+    "description": "Beveg en person og se s-t-grafen tegnes mens du gjør det.",
+    "image": "/media/posisjonsgraf.jpg"
+  },
+  {
+    "slug": "skraplan",
+    "title": "Bevegelse på skråplan",
+    "dateAdded": "2026-12-07",
+    "subjects": [
+      {
+        "name": "Fysikk 1",
+        "slug": "fysikk-1",
+        "trinn": [
+          {
+            "name": "Vg2",
+            "slug": "vg2"
+          }
+        ]
+      }
+    ],
+    "topic": {
+      "name": "Krefter",
+      "slug": "krefter"
+    },
+    "description": "Send en kloss opp eller ned et skråplan, og se hvordan krefter, fart og posisjon endrer seg i grafene.",
+    "image": "/media/skraplan.jpg"
+  },
+  {
+    "slug": "wiens-forskyvningslov",
+    "title": "Wiens forskyvningslov",
+    "dateAdded": "2026-12-07",
+    "subjects": [
+      {
+        "name": "Fysikk 1",
+        "slug": "fysikk-1",
+        "trinn": [
+          {
+            "name": "Vg2",
+            "slug": "vg2"
+          }
+        ]
+      }
+    ],
+    "topic": {
+      "name": "Stråling",
+      "slug": "straling"
+    },
+    "description": "Endre temperaturen og se hvordan strålingskurven flytter seg, og hvorfor varme ting begynner å gløde.",
+    "image": "/media/wiens-forskyvningslov.jpg"
+  },
+  {
+    "slug": "hr-diagrammet",
+    "title": "HR-diagrammet og stjerneutvikling",
+    "dateAdded": "2026-12-07",
+    "subjects": [
+      {
+        "name": "Fysikk 1",
+        "slug": "fysikk-1",
+        "trinn": [
+          {
+            "name": "Vg2",
+            "slug": "vg2"
+          }
+        ]
+      }
+    ],
+    "topic": {
+      "name": "Astrofysikk",
+      "slug": "astrofysikk"
+    },
+    "description": "Følg en stjerne gjennom livet og se hvordan den beveger seg i HR-diagrammet.",
+    "image": "/media/hr-diagrammet.jpg"
+  },
+  {
+    "slug": "jordas-stralingsbalanse",
+    "title": "Jordas strålingsbalanse",
+    "dateAdded": "2026-12-07",
+    "subjects": [
+      {
+        "name": "Fysikk 1",
+        "slug": "fysikk-1",
+        "trinn": [
+          {
+            "name": "Vg2",
+            "slug": "vg2"
+          }
+        ]
+      }
+    ],
+    "topic": {
+      "name": "Stråling",
+      "slug": "straling"
+    },
+    "description": "Endre albedo, drivhuseffekt og solinnstråling, og se hvilken temperatur jorda får med Stefan–Boltzmanns lov.",
+    "image": "/media/jordas-stralingsbalanse.jpg"
+  },
+  {
+    "slug": "kast-i-kryssende-felt",
+    "title": "Kast i kryssende E- og B-felt",
+    "dateAdded": "2026-12-07",
+    "subjects": [
+      {
+        "name": "Fysikk 2",
+        "slug": "fysikk-2",
+        "trinn": [
+          {
+            "name": "Vg3",
+            "slug": "vg3"
+          }
+        ]
+      }
+    ],
+    "topic": {
+      "name": "Elektromagnetisme",
+      "slug": "elektromagnetisme"
+    },
+    "description": "Skyt ladde partikler inn i kryssende elektriske og magnetiske felt, og se hvilke baner de får.",
+    "image": "/media/kast-i-kryssende-felt.jpg"
+  },
+  {
+    "slug": "galperins-biljard",
+    "title": "Galperins biljard",
+    "dateAdded": "2026-12-07",
+    "subjects": [
+      {
+        "name": "Matematikk R1",
+        "slug": "matematikk-r1",
+        "trinn": [
+          {
+            "name": "Vg2",
+            "slug": "vg2"
+          }
+        ]
+      }
+    ],
+    "topic": {
+      "name": "Tallet π",
+      "slug": "tallet-pi"
+    },
+    "description": "To klosser og en vegg: tell kollisjonene, og se sifrene i π dukke opp.",
+    "image": "/media/galperins-biljard.jpg"
+  },
+  {
+    "slug": "bygg-et-atom",
+    "title": "Bygg et atom",
+    "dateAdded": "2026-12-07",
+    "subjects": [
+      {
+        "name": "Naturfag (8-10)",
+        "slug": "naturfag-8-10",
+        "trinn": [
+          {
+            "name": "Ungdomsskole",
+            "slug": "ungdomsskole"
+          }
+        ]
+      }
+    ],
+    "topic": {
+      "name": "Atomets oppbygning",
+      "slug": "atomets-oppbygning"
+    },
+    "description": "Legg til protoner, nøytroner og elektroner, og sjekk hvilket grunnstoff, ion eller isotop du har bygd.",
+    "image": "/media/bygg-et-atom.jpg"
+  },
+  {
+    "slug": "solsikkespiraler-og-det-gylne-snitt",
+    "title": "Solsikkespiraler og den gylne vinkel",
+    "dateAdded": "2026-12-07",
+    "subjects": [
+      {
+        "name": "Matematikk 1P",
+        "slug": "matematikk-1p",
+        "trinn": [
+          {
+            "name": "Vg1",
+            "slug": "vg1"
+          }
+        ]
+      },
+      {
+        "name": "Naturfag (vg1)",
+        "slug": "naturfag-vg1",
+        "trinn": [
+          {
+            "name": "Vg1",
+            "slug": "vg1"
+          }
+        ]
+      }
+    ],
+    "topic": {
+      "name": "Det gylne snitt",
+      "slug": "det-gylne-snitt"
+    },
+    "description": "Endre vinkelen mellom frøene og se hvorfor den gylne vinkelen pakker dem tettest, og hvor Fibonacci-tallene kommer fra.",
+    "image": "/media/solsikkespiraler-og-det-gylne-snitt.jpg"
+  },
+  {
+    "slug": "hare-og-rev",
+    "title": "Hare og rev",
+    "dateAdded": "2026-12-07",
+    "subjects": [
+      {
+        "name": "Naturfag (vg1)",
+        "slug": "naturfag-vg1",
+        "trinn": [
+          {
+            "name": "Vg1",
+            "slug": "vg1"
+          }
+        ]
+      }
+    ],
+    "topic": {
+      "name": "Biologisk mangfold",
+      "slug": "biologisk-mangfold"
+    },
+    "description": "Et levende økosystem med harer, rev og gress, der du endrer faktorene og ser populasjonene svinge.",
+    "image": "/media/hare-og-rev.jpg"
+  },
+  {
+    "slug": "platetektonikk",
+    "title": "Platetektonikk",
+    "dateAdded": "2026-12-07",
+    "subjects": [
+      {
+        "name": "Naturfag (8-10)",
+        "slug": "naturfag-8-10",
+        "trinn": [
+          {
+            "name": "Ungdomsskole",
+            "slug": "ungdomsskole"
+          }
+        ]
+      }
+    ],
+    "topic": {
+      "name": "Platetektonikk",
+      "slug": "platetektonikk"
+    },
+    "description": "Se hva som skjer når jordskorpeplater beveger seg fra hverandre og mot hverandre.",
+    "image": "/media/platetektonikk.jpg"
+  },
+  {
+    "slug": "lissajous-maskinen",
+    "title": "Lissajous-maskinen",
+    "dateAdded": "2026-12-07",
+    "subjects": [
+      {
+        "name": "Matematikk R1",
+        "slug": "matematikk-r1",
+        "trinn": [
+          {
+            "name": "Vg2",
+            "slug": "vg2"
+          }
+        ]
+      }
+    ],
+    "topic": {
+      "name": "Parametriske kurver",
+      "slug": "parametriske-kurver"
+    },
+    "description": "Kombiner to svingninger på tvers av hverandre og se Lissajous-figurene tegne seg.",
+    "image": "/media/lissajous-maskinen.jpg"
   }
 ]
