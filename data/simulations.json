@@ -895,5 +895,28 @@
     },
     "description": "Kombiner to svingninger på tvers av hverandre og se Lissajous-figurene tegne seg.",
     "image": "/media/lissajous-maskinen.jpg"
+  },
+  {
+    "slug": "krefter-pa-skraplan",
+    "title": "Krefter på skråplan",
+    "dateAdded": "2026-12-07",
+    "subjects": [
+      {
+        "name": "Fysikk 2",
+        "slug": "fysikk-2",
+        "trinn": [
+          {
+            "name": "Vg3",
+            "slug": "vg3"
+          }
+        ]
+      }
+    ],
+    "topic": {
+      "name": "Krefter",
+      "slug": "krefter"
+    },
+    "description": "Endre helningsvinkelen og friksjonstallene, og se hvordan kreftene på klossen endrer seg, og når den begynner å gli.",
+    "image": "/media/krefter-pa-skraplan.jpg"
   }
 ]

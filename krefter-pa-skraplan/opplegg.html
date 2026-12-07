@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krefter på skråplan</title>
+    <!-- Readex Pro, selvhostet på skolesim.no -->
+    <link rel="stylesheet" href="/css/fonts.css">
+
+    <!-- Tailwind CSS (play-CDN, låst versjon) -->
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+        // raft-paletten til skolesim.no
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        raft: {
+                            bg: '#EBE8E6', panel: '#F1EEEC', fg: '#1D1F25', fg2: '#3A3D45',
+                            accent: '#C26148', 'accent-hover': '#AC5039',
+                            line: '#D5CFC9', muted: '#7A6860', muted2: '#5F534D',
+                            tint: '#F6EAE6', 'tint-line': '#E3C4B9', track: '#DCD6D2', steel: '#5B7C99'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Readex Pro"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif']
+                    },
+                    borderRadius: { DEFAULT: '3px', lg: '8px', xl: '8px' }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            background-color: #EBE8E6;
+            color: #1D1F25;
+        }
+        input[type="checkbox"] { accent-color: #C26148; }
+        /* Tilpassede glidebrytere for bedre brukeropplevelse */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 6px;
+            border-radius: 999px;
+            background: #DCD6D2;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 18px;
+            width: 18px;
+            border-radius: 50%;
+            background: #C26148;
+            margin-top: -6px;
+            transition: transform 0.1s ease, background-color 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+            background: #AC5039;
+        }
+        input[type="range"]::-moz-range-track { height: 6px; border-radius: 999px; background: #DCD6D2; }
+        input[type="range"]::-moz-range-thumb { height: 18px; width: 18px; border: none; border-radius: 50%; background: #C26148; }
+        input[type="range"]:focus {
+            outline: none;
+        }
+    </style>
+</head>
+<body class="flex flex-col">
+
+    <!-- Topplinje / Header -->
+    <header class="bg-white border-b border-raft-line">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded bg-raft-accent text-white flex items-center justify-center">
+                    <!-- Enkelt SVG-ikon av skråplan -->
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 19h18L3 7v12z" />
+                        <rect x="8.5" y="6.8" width="4.5" height="4.5" rx="0.6" transform="rotate(29.7 8.5 6.8)" fill="currentColor" stroke="none"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold text-raft-fg leading-tight">Krefter på en kloss på skråplan</h1>
+                    <p class="text-xs sm:text-sm text-raft-muted">Interaktiv simulering av tyngde, normalkraft og friksjon</p>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Hovedinnhold -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+            <!-- Venstre / øvre del: Canvas og statuslinje -->
+            <div class="lg:col-span-8 flex flex-col gap-4">
+                
+                <!-- Statusbanner -->
+                <div id="statusBanner" class="rounded-lg p-4 border transition-colors duration-200 flex flex-wrap items-center justify-between gap-3 bg-raft-panel border-raft-line text-raft-fg">
+                    <div class="flex items-center gap-3">
+                        <span id="statusDot" class="w-3.5 h-3.5 rounded-full bg-raft-steel shrink-0"></span>
+                        <div>
+                            <div id="statusTitle" class="font-bold text-sm sm:text-base">I RO (Statisk likevekt)</div>
+                            <div id="statusDesc" class="text-xs sm:text-sm opacity-90">Planet er horisontalt (θ = 0°). Kun G og N virker på klossen.</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button id="btnTogglePlay" type="button"
+                            class="px-3.5 py-2 rounded bg-white hover:bg-raft-panel text-raft-fg border border-raft-line text-xs sm:text-sm font-semibold transition cursor-pointer">
+                            Pause
+                        </button>
+                        <button id="btnResetBlock" type="button"
+                            class="px-3.5 py-2 rounded bg-raft-accent hover:bg-raft-accent-hover text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+                            Klossen til toppen
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Canvas-kort -->
+                <div class="bg-white rounded-lg border border-raft-line overflow-hidden flex flex-col">
+                    <div class="relative w-full aspect-[16/10] min-h-[340px] max-h-[560px] bg-raft-panel">
+                        <canvas id="simCanvas" class="w-full h-full block"></canvas>
+                        
+                        <!-- Fargeforklaring (Legend) øverst til høyre i canvas -->
+                        <div class="absolute top-3 right-3 bg-white/90 border border-raft-line rounded p-2.5 text-xs text-raft-fg pointer-events-none space-y-1.5">
+                            <div class="font-semibold text-raft-fg border-b border-raft-line pb-1">Krefter på klossen</div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-sm bg-red-600 inline-block"></span>
+                                <span><strong>G</strong> – Tyngdekraft</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-sm bg-blue-600 inline-block"></span>
+                                <span><strong>N</strong> – Normalkraft</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-sm bg-amber-600 inline-block"></span>
+                                <span><strong>R</strong> – Friksjonskraft</span>
+                            </div>
+                            <div id="legendComponents" class="space-y-1.5 pt-0.5 border-t border-raft-line">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-sm bg-rose-600 inline-block"></span>
+                                    <span><strong>G<sub>x</sub></strong> – Tyngde langs planet</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-sm bg-purple-600 inline-block"></span>
+                                    <span><strong>G<sub>y</sub></strong> – Tyngde vinkelrett</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visningsvalg under canvas -->
+                    <div class="px-4 py-3 bg-raft-panel border-t border-raft-line flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+                        <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+                            <label class="inline-flex items-center gap-2 cursor-pointer select-none font-medium text-raft-fg">
+                                <input id="chkComponents" type="checkbox" checked class="w-4 h-4 cursor-pointer">
+                                <span>Vis dekomponering av tyngden (G<sub>x</sub> og G<sub>y</sub>)</span>
+                            </label>
+                            <label class="inline-flex items-center gap-2 cursor-pointer select-none font-medium text-raft-fg">
+                                <input id="chkValues" type="checkbox" checked class="w-4 h-4 cursor-pointer">
+                                <span>Vis verdier i newton på pilene</span>
+                            </label>
+                        </div>
+                        <span class="text-raft-muted text-xs font-medium shrink-0">g = 9,81 m/s²</span>
+                    </div>
+                </div>
+
+                <!-- Live tallpanel (Verdier i sanntid) -->
+                <div class="bg-white rounded-lg border border-raft-line p-4 sm:p-5">
+                    <h2 class="text-sm font-bold uppercase tracking-wider text-raft-muted mb-3">Utregnede størrelser i sanntid</h2>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <div class="p-3 rounded bg-red-50/70 border border-red-100">
+                            <div class="text-xs font-medium text-red-800">Tyngde (G)</div>
+                            <div id="valG" class="text-lg font-bold text-red-950 mt-0.5">49,1 N</div>
+                            <div class="text-[11px] text-red-700/80">G = m · g</div>
+                        </div>
+                        <div class="p-3 rounded bg-blue-50/70 border border-blue-100">
+                            <div class="text-xs font-medium text-blue-800">Normalkraft (N)</div>
+                            <div id="valN" class="text-lg font-bold text-blue-950 mt-0.5">49,1 N</div>
+                            <div class="text-[11px] text-blue-700/80">N = G · cos(θ)</div>
+                        </div>
+                        <div class="p-3 rounded bg-rose-50/70 border border-rose-100">
+                            <div class="text-xs font-medium text-rose-800">Tyngde langs plan (G<sub>x</sub>)</div>
+                            <div id="valGx" class="text-lg font-bold text-rose-950 mt-0.5">0,0 N</div>
+                            <div class="text-[11px] text-rose-700/80">G<sub>x</sub> = G · sin(θ)</div>
+                        </div>
+                        <div class="p-3 rounded bg-amber-50/70 border border-amber-100">
+                            <div class="text-xs font-medium text-amber-800">Friksjonskraft (R)</div>
+                            <div id="valR" class="text-lg font-bold text-amber-950 mt-0.5">0,0 N</div>
+                            <div id="subR" class="text-[11px] text-amber-700/80">Statisk: R = G<sub>x</sub></div>
+                        </div>
+                        <div class="p-3 rounded bg-raft-panel border border-raft-line">
+                            <div class="text-xs font-medium text-raft-muted2">Maks statisk friksjon</div>
+                            <div id="valRmax" class="text-base font-bold text-raft-fg mt-0.5">19,6 N</div>
+                            <div class="text-[11px] text-raft-muted">R<sub>maks</sub> = μ<sub>s</sub> · N</div>
+                        </div>
+                        <div class="p-3 rounded bg-raft-panel border border-raft-line">
+                            <div class="text-xs font-medium text-raft-muted2">Kritisk vinkel (θ<sub>krit</sub>)</div>
+                            <div id="valCritAngle" class="text-base font-bold text-raft-fg mt-0.5">21,8°</div>
+                            <div class="text-[11px] text-raft-muted">tan(θ<sub>krit</sub>) = μ<sub>s</sub></div>
+                        </div>
+                        <div class="p-3 rounded bg-raft-panel border border-raft-line">
+                            <div class="text-xs font-medium text-raft-muted2">Akselerasjon (a)</div>
+                            <div id="valA" class="text-base font-bold text-raft-fg mt-0.5">0,00 m/s²</div>
+                            <div class="text-[11px] text-raft-muted">a = (G<sub>x</sub> − R) / m</div>
+                        </div>
+                        <div class="p-3 rounded bg-raft-panel border border-raft-line">
+                            <div class="text-xs font-medium text-raft-muted2">Fart (v)</div>
+                            <div id="valV" class="text-base font-bold text-raft-fg mt-0.5">0,00 m/s</div>
+                            <div class="text-[11px] text-raft-muted">Langs skråplanet</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Høyre del: Kontrollpanel og forklaring -->
+            <div class="lg:col-span-4 flex flex-col gap-5">
+                
+                <!-- Kontrollpanel med glidebrytere -->
+                <div class="bg-white rounded-lg border border-raft-line p-5 space-y-5">
+                    <div class="flex items-center justify-between border-b border-raft-line pb-3">
+                        <h2 class="text-base font-bold text-raft-fg">Parametere</h2>
+                        <button id="btnResetParams" type="button" class="text-xs font-semibold text-raft-accent hover:text-raft-accent-hover cursor-pointer">
+                            Standardverdier
+                        </button>
+                    </div>
+
+                    <!-- Helningsvinkel -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center gap-2">
+                            <label for="sliderAngle" class="text-sm font-semibold text-raft-fg">Helningsvinkel (θ)</label>
+                            <div class="flex items-center bg-raft-tint border border-raft-tint-line rounded overflow-hidden focus-within:ring-2 focus-within:ring-raft-accent">
+                                <button id="btnAngleDec" type="button" aria-label="Reduser helningsvinkel"
+                                    class="px-2 py-0.5 text-raft-accent-hover hover:bg-raft-tint-line active:bg-raft-tint-line font-bold text-sm transition cursor-pointer select-none">−</button>
+                                <div class="flex items-center px-1">
+                                    <input id="inputAngle" type="text" inputmode="decimal" value="0,0" aria-label="Helningsvinkel i grader"
+                                        class="w-11 bg-transparent text-right text-raft-accent-hover font-bold text-sm focus:outline-none">
+                                    <span class="text-raft-accent-hover font-bold text-sm select-none">°</span>
+                                </div>
+                                <button id="btnAngleInc" type="button" aria-label="Øk helningsvinkel"
+                                    class="px-2 py-0.5 text-raft-accent-hover hover:bg-raft-tint-line active:bg-raft-tint-line font-bold text-sm transition cursor-pointer select-none">+</button>
+                            </div>
+                        </div>
+                        <input id="sliderAngle" type="range" min="0" max="60" step="0.5" value="0" class="w-full">
+                        <div class="flex justify-between text-[11px] text-raft-muted">
+                            <span>0° (flatt)</span>
+                            <span>30°</span>
+                            <span>60°</span>
+                        </div>
+                    </div>
+
+                    <!-- Statisk friksjonstall -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center gap-2">
+                            <label for="sliderMuS" class="text-sm font-semibold text-raft-fg">Statisk friksjonstall (μ<sub>s</sub>)</label>
+                            <div class="flex items-center bg-amber-50 border border-amber-200 rounded overflow-hidden focus-within:ring-2 focus-within:ring-amber-500">
+                                <button id="btnMuSDec" type="button" aria-label="Reduser statisk friksjonstall"
+                                    class="px-2 py-0.5 text-amber-800 hover:bg-amber-100 active:bg-amber-200 font-bold text-sm transition cursor-pointer select-none">−</button>
+                                <input id="inputMuS" type="text" inputmode="decimal" value="0,40" aria-label="Statisk friksjonstall"
+                                    class="w-12 bg-transparent text-center text-amber-900 font-bold text-sm focus:outline-none">
+                                <button id="btnMuSInc" type="button" aria-label="Øk statisk friksjonstall"
+                                    class="px-2 py-0.5 text-amber-800 hover:bg-amber-100 active:bg-amber-200 font-bold text-sm transition cursor-pointer select-none">+</button>
+                            </div>
+                        </div>
+                        <input id="sliderMuS" type="range" min="0" max="1" step="0.01" value="0.40" class="w-full">
+                        <p class="text-xs text-raft-muted">Bestemmer hvor stor motstand som må overvinnes før klossen begynner å gli.</p>
+                    </div>
+
+                    <!-- Kinetisk friksjonstall -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center gap-2">
+                            <label for="sliderMuK" class="text-sm font-semibold text-raft-fg">Glidende friksjonstall (μ<sub>k</sub>)</label>
+                            <div class="flex items-center bg-amber-50 border border-amber-200 rounded overflow-hidden focus-within:ring-2 focus-within:ring-amber-500">
+                                <button id="btnMuKDec" type="button" aria-label="Reduser glidende friksjonstall"
+                                    class="px-2 py-0.5 text-amber-800 hover:bg-amber-100 active:bg-amber-200 font-bold text-sm transition cursor-pointer select-none">−</button>
+                                <input id="inputMuK" type="text" inputmode="decimal" value="0,30" aria-label="Glidende friksjonstall"
+                                    class="w-12 bg-transparent text-center text-amber-900 font-bold text-sm focus:outline-none">
+                                <button id="btnMuKInc" type="button" aria-label="Øk glidende friksjonstall"
+                                    class="px-2 py-0.5 text-amber-800 hover:bg-amber-100 active:bg-amber-200 font-bold text-sm transition cursor-pointer select-none">+</button>
+                            </div>
+                        </div>
+                        <input id="sliderMuK" type="range" min="0" max="1" step="0.01" value="0.30" class="w-full">
+                        <p class="text-xs text-raft-muted">Friksjonen når klossen er i bevegelse (alltid μ<sub>k</sub> ≤ μ<sub>s</sub>).</p>
+                    </div>
+
+                    <!-- Masse -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center gap-2">
+                            <label for="sliderMass" class="text-sm font-semibold text-raft-fg">Klossens masse (m)</label>
+                            <div class="flex items-center bg-raft-panel border border-raft-line rounded overflow-hidden focus-within:ring-2 focus-within:ring-raft-accent">
+                                <button id="btnMassDec" type="button" aria-label="Reduser masse"
+                                    class="px-2 py-0.5 text-raft-fg hover:bg-raft-track active:bg-raft-line font-bold text-sm transition cursor-pointer select-none">−</button>
+                                <div class="flex items-center gap-0.5 px-1">
+                                    <input id="inputMass" type="text" inputmode="decimal" value="5,0" aria-label="Klossens masse i kg"
+                                        class="w-10 bg-transparent text-right text-raft-fg font-bold text-sm focus:outline-none">
+                                    <span class="text-raft-muted2 font-bold text-xs select-none">kg</span>
+                                </div>
+                                <button id="btnMassInc" type="button" aria-label="Øk masse"
+                                    class="px-2 py-0.5 text-raft-fg hover:bg-raft-track active:bg-raft-line font-bold text-sm transition cursor-pointer select-none">+</button>
+                            </div>
+                        </div>
+                        <input id="sliderMass" type="range" min="1" max="20" step="0.5" value="5" class="w-full">
+                    </div>
+
+                    <!-- Valg for automatisk retur -->
+                    <div class="pt-2 border-t border-raft-line">
+                        <label class="inline-flex items-center gap-2.5 cursor-pointer select-none text-xs sm:text-sm text-raft-fg">
+                            <input id="chkAutoLoop" type="checkbox" checked class="w-4 h-4 cursor-pointer">
+                            Plasser klossen på toppen igjen når den når bunnen
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Pedagogisk forklaring -->
+                <div class="bg-white rounded-lg border border-raft-line p-5 space-y-3 text-sm text-raft-muted2 leading-relaxed">
+                    <h3 class="font-bold text-raft-fg text-base">Hva skjer med kreftene?</h3>
+                    <p>
+                        <strong class="text-raft-fg">1. Flatt underlag (θ = 0°):</strong><br>
+                        Kun tyngdekraften <strong>G</strong> nedover og normalkraften <strong>N</strong> oppover virker på klossen. De er like store og motsatt rettet.
+                    </p>
+                    <p>
+                        <strong class="text-raft-fg">2. Skråplan i ro (G<sub>x</sub> ≤ R<sub>maks</sub>):</strong><br>
+                        Når planet vippes opp, trekker tyngdekomponenten <strong>G<sub>x</sub></strong> klossen nedover langs planet. Statisk friksjon <strong>R</strong> holder igjen med nøyaktig like stor kraft (<em>R = G<sub>x</sub></em>) slik at klossen ligger i ro.
+                    </p>
+                    <p>
+                        <strong class="text-raft-fg">3. Klossen glir (G<sub>x</sub> > R<sub>maks</sub>):</strong><br>
+                        Når vinkelen blir brattere enn den kritiske vinkelen, klarer ikke friksjonen å holde igjen lenger. Friksjonen faller til kinetisk friksjon (<em>R = μ<sub>k</sub> · N</em>), og klossen akselererer nedover.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+
+    <script>
+        /**
+         * Fysikksimulering: Kloss på skråplan
+         * Viser kun kreftene som virker PÅ klossen (G, N, R, samt komponentene G_x og G_y).
+         */
+        (() => {
+            // Konstanter
+            const GRAVITY = 9.81; // m/s^2
+            const PLANE_LENGTH_METERS = 7.0; // Fysisk lengde på skråplanet i meter (lengre glidebane)
+            const BLOCK_LENGTH_METERS = 0.72; // Klossens lengde langs planet
+            const BLOCK_HEIGHT_METERS = 0.46; // Klossens høyde
+            const START_POSITION = 0.55; // Startposisjon fra toppen (meter)
+
+            // Tilstand for simuleringen
+            const state = {
+                angleDeg: 0.0,       // Helningsvinkel i grader
+                muS: 0.40,           // Statisk friksjonskoeffisient
+                muK: 0.30,           // Kinetisk friksjonskoeffisient
+                mass: 5.0,           // Masse i kg
+                position: START_POSITION, // Posisjon langs skråplanet fra toppen (meter)
+                velocity: 0.0,       // Hastighet nedover langs skråplanet (m/s)
+                acceleration: 0.0,   // Akselerasjon langs skråplanet (m/s^2)
+                isSliding: false,    // Om klossen glir akkurat nå
+                atBottom: false,     // Stoppet mot kanten nederst (uten automatisk retur)
+                isPaused: false,     // Pause-status for animasjon
+                showComponents: true,// Vis G_x og G_y
+                showValues: true,    // Vis N-verdier på pilene
+                autoLoop: true,      // Start på toppen igjen ved bunnen
+                lastTimestamp: null
+            };
+
+            // DOM-elementer
+            const canvas = document.getElementById('simCanvas');
+            const ctx = canvas.getContext('2d');
+
+            const sliderAngle = document.getElementById('sliderAngle');
+            const sliderMuS = document.getElementById('sliderMuS');
+            const sliderMuK = document.getElementById('sliderMuK');
+            const sliderMass = document.getElementById('sliderMass');
+
+            const inputAngle = document.getElementById('inputAngle');
+            const inputMuS = document.getElementById('inputMuS');
+            const inputMuK = document.getElementById('inputMuK');
+            const inputMass = document.getElementById('inputMass');
+
+            const btnAngleDec = document.getElementById('btnAngleDec');
+            const btnAngleInc = document.getElementById('btnAngleInc');
+            const btnMuSDec = document.getElementById('btnMuSDec');
+            const btnMuSInc = document.getElementById('btnMuSInc');
+            const btnMuKDec = document.getElementById('btnMuKDec');
+            const btnMuKInc = document.getElementById('btnMuKInc');
+            const btnMassDec = document.getElementById('btnMassDec');
+            const btnMassInc = document.getElementById('btnMassInc');
+
+            const valG = document.getElementById('valG');
+            const valN = document.getElementById('valN');
+            const valGx = document.getElementById('valGx');
+            const valR = document.getElementById('valR');
+            const subR = document.getElementById('subR');
+            const valRmax = document.getElementById('valRmax');
+            const valCritAngle = document.getElementById('valCritAngle');
+            const valA = document.getElementById('valA');
+            const valV = document.getElementById('valV');
+
+            const statusBanner = document.getElementById('statusBanner');
+            const statusDot = document.getElementById('statusDot');
+            const statusTitle = document.getElementById('statusTitle');
+            const statusDesc = document.getElementById('statusDesc');
+
+            const chkComponents = document.getElementById('chkComponents');
+            const chkValues = document.getElementById('chkValues');
+            const chkAutoLoop = document.getElementById('chkAutoLoop');
+            const legendComponents = document.getElementById('legendComponents');
+
+            const btnTogglePlay = document.getElementById('btnTogglePlay');
+            const btnResetBlock = document.getElementById('btnResetBlock');
+            const btnResetParams = document.getElementById('btnResetParams');
+
+            // Hjelpefunksjon for norsk tallformatering (komma som desimalskilletegn)
+            function formatNo(num, decimals = 1) {
+                return num.toFixed(decimals).replace('.', ',');
+            }
+
+            // Hjelpefunksjon for å tolke tall fra fritekstfelt (støtter både komma og punktum)
+            function parseNoFloat(str) {
+                if (typeof str !== 'string') return NaN;
+                const cleaned = str.trim().replace(',', '.').replace(/[^\d.-]/g, '');
+                return parseFloat(cleaned);
+            }
+
+
+            // Beregn alle krefter og fysikkstørrelser for gjeldende tilstand
+            function calculatePhysics() {
+                const theta = (state.angleDeg * Math.PI) / 180;
+                const G = state.mass * GRAVITY;
+                const N = G * Math.cos(theta);
+                const Gx = G * Math.sin(theta);
+                const Gy = N; // Størrelsen på tyngdekomponenten vinkelrett på planet
+                const Rmax = state.muS * N;
+                const Rkin = state.muK * N;
+                const critAngleDeg = (Math.atan(state.muS) * 180) / Math.PI;
+
+                // Avgjøre om klossen glir eller ligger i ro
+                if (state.atBottom) {
+                    state.isSliding = false;
+                } else if (state.angleDeg === 0 && state.velocity === 0) {
+                    state.isSliding = false;
+                } else if (state.isSliding) {
+                    // Hvis den allerede glir, fortsetter den å gli så lenge Gx > Rkin eller hastigheten > 0
+                    if (state.velocity <= 0.0001 && Gx <= Rmax + 1e-6) {
+                        state.isSliding = false;
+                        state.velocity = 0;
+                    }
+                } else {
+                    // Klossen ligger i ro: begynner å gli først når Gx > Rmax
+                    if (Gx > Rmax + 1e-6) {
+                        state.isSliding = true;
+                    }
+                }
+
+                let R = 0;
+                let a = 0;
+
+                if (state.isSliding) {
+                    R = Rkin;
+                    a = (Gx - R) / state.mass;
+                } else {
+                    // Statisk friksjon balanserer Gx, men kan ikke bli større enn μs·N.
+                    // (Gx > Rmax i ro skjer bare når klossen står mot kanten nederst.)
+                    R = Math.min(Gx, Rmax);
+                    a = 0;
+                }
+
+                state.acceleration = a;
+
+                return {
+                    theta,
+                    G,
+                    N,
+                    Gx,
+                    Gy,
+                    R,
+                    Rmax,
+                    critAngleDeg,
+                    a
+                };
+            }
+
+            // Oppdater bevegelse over tidssteg dt (sekunder)
+            function stepPhysics(dt) {
+                const phys = calculatePhysics();
+                if (state.isPaused) return phys;
+
+                if (state.isSliding) {
+                    // Konstant akselerasjon gjennom tidssteget: eksakte formler, ikke Euler.
+                    const a = phys.a;
+                    const v0 = state.velocity;
+                    let t = dt;
+                    let stops = false;
+                    if (a < 0 && v0 + a * dt <= 0) {
+                        // Klossen bremser og stopper i løpet av steget. a < 0 betyr
+                        // Gx < μk·N ≤ μs·N, så den statiske friksjonen holder den da i ro.
+                        t = -v0 / a;
+                        stops = true;
+                    }
+                    state.position += v0 * t + 0.5 * a * t * t;
+                    state.velocity = stops ? 0 : v0 + a * t;
+                    if (stops) state.isSliding = false;
+
+                    // Sjekk om klossen har nådd bunnen av skråplanet
+                    const maxPos = PLANE_LENGTH_METERS - BLOCK_LENGTH_METERS - 0.05;
+                    if (state.position >= maxPos) {
+                        state.velocity = 0;
+                        state.isSliding = false;
+                        if (state.autoLoop) {
+                            state.position = START_POSITION;
+                        } else {
+                            state.position = maxPos;
+                            state.atBottom = true;
+                        }
+                    }
+                } else {
+                    state.velocity = 0;
+                }
+
+                return phys;
+            }
+
+            const REST_BANNER = 'rounded-lg p-4 border transition-colors duration-200 flex flex-wrap items-center justify-between gap-3 bg-raft-panel border-raft-line text-raft-fg';
+            const SLIDE_BANNER = 'rounded-lg p-4 border transition-colors duration-200 flex flex-wrap items-center justify-between gap-3 bg-raft-tint border-raft-tint-line text-raft-fg';
+
+            // Oppdater tallverdier og statusbanner i brukergrensesnittet
+            function updateUI(phys) {
+                // Oppdater fritekstfeltene kun når brukeren ikke aktivt skriver i dem
+                if (document.activeElement !== inputAngle) {
+                    inputAngle.value = formatNo(state.angleDeg, 1);
+                }
+                if (document.activeElement !== inputMuS) {
+                    inputMuS.value = formatNo(state.muS, 2);
+                }
+                if (document.activeElement !== inputMuK) {
+                    inputMuK.value = formatNo(state.muK, 2);
+                }
+                if (document.activeElement !== inputMass) {
+                    inputMass.value = formatNo(state.mass, 1);
+                }
+
+                valG.textContent = `${formatNo(phys.G, 1)} N`;
+                valN.textContent = `${formatNo(phys.N, 1)} N`;
+                valGx.textContent = `${formatNo(phys.Gx, 1)} N`;
+                valR.textContent = `${formatNo(phys.R, 1)} N`;
+                valRmax.textContent = `${formatNo(phys.Rmax, 1)} N`;
+                valCritAngle.textContent = `${formatNo(phys.critAngleDeg, 1)}°`;
+                valA.textContent = `${formatNo(phys.a, 2)} m/s²`;
+                valV.textContent = `${formatNo(state.velocity, 2)} m/s`;
+
+                if (state.isSliding) {
+                    subR.innerHTML = 'Glidende: R = μ<sub>k</sub> · N';
+                    statusBanner.className = SLIDE_BANNER;
+                    statusDot.className = 'w-3.5 h-3.5 rounded-full bg-raft-accent animate-pulse shrink-0';
+                    statusTitle.textContent = 'GLIR NEDOVER (glidefriksjon)';
+                    if (phys.Gx > phys.R) {
+                        statusDesc.textContent = `Gₓ (${formatNo(phys.Gx, 1)} N) er større enn glidefriksjonen R = μₖ·N (${formatNo(phys.R, 1)} N), så farten øker.`;
+                    } else if (phys.Gx < phys.R) {
+                        statusDesc.textContent = `Glidefriksjonen R = μₖ·N (${formatNo(phys.R, 1)} N) er større enn Gₓ (${formatNo(phys.Gx, 1)} N), så klossen bremser.`;
+                    } else {
+                        statusDesc.textContent = `Gₓ og glidefriksjonen er like store, så farten er konstant.`;
+                    }
+                } else if (state.atBottom) {
+                    subR.innerHTML = 'Statisk: R ≤ μ<sub>s</sub> · N';
+                    statusBanner.className = REST_BANNER;
+                    statusDot.className = 'w-3.5 h-3.5 rounded-full bg-raft-muted shrink-0';
+                    statusTitle.textContent = 'NÅDD BUNNEN';
+                    statusDesc.textContent = phys.Gx > phys.Rmax + 1e-6
+                        ? 'Klossen står mot kanten nederst. Friksjonen alene klarer ikke å holde den, så kanten tar resten. Trykk «Klossen til toppen».'
+                        : 'Klossen står i ro nederst på planet. Trykk «Klossen til toppen» for å flytte den opp igjen.';
+                } else {
+                    subR.innerHTML = 'Statisk: R = G<sub>x</sub>';
+                    statusBanner.className = REST_BANNER;
+                    statusDot.className = 'w-3.5 h-3.5 rounded-full bg-raft-steel shrink-0';
+                    statusTitle.textContent = 'I RO (Statisk likevekt)';
+                    if (state.angleDeg < 0.05) {
+                        statusDesc.textContent = 'Planet er horisontalt (θ = 0°). Kun G og N virker på klossen.';
+                    } else {
+                        statusDesc.textContent = `Friksjonen (R = ${formatNo(phys.R, 1)} N) holder klossen i ro fordi Gₓ ≤ Rₘₐₖₛ (${formatNo(phys.Rmax, 1)} N).`;
+                    }
+                }
+            }
+
+            // Tegn selve vektorpilen på canvas (etiketter samles inn og tegnes kollisjonsfritt etterpå)
+            function drawVectorArrow(ctx, x1, y1, dx, dy, color, dashed = false) {
+                const length = Math.hypot(dx, dy);
+                if (length < 2) return null; // Ikke tegn nullvektorer
+
+                const x2 = x1 + dx;
+                const y2 = y1 + dy;
+                const angle = Math.atan2(dy, dx);
+                const headLen = Math.min(13, Math.max(7, length * 0.28));
+                const headAngle = Math.PI / 6.5;
+
+                ctx.save();
+                ctx.strokeStyle = color;
+                ctx.fillStyle = color;
+                ctx.lineWidth = dashed ? 2.2 : 3.2;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+
+                if (dashed) {
+                    ctx.setLineDash([6, 5]);
+                }
+
+                // Selve linjen (stopp litt før pilspissen for ren spiss)
+                const lineEndX = x2 - Math.cos(angle) * (headLen * 0.65);
+                const lineEndY = y2 - Math.sin(angle) * (headLen * 0.65);
+
+                ctx.beginPath();
+                ctx.moveTo(x1, y1);
+                ctx.lineTo(lineEndX, lineEndY);
+                ctx.stroke();
+
+                // Pilspiss (alltid heltrukken)
+                ctx.setLineDash([]);
+                ctx.beginPath();
+                ctx.moveTo(x2, y2);
+                ctx.lineTo(
+                    x2 - headLen * Math.cos(angle - headAngle),
+                    y2 - headLen * Math.sin(angle - headAngle)
+                );
+                ctx.lineTo(
+                    x2 - headLen * Math.cos(angle + headAngle),
+                    y2 - headLen * Math.sin(angle + headAngle)
+                );
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+
+                return { x1, y1, x2, y2, length, angle };
+            }
+
+            /**
+             * Løser kollisjoner mellom tekstetiketter, klossen og lerretskantene (bounding-box resolution),
+             * og tegner deretter alle etikettbokser med diskrete lederlinjer ved behov.
+             */
+            function resolveAndDrawLabels(ctx, labels, blockObstacle, canvasW, canvasH) {
+                if (labels.length === 0) return;
+
+                ctx.save();
+                ctx.font = '700 12.5px "Readex Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+
+                const padX = 7;
+                const boxH = 22;
+                const margin = 8;
+
+                // Beregn dimensjoner og ideell senterposisjon for hver etikett
+                const boxes = labels.map((lbl) => {
+                    const text = (state.showValues && lbl.valueText) ? `${lbl.label} (${lbl.valueText})` : lbl.label;
+                    const w = ctx.measureText(text).width + padX * 2;
+                    return {
+                        ...lbl,
+                        text,
+                        w,
+                        h: boxH,
+                        cx: lbl.idealX,
+                        cy: lbl.idealY
+                    };
+                });
+
+                // Hjelpefunksjon for å holde en boks strengt innenfor lerretets kanter
+                function clampToCanvas(b) {
+                    const halfW = b.w / 2;
+                    const halfH = b.h / 2;
+                    if (b.cx - halfW < margin) b.cx = margin + halfW;
+                    if (b.cx + halfW > canvasW - margin) b.cx = canvasW - margin - halfW;
+                    if (b.cy - halfH < margin) b.cy = margin + halfH;
+                    if (b.cy + halfH > canvasH - margin) b.cy = canvasH - margin - halfH;
+                }
+
+                // Iterativ kollisjonsløsning (skyver overlappende bokser fra hverandre og bort fra klossen)
+                const iterations = 28;
+                const gap = 5;
+
+                for (let iter = 0; iter < iterations; iter++) {
+                    // 1. Etikett mot etikett
+                    for (let i = 0; i < boxes.length; i++) {
+                        for (let j = i + 1; j < boxes.length; j++) {
+                            const a = boxes[i];
+                            const b = boxes[j];
+
+                            const overlapX = (a.w / 2 + b.w / 2 + gap) - Math.abs(a.cx - b.cx);
+                            const overlapY = (a.h / 2 + b.h / 2 + gap) - Math.abs(a.cy - b.cy);
+
+                            if (overlapX > 0 && overlapY > 0) {
+                                // Skyv langs aksen med minst overlapp
+                                if (overlapX < overlapY) {
+                                    const dir = (a.cx <= b.cx) ? -1 : 1;
+                                    const shift = overlapX * 0.52;
+                                    a.cx += dir * shift;
+                                    b.cx -= dir * shift;
+                                } else {
+                                    const dir = (a.cy <= b.cy) ? -1 : 1;
+                                    const shift = overlapY * 0.52;
+                                    a.cy += dir * shift;
+                                    b.cy -= dir * shift;
+                                }
+                            }
+                        }
+                    }
+
+                    // 2. Etikett mot klossens område (slik at etiketter ikke dekker klossen)
+                    if (blockObstacle) {
+                        for (let i = 0; i < boxes.length; i++) {
+                            const b = boxes[i];
+                            const overlapX = (b.w / 2 + blockObstacle.w / 2 + 4) - Math.abs(b.cx - blockObstacle.cx);
+                            const overlapY = (b.h / 2 + blockObstacle.h / 2 + 4) - Math.abs(b.cy - blockObstacle.cy);
+
+                            if (overlapX > 0 && overlapY > 0) {
+                                if (overlapX < overlapY) {
+                                    const dir = (b.cx < blockObstacle.cx) ? -1 : 1;
+                                    b.cx += dir * (overlapX + 1);
+                                } else {
+                                    const dir = (b.cy < blockObstacle.cy) ? -1 : 1;
+                                    b.cy += dir * (overlapY + 1);
+                                }
+                            }
+                        }
+                    }
+
+                    // 3. Hold alle etiketter innenfor canvas-kantene
+                    for (let i = 0; i < boxes.length; i++) {
+                        clampToCanvas(boxes[i]);
+                    }
+                }
+
+                // Tegn først lederlinjer (slik at de ligger bak tekstboksene)
+                for (const b of boxes) {
+                    const distToAnchor = Math.hypot(b.cx - b.anchorX, b.cy - b.anchorY);
+                    if (distToAnchor > 16) {
+                        // Finn nærmeste punkt på etikettboksens kant mot ankerpunktet
+                        const halfW = b.w / 2;
+                        const halfH = b.h / 2;
+                        const clampedAnchorX = Math.max(b.cx - halfW, Math.min(b.cx + halfW, b.anchorX));
+                        const clampedAnchorY = Math.max(b.cy - halfH, Math.min(b.cy + halfH, b.anchorY));
+
+                        ctx.save();
+                        ctx.strokeStyle = b.color;
+                        ctx.globalAlpha = 0.6;
+                        ctx.lineWidth = 1.3;
+                        ctx.setLineDash([3, 3]);
+                        ctx.beginPath();
+                        ctx.moveTo(clampedAnchorX, clampedAnchorY);
+                        ctx.lineTo(b.anchorX, b.anchorY);
+                        ctx.stroke();
+
+                        // Liten prikk på pilspissen der lederlinjen fester
+                        ctx.setLineDash([]);
+                        ctx.fillStyle = b.color;
+                        ctx.beginPath();
+                        ctx.arc(b.anchorX, b.anchorY, 2.4, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+                    }
+                }
+
+                // Tegn deretter selve etikettboksene og teksten
+                for (const b of boxes) {
+                    const rx = b.cx - b.w / 2;
+                    const ry = b.cy - b.h / 2;
+
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+                    ctx.strokeStyle = b.color;
+                    ctx.lineWidth = 1.4;
+
+                    ctx.beginPath();
+                    ctx.roundRect(rx, ry, b.w, b.h, 6);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = b.color;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(b.text, b.cx, b.cy + 0.5);
+                }
+
+                ctx.restore();
+            }
+
+            // Hovedtegnefunksjon for Canvas
+            function render(phys) {
+                const dpr = window.devicePixelRatio || 1;
+                const rect = canvas.getBoundingClientRect();
+                if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+                    canvas.width = Math.round(rect.width * dpr);
+                    canvas.height = Math.round(rect.height * dpr);
+                }
+
+                const width = rect.width;
+                const height = rect.height;
+
+                ctx.save();
+                ctx.scale(dpr, dpr);
+
+                // Bakgrunn med subtilt rutenett
+                ctx.fillStyle = '#F1EEEC';
+                ctx.fillRect(0, 0, width, height);
+
+                ctx.strokeStyle = '#E4DFDB';
+                ctx.lineWidth = 1;
+                const gridStep = 32;
+                for (let x = 0; x < width; x += gridStep) {
+                    ctx.beginPath();
+                    ctx.moveTo(x, 0);
+                    ctx.lineTo(x, height);
+                    ctx.stroke();
+                }
+                for (let y = 0; y < height; y += gridStep) {
+                    ctx.beginPath();
+                    ctx.moveTo(0, y);
+                    ctx.lineTo(width, y);
+                    ctx.stroke();
+                }
+
+                // Løft skråplanet og grunnlinjen opp til ca. 63 % av canvas-høyden
+                // Gjør skråplan-trekanten større slik at klossen får lengre glidebane
+                const marginX = Math.max(28, width * 0.05);
+                const groundY = height * 0.70;
+                const topClearance = 24;
+                const maxPlaneByWidth = width - marginX * 1.8;
+                const maxPlaneByHeight = (groundY - topClearance) / Math.sin(Math.PI / 3);
+                const maxPlanePx = Math.max(180, Math.min(maxPlaneByWidth, maxPlaneByHeight));
+                const pxPerMeter = maxPlanePx / PLANE_LENGTH_METERS;
+                const planeLenPx = PLANE_LENGTH_METERS * pxPerMeter;
+
+                // Høyre hjørne (bunnen av bakken)
+                const baseRightX = width - marginX;
+                const baseRightY = groundY;
+
+                // Venstre hjørne (toppen av bakken) beregnet fra vinkel theta
+                const theta = phys.theta;
+                const topX = baseRightX - planeLenPx * Math.cos(theta);
+                const topY = baseRightY - planeLenPx * Math.sin(theta);
+                const baseLeftX = topX;
+                const baseLeftY = baseRightY;
+
+                // Tegn horisontalt gulv/underlag
+                ctx.strokeStyle = '#A2948B';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(20, groundY);
+                ctx.lineTo(width - 20, groundY);
+                ctx.stroke();
+
+                // Tegn skråplan-kilen (trekant)
+                ctx.save();
+                const rampGrad = ctx.createLinearGradient(topX, topY, baseRightX, baseRightY);
+                rampGrad.addColorStop(0, '#DCD6D2');
+                rampGrad.addColorStop(1, '#A2948B');
+
+                ctx.fillStyle = rampGrad;
+                ctx.strokeStyle = '#5F534D';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.moveTo(baseRightX, baseRightY);
+                ctx.lineTo(topX, topY);
+                if (state.angleDeg > 0.05) {
+                    ctx.lineTo(baseLeftX, baseLeftY);
+                }
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                // Tegn friksjonsstruktur langs overflaten av skråplanet
+                ctx.strokeStyle = '#7A6860';
+                ctx.lineWidth = 1.5;
+                const numTicks = 28;
+                for (let i = 1; i < numTicks; i++) {
+                    const t = i / numTicks;
+                    const sx = topX + (baseRightX - topX) * t;
+                    const sy = topY + (baseRightY - topY) * t;
+                    ctx.beginPath();
+                    ctx.moveTo(sx, sy);
+                    ctx.lineTo(sx - 4 * Math.cos(theta - 0.5), sy + 4 * Math.sin(theta + 0.5));
+                    ctx.stroke();
+                }
+                ctx.restore();
+
+                // Tegn vinkelbue og vinkeltekst ved nedre høyre hjørne
+                if (state.angleDeg > 0.2) {
+                    const arcRadius = Math.min(64, planeLenPx * 0.22);
+                    ctx.save();
+                    ctx.strokeStyle = '#C26148';
+                    ctx.fillStyle = 'rgba(194, 97, 72, 0.12)';
+                    ctx.lineWidth = 2;
+
+                    ctx.beginPath();
+                    ctx.moveTo(baseRightX, baseRightY);
+                    ctx.arc(baseRightX, baseRightY, arcRadius, Math.PI, Math.PI + theta, false);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+
+                    // Vinkeltekst
+                    const midAngle = Math.PI + theta / 2;
+                    const textR = arcRadius + 24;
+                    const labelX = baseRightX + Math.cos(midAngle) * textR;
+                    const labelY = baseRightY + Math.sin(midAngle) * textR;
+
+                    ctx.fillStyle = '#AC5039';
+                    ctx.font = '700 13px "Readex Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(`θ = ${formatNo(state.angleDeg, 1)}°`, labelX, labelY);
+                    ctx.restore();
+                }
+
+                // Beregn klossens posisjon og dimensjoner i piksler
+                const blockW = BLOCK_LENGTH_METERS * pxPerMeter;
+                const blockH = BLOCK_HEIGHT_METERS * pxPerMeter;
+                const distPx = state.position * pxPerMeter;
+
+                // Enhetsvektorer langs skråplanet (nedover) og vinkelrett på planet (oppover)
+                const ux = Math.cos(theta);  // Langs planet nedover (x-komponent)
+                const uy = Math.sin(theta);  // Langs planet nedover (y-komponent)
+                const nx = Math.sin(theta);  // Vinkelrett opp fra planet (x-komponent)
+                const ny = -Math.cos(theta); // Vinkelrett opp fra planet (y-komponent)
+
+                // Midtpunktet på undersiden av klossen
+                const contactX = topX + ux * (distPx + blockW / 2);
+                const contactY = topY + uy * (distPx + blockW / 2);
+
+                // Massesenteret (CM) til klossen
+                const cmX = contactX + nx * (blockH / 2);
+                const cmY = contactY + ny * (blockH / 2);
+
+                // Tegn selve klossen
+                ctx.save();
+                ctx.translate(cmX, cmY);
+                ctx.rotate(theta);
+
+                // Skygge under klossen
+                ctx.fillStyle = 'rgba(29, 31, 37, 0.10)';
+                ctx.beginPath();
+                ctx.roundRect(-blockW / 2 + 2, -blockH / 2 + 3, blockW, blockH, 6);
+                ctx.fill();
+
+                // Klossens fyll og kantlinje
+                const blockGrad = ctx.createLinearGradient(0, -blockH / 2, 0, blockH / 2);
+                blockGrad.addColorStop(0, '#ECD3C9');
+                blockGrad.addColorStop(1, '#DDB2A3');
+
+                ctx.fillStyle = blockGrad;
+                ctx.strokeStyle = '#AC5039';
+                ctx.lineWidth = 2.2;
+                ctx.beginPath();
+                ctx.roundRect(-blockW / 2, -blockH / 2, blockW, blockH, 6);
+                ctx.fill();
+                ctx.stroke();
+
+                // Tegn massemerke rett over klossens øvre venstre hjørne slik at den aldri dekkes av pilene i massesenteret
+                const massLabel = `${formatNo(state.mass, 1)} kg`;
+                ctx.font = '700 11.5px "Readex Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+                const badgeW = ctx.measureText(massLabel).width + 10;
+                const badgeH = 18;
+                const badgeX = -blockW / 2;
+                const badgeY = -blockH / 2 - badgeH - 5;
+
+                ctx.fillStyle = '#AC5039';
+                ctx.beginPath();
+                ctx.roundRect(badgeX, badgeY, badgeW, badgeH, 5);
+                ctx.fill();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(massLabel, badgeX + badgeW / 2, badgeY + badgeH / 2 + 0.5);
+
+                ctx.restore();
+
+                // --- TEGN KREFTER PÅ KLOSSEN ---
+                // Dynamisk skalering av vektorer basert på tilgjengelig plass under og over klossen
+                const spaceBelow = Math.max(70, height - cmY - 34);
+                const spaceAbove = Math.max(70, cmY - 36);
+                const maxAllowedArrowPx = Math.min(spaceBelow * 0.90, spaceAbove * 0.92, Math.min(width, height) * 0.30);
+
+                // Skaler etter faktisk G slik at selv 20 kg aldri stikker utenfor lerretet
+                const pxPerNewton = phys.G > 0 ? (maxAllowedArrowPx / phys.G) : 1;
+
+                const lenG = phys.G * pxPerNewton;
+                const lenN = phys.N * pxPerNewton;
+                const lenGx = phys.Gx * pxPerNewton;
+                const lenGy = phys.Gy * pxPerNewton;
+                const lenR = phys.R * pxPerNewton;
+
+                // Liste over etiketter som skal plasseres kollisjonsfritt
+                const labelsToPlace = [];
+
+                // 1. Dekomponering av tyngdekraften (hjelpelinjer og komponenter Gx, Gy)
+                if (state.showComponents && state.angleDeg > 0.2) {
+                    const gxEndX = cmX + ux * lenGx;
+                    const gxEndY = cmY + uy * lenGx;
+                    const gyEndX = cmX - nx * lenGy;
+                    const gyEndY = cmY - ny * lenGy;
+                    const gEndX = cmX;
+                    const gEndY = cmY + lenG;
+
+                    // Stiplede projeksjonslinjer fra spissen av G til Gx og Gy
+                    ctx.save();
+                    ctx.strokeStyle = 'rgba(122, 104, 96, 0.6)';
+                    ctx.lineWidth = 1.4;
+                    ctx.setLineDash([4, 4]);
+                    ctx.beginPath();
+                    ctx.moveTo(gxEndX, gxEndY);
+                    ctx.lineTo(gEndX, gEndY);
+                    ctx.lineTo(gyEndX, gyEndY);
+                    ctx.stroke();
+                    ctx.restore();
+
+                    // G_y (tyngdekomponent vinkelrett inn i planet)
+                    const vecGy = drawVectorArrow(
+                        ctx,
+                        cmX,
+                        cmY,
+                        -nx * lenGy,
+                        -ny * lenGy,
+                        '#9333ea', // Lilla
+                        true
+                    );
+                    if (vecGy) {
+                        // Plasser Gy-etiketten til venstre for pilspissen (og litt nedover)
+                        labelsToPlace.push({
+                            id: 'Gy',
+                            label: 'Gy',
+                            valueText: `${formatNo(phys.Gy, 1)} N`,
+                            color: '#9333ea',
+                            anchorX: vecGy.x2,
+                            anchorY: vecGy.y2,
+                            idealX: vecGy.x2 - 46,
+                            idealY: vecGy.y2 + 6
+                        });
+                    }
+
+                    // G_x (tyngdekomponent langs skråplanet nedover)
+                    const vecGx = drawVectorArrow(
+                        ctx,
+                        cmX,
+                        cmY,
+                        ux * lenGx,
+                        uy * lenGx,
+                        '#e11d48', // Rosa/rød
+                        true
+                    );
+                    if (vecGx) {
+                        // Plasser Gx-etiketten ut til høyre langs skråplanet, godt klar av klossen
+                        const pushOut = Math.max(44, blockW * 0.55 - lenGx + 42);
+                        labelsToPlace.push({
+                            id: 'Gx',
+                            label: 'Gx',
+                            valueText: `${formatNo(phys.Gx, 1)} N`,
+                            color: '#e11d48',
+                            anchorX: vecGx.x2,
+                            anchorY: vecGx.y2,
+                            idealX: vecGx.x2 + ux * pushOut + nx * 8,
+                            idealY: vecGx.y2 + uy * pushOut + ny * 8
+                        });
+                    }
+                }
+
+                // 2. Tyngdekraften G (alltid rett nedover fra massesenteret)
+                const vecG = drawVectorArrow(
+                    ctx,
+                    cmX,
+                    cmY,
+                    0,
+                    lenG,
+                    '#dc2626', // Rød
+                    false
+                );
+                if (vecG) {
+                    // Plasser G-etiketten til høyre for pilspissen (slik at den aldri kolliderer med Gy til venstre)
+                    labelsToPlace.push({
+                        id: 'G',
+                        label: 'G',
+                        valueText: `${formatNo(phys.G, 1)} N`,
+                        color: '#dc2626',
+                        anchorX: vecG.x2,
+                        anchorY: vecG.y2,
+                        idealX: vecG.x2 + 46,
+                        idealY: vecG.y2 + 4
+                    });
+                }
+
+                // 3. Normalkraften N (vinkelrett opp fra massesenteret)
+                const vecN = drawVectorArrow(
+                    ctx,
+                    cmX,
+                    cmY,
+                    nx * lenN,
+                    ny * lenN,
+                    '#2563eb', // Blå
+                    false
+                );
+                if (vecN) {
+                    // Plasser N-etiketten rett over pilspissen til N
+                    labelsToPlace.push({
+                        id: 'N',
+                        label: 'N',
+                        valueText: `${formatNo(phys.N, 1)} N`,
+                        color: '#2563eb',
+                        anchorX: vecN.x2,
+                        anchorY: vecN.y2,
+                        idealX: vecN.x2 + nx * 18,
+                        idealY: vecN.y2 + ny * 18
+                    });
+                }
+
+                // 4. Friksjonskraften R (langs skråplanet oppover, virker i kontaktflaten)
+                if (phys.R > 0.05) {
+                    const vecR = drawVectorArrow(
+                        ctx,
+                        contactX,
+                        contactY,
+                        -ux * lenR,
+                        -uy * lenR,
+                        '#d97706', // Oransje/rav
+                        false
+                    );
+                    if (vecR) {
+                        // Plasser R-etiketten bakover til venstre og opp over skråplanet (godt klar av klossen)
+                        const pushBack = Math.max(46, blockW * 0.55 - lenR + 44);
+                        labelsToPlace.push({
+                            id: 'R',
+                            label: 'R',
+                            valueText: `${formatNo(phys.R, 1)} N`,
+                            color: '#d97706',
+                            anchorX: vecR.x2,
+                            anchorY: vecR.y2,
+                            idealX: vecR.x2 - ux * pushBack + nx * 24,
+                            idealY: vecR.y2 - uy * pushBack + ny * 24
+                        });
+                    }
+                }
+
+                // Tegn tydelig prikk i massesenteret
+                ctx.fillStyle = '#1D1F25';
+                ctx.beginPath();
+                ctx.arc(cmX, cmY, 4.2, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                // Beregn aksejustert avgrensningsboks for klossen slik at etiketter ikke legger seg oppå den
+                const cosT = Math.abs(Math.cos(theta));
+                const sinT = Math.abs(Math.sin(theta));
+                const blockObstacle = {
+                    cx: cmX,
+                    cy: cmY,
+                    w: blockW * cosT + blockH * sinT,
+                    h: blockW * sinT + blockH * cosT
+                };
+
+                // Løs kollisjoner og tegn alle etiketter med evt. lederlinjer
+                resolveAndDrawLabels(ctx, labelsToPlace, blockObstacle, width, height);
+
+                ctx.restore();
+            }
+
+            // Hovedanimasjonsløkke
+            function animationLoop(timestamp) {
+                if (state.lastTimestamp === null) {
+                    state.lastTimestamp = timestamp;
+                }
+                const dt = Math.min(0.05, (timestamp - state.lastTimestamp) / 1000);
+                state.lastTimestamp = timestamp;
+
+                stepPhysics(dt);
+                const phys = calculatePhysics();
+                updateUI(phys);
+                render(phys);
+
+                requestAnimationFrame(animationLoop);
+            }
+
+            // --- HENDELSESHÅNDTERERE (Event Listeners) ---
+
+            sliderAngle.addEventListener('input', (e) => {
+                state.angleDeg = parseFloat(e.target.value);
+                const phys = calculatePhysics();
+                updateUI(phys);
+            });
+
+            sliderMuS.addEventListener('input', (e) => {
+                state.muS = parseFloat(e.target.value);
+                // Sikre at kinetisk friksjon ikke overstiger statisk friksjon
+                if (state.muK > state.muS) {
+                    state.muK = state.muS;
+                    sliderMuK.value = state.muK.toFixed(2);
+                }
+                const phys = calculatePhysics();
+                updateUI(phys);
+            });
+
+            sliderMuK.addEventListener('input', (e) => {
+                let val = parseFloat(e.target.value);
+                if (val > state.muS) {
+                    val = state.muS;
+                    sliderMuK.value = val.toFixed(2);
+                }
+                state.muK = val;
+                const phys = calculatePhysics();
+                updateUI(phys);
+            });
+
+            sliderMass.addEventListener('input', (e) => {
+                state.mass = parseFloat(e.target.value);
+                const phys = calculatePhysics();
+                updateUI(phys);
+            });
+
+            // Koble fritekstfeltene (tallfeltene) og +/- knappene til både glidebrytere og fysikkmotor
+            function bindNumberInput(inputEl, sliderEl, decBtn, incBtn, step, min, max, decimals, getCurrentVal, onApply) {
+                const applyValidated = (rawVal) => {
+                    const factor = Math.pow(10, decimals);
+                    const clamped = Math.max(min, Math.min(max, Math.round(rawVal * factor) / factor));
+                    onApply(clamped);
+                    const applied = getCurrentVal();
+                    sliderEl.value = applied;
+                    inputEl.value = formatNo(applied, decimals);
+                    const phys = calculatePhysics();
+                    updateUI(phys);
+                };
+
+                const commitValue = () => {
+                    let val = parseNoFloat(inputEl.value);
+                    if (isNaN(val)) {
+                        val = getCurrentVal();
+                    }
+                    applyValidated(val);
+                };
+
+                decBtn.addEventListener('click', () => {
+                    applyValidated(getCurrentVal() - step);
+                });
+
+                incBtn.addEventListener('click', () => {
+                    applyValidated(getCurrentVal() + step);
+                });
+
+                inputEl.addEventListener('change', commitValue);
+                inputEl.addEventListener('blur', commitValue);
+                inputEl.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        inputEl.blur();
+                    }
+                });
+            }
+
+            bindNumberInput(inputAngle, sliderAngle, btnAngleDec, btnAngleInc, 0.5, 0, 60, 1, () => state.angleDeg, (val) => {
+                state.angleDeg = val;
+            });
+
+            bindNumberInput(inputMuS, sliderMuS, btnMuSDec, btnMuSInc, 0.01, 0, 1, 2, () => state.muS, (val) => {
+                state.muS = val;
+                if (state.muK > state.muS) {
+                    state.muK = state.muS;
+                    sliderMuK.value = state.muK.toFixed(2);
+                    inputMuK.value = formatNo(state.muK, 2);
+                }
+            });
+
+            bindNumberInput(inputMuK, sliderMuK, btnMuKDec, btnMuKInc, 0.01, 0, 1, 2, () => state.muK, (val) => {
+                if (val > state.muS) {
+                    val = state.muS;
+                }
+                state.muK = val;
+            });
+
+            bindNumberInput(inputMass, sliderMass, btnMassDec, btnMassInc, 0.5, 1, 20, 1, () => state.mass, (val) => {
+                state.mass = val;
+            });
+
+            chkComponents.addEventListener('change', (e) => {
+                state.showComponents = e.target.checked;
+                legendComponents.style.display = state.showComponents ? 'block' : 'none';
+            });
+
+            chkValues.addEventListener('change', (e) => {
+                state.showValues = e.target.checked;
+            });
+
+            chkAutoLoop.addEventListener('change', (e) => {
+                state.autoLoop = e.target.checked;
+                if (state.autoLoop && state.atBottom) {
+                    state.atBottom = false;
+                    state.position = START_POSITION;
+                }
+            });
+
+            btnTogglePlay.addEventListener('click', () => {
+                state.isPaused = !state.isPaused;
+                btnTogglePlay.textContent = state.isPaused ? 'Fortsett' : 'Pause';
+            });
+
+            btnResetBlock.addEventListener('click', () => {
+                state.position = START_POSITION;
+                state.velocity = 0;
+                state.isSliding = false;
+                state.atBottom = false;
+                const phys = calculatePhysics();
+                updateUI(phys);
+            });
+
+            btnResetParams.addEventListener('click', () => {
+                state.angleDeg = 0.0;
+                state.muS = 0.40;
+                state.muK = 0.30;
+                state.mass = 5.0;
+                state.position = START_POSITION;
+                state.velocity = 0;
+                state.isSliding = false;
+                state.atBottom = false;
+
+                sliderAngle.value = '0';
+                sliderMuS.value = '0.40';
+                sliderMuK.value = '0.30';
+                sliderMass.value = '5';
+
+                const phys = calculatePhysics();
+                updateUI(phys);
+            });
+
+
+            // Start simuleringen når vinduet er lastet
+            window.addEventListener('load', () => {
+                const phys = calculatePhysics();
+                updateUI(phys);
+                requestAnimationFrame(animationLoop);
+            });
+        })();
+    </script>
+</body>
+</html>
