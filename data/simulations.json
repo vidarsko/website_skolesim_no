@@ -918,55 +918,5 @@
     },
     "description": "Endre helningsvinkelen og friksjonstallene, og se hvordan kreftene på klossen endrer seg, og når den begynner å gli.",
     "image": "/media/krefter-pa-skraplan.jpg"
-  },
-  {
-    "slug": "ferdighetstre-treningslaere-1",
-    "title": "Ferdighetstre: Treningslære 1",
-    "dateAdded": "2026-12-10",
-    "subjects": [
-      {
-        "name": "Treningslære 1",
-        "slug": "treningslaere-1",
-        "trinn": [
-          {
-            "name": "Vg1",
-            "slug": "vg1"
-          },
-          {
-            "name": "Vg2",
-            "slug": "vg2"
-          }
-        ]
-      }
-    ],
-    "topic": {
-      "name": "Treningslære",
-      "slug": "treningslaere"
-    },
-    "description": "Øv på Treningslære 1: fem emner fra læreplanen med tre nivåer hver, oppgaver som rettes med en gang, og en blandet prøve med ti oppgaver.",
-    "image": "/media/ferdighetstre-treningslaere-1.jpg"
-  },
-  {
-    "slug": "ferdighetstre-treningslaere-2",
-    "title": "Ferdighetstre: Treningslære 2",
-    "dateAdded": "2026-12-10",
-    "subjects": [
-      {
-        "name": "Treningslære 2",
-        "slug": "treningslaere-2",
-        "trinn": [
-          {
-            "name": "Vg3",
-            "slug": "vg3"
-          }
-        ]
-      }
-    ],
-    "topic": {
-      "name": "Treningslære",
-      "slug": "treningslaere"
-    },
-    "description": "Øv på Treningslære 2: superkompensasjon, periodisering, tester, mekanikk, mental trening og doping, i tre nivåer med retting og forklaring.",
-    "image": "/media/ferdighetstre-treningslaere-2.jpg"
   }
 ]
