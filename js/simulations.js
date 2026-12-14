@@ -48,7 +48,7 @@ function subjectLinksHTML(subjectOptions) {
 // before vg2 before vg3) rather than alphabetical — Norwegian alphabetical
 // order happens to agree today (Barneskole < Ungdomsskole < Vg1 < Vg2 < Vg3)
 // but that's a coincidence not worth relying on.
-const TRINN_ORDER = ['barneskole', 'ungdomsskole', 'vg1', 'vg2', 'vg3'];
+const TRINN_ORDER = ['barneskole', 'mellomtrinn', 'ungdomsskole', 'vg1', 'vg2', 'vg3'];
 
 document.addEventListener('DOMContentLoaded', async () => {
   const dictEl = document.getElementById('i18n-dict');

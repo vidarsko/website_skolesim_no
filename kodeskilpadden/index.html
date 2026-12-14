@@ -1,0 +1,3459 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+  <title>Kodeskilpadden — Skolesim.no</title>
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/analytics.js"></script>
+  <script>MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };</script>
+  <script id="mathjax-js" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+  <script id="i18n-dict" type="application/json">
+  {
+    "nav-alle-sim": {"no": "Alle simuleringer", "en": "All simulations"},
+    "nav-fagoversikt": {"no": "Fagoversikt", "en": "Subjects"},
+    "nav-om-meg": {"no": "Om meg", "en": "About"},
+    "footer-copyright": {"no": "Copyright 2026 – Skolesim", "en": "Copyright 2026 – Skolesim"},
+    "footer-privacy": {"no": "Personvernerklæring", "en": "Privacy policy"},
+    "theme-toggle-aria": {"no": "Bytt fargetema", "en": "Toggle color theme"},
+    "sim-warning-text": {"no": "Simuleringene på denne siden er KI-genererte, så dobbeltsjekk at de fungerer som de skal før du bruker dem i undervisningen.", "en": "The simulations on this page are AI-generated, so double-check that they work as intended before using them in teaching."},
+    "footer-contact-heading": {"no": "Lære med KI", "en": "Learning with AI"},
+    "footer-contact-p1": {"no": "Denne siden samler nyttige interaktive simuleringer laget med KI. Har du laget en simulering, må du gjerne ", "en": "This site collects useful interactive simulations made with AI. If you've made one, feel free to "},
+    "footer-contact-link1": {"no": "sende den til meg", "en": "send it to me"},
+    "footer-contact-p2": {"no": ", eller les mer på ", "en": ", or read more on "},
+    "footer-contact-link2": {"no": "min blogg om å lære med KI", "en": "my blog about learning with AI"},
+    "card-forklaring-label": {"no": "Forklaring", "en": "Explanation"},
+    "card-utforskning-label": {"no": "Forslag til utforskning", "en": "Ideas to explore"},
+    "card-lignende-label": {"no": "Lignende simuleringer", "en": "Similar simulations"},
+    "card-empty-label": {"no": "Kommer snart", "en": "Coming soon"},
+    "card-utforskning-empty": {"no": "Ingen forslag til utforskning er lagt til for denne simuleringen ennå.", "en": "No exploration suggestions have been added for this simulation yet."},
+    "card-lignende-empty": {"no": "Fant ingen lignende simuleringer ennå.", "en": "No similar simulations found yet."},
+    "sim-modal-close-aria": {"no": "Lukk", "en": "Close"}
+  }
+  </script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wide">
+      <p class="site-title"><a href="/">Skolesim</a></p>
+      <div class="header-right">
+        <nav>
+          <ul class="site-nav">
+            <li><a href="/alle-simuleringer/" data-i18n="nav-alle-sim">Alle simuleringer</a></li>
+            <li><a href="/#fagoversikt" data-i18n="nav-fagoversikt">Fagoversikt</a></li>
+            <li><a href="#" data-i18n="nav-om-meg">Om meg</a></li>
+          </ul>
+        </nav>
+        <div class="nav-controls">
+          <button class="theme-toggle" type="button" data-i18n-attr="aria-label:theme-toggle-aria" aria-label="Bytt fargetema" aria-pressed="false">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+          </button>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn" data-lang="no">NO</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wide">
+    <div class="sim-content-width" style="--sim-max-width:1160px">
+      <div class="post-badges"><a class="badge badge-subject" href="/alle-simuleringer/?fag=matematikk-5-7">Matematikk (5-7)</a><a class="badge badge-topic" href="/alle-simuleringer/?tema=algoritmisk-tenkning">Algoritmisk tenkning</a></div>
+      <h1>Kodeskilpadden</h1>
+      <div class="sim-warning">
+        <p><strong>❗ NB.</strong> <span data-i18n="sim-warning-text">Simuleringene på denne siden er KI-genererte, så dobbeltsjekk at de fungerer som de skal før du bruker dem i undervisningen.</span></p>
+      </div>
+      <p class="wp-block-paragraph">Innsendt av Ole Henrik Ishoel.</p>
+      <div class="wp-embed">
+<style>
+@scope (.wp-embed) {
+
+    /* ==========================================================================
+       Kodeskilpadden — konvertert til skolesim-stilen (raft)
+       ========================================================================== */
+    :scope {
+        --bg-page: #EBE8E6;
+        --panel-bg: #F1EEEC;
+        --card-bg: #ffffff;
+        --border-color: #D5CFC9;
+        --border-strong: #A2948B;
+        --text-main: #1D1F25;
+        --text-muted: #7A6860;
+        --accent: #C26148;
+        --accent-hover: #AC5039;
+        --accent-soft: #F6EAE6;
+        --accent-line: #E3C4B9;
+
+        /* Fargekoder for kommandokategorier: datafarger, beholdt fra originalen */
+        --c-setup: #0284c7;    /* Oppsett (blå) */
+        --c-move: #2563eb;     /* Bevegelse (kongeblå) */
+        --c-turn: #ea580c;     /* Rotasjon (oransje) */
+        --c-loop: #059669;     /* Løkker (grønn) */
+        --c-pen: #7c3aed;      /* Penn (lilla) */
+        --c-delete: #b91c1c;   /* Slett (rød) */
+
+        display: block;
+        font-family: "Readex Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 16px;
+        line-height: 1.4;
+        color: var(--text-main);
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    button, input, select {
+        font-family: inherit;
+    }
+
+    /* --- HOVEDOPPSETT: TRE KOLONNER --- */
+    .app-container {
+        display: grid;
+        grid-template-columns: 250px minmax(290px, 1fr) minmax(400px, 1.4fr);
+        height: 720px;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        overflow: hidden;
+        background-color: var(--panel-bg);
+    }
+
+    /* --- 1. VENSTRE KOLONNE: VERKTØYKASSE --- */
+    .left-panel {
+        background-color: var(--panel-bg);
+        border-right: 1px solid var(--border-color);
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        overflow-y: auto;
+        min-height: 0;
+    }
+
+    .left-panel h2 {
+        font-size: 0.78rem;
+        font-weight: 600;
+        line-height: 1.4;
+        margin: 10px 0 2px 0;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 3px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+    }
+    .left-panel h2:first-child { margin-top: 0; }
+
+    .tool-btn {
+        padding: 9px 11px;
+        border: none;
+        border-radius: 3px;
+        font-weight: 600;
+        font-size: 0.87rem;
+        color: #ffffff;
+        cursor: grab;
+        user-select: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        transition: transform 0.1s, filter 0.15s, opacity 0.15s;
+    }
+    .tool-btn:hover:not(.locked) { filter: brightness(1.08); }
+    .tool-btn:active:not(.locked) { cursor: grabbing; transform: scale(0.98); }
+    .tool-btn:focus-visible { outline: 2px solid var(--text-main); outline-offset: 2px; }
+    .tool-btn .add-hint {
+        font-size: 0.76rem;
+        opacity: 0.92;
+        background: rgba(255, 255, 255, 0.22);
+        padding: 1px 6px;
+        border-radius: 3px;
+        flex-shrink: 0;
+    }
+    .tool-btn.locked {
+        opacity: 0.48;
+        cursor: not-allowed;
+        filter: grayscale(0.45);
+    }
+
+    .c-setup { background-color: var(--c-setup); }
+    .c-move  { background-color: var(--c-move); }
+    .c-turn  { background-color: var(--c-turn); }
+    .c-loop  { background-color: var(--c-loop); }
+    .c-pen   { background-color: var(--c-pen); }
+
+    /* --- 2. MIDTRE KOLONNE: PROGRAMMET --- */
+    .mid-panel {
+        background-color: var(--panel-bg);
+        border-right: 1px solid var(--border-color);
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .mid-top-bar {
+        padding: 11px 14px;
+        border-bottom: 1px solid var(--border-color);
+        background-color: var(--panel-bg);
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        flex-shrink: 0;
+    }
+
+    .mid-title-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+    }
+    .mid-title-row h2 {
+        font-size: 1.08rem;
+        font-weight: 600;
+        line-height: 1.3;
+        margin: 0;
+        color: var(--text-main);
+    }
+
+    .run-stop-group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .run-btn {
+        background-color: var(--accent);
+        color: #FDFDFD;
+        padding: 7px 14px;
+        border: 2px solid transparent;
+        border-radius: 3px;
+        font-size: 0.92rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.15s, transform 0.1s, opacity 0.15s;
+    }
+    .run-btn:hover:not(:disabled) { background-color: var(--accent-hover); }
+    .run-btn:active:not(:disabled) { transform: scale(0.98); }
+    .run-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .stop-btn {
+        background-color: var(--text-muted);
+        color: #FDFDFD;
+        padding: 7px 13px;
+        border: 2px solid transparent;
+        border-radius: 3px;
+        font-size: 0.92rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.15s, transform 0.1s, opacity 0.15s;
+    }
+    .stop-btn:hover:not(:disabled) { background-color: #5F534D; }
+    .stop-btn:active:not(:disabled) { transform: scale(0.98); }
+    .stop-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .speed-control {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--text-main);
+    }
+    .speed-control input[type="range"] {
+        flex: 1;
+        min-width: 0;
+        cursor: pointer;
+        accent-color: var(--accent);
+    }
+    .speed-badge {
+        min-width: 64px;
+        text-align: right;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* Varsel- og feilbanner i midtkolonnen */
+    .status-banner {
+        display: none;
+        padding: 9px 14px;
+        font-size: 0.83rem;
+        font-weight: 600;
+        border-bottom: 1px solid var(--border-color);
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-shrink: 0;
+    }
+    .status-banner.error {
+        display: flex;
+        background-color: #fef2f2;
+        color: #991b1b;
+        border-left: 4px solid var(--c-delete);
+    }
+    .status-banner.warning {
+        display: flex;
+        background-color: var(--accent-soft);
+        color: var(--accent-hover);
+        border-left: 4px solid var(--accent);
+    }
+    .status-banner.success {
+        display: flex;
+        background-color: #ecfdf5;
+        color: #065f46;
+        border-left: 4px solid #059669;
+    }
+    .status-banner button {
+        background: none;
+        border: none;
+        font-weight: bold;
+        cursor: pointer;
+        color: inherit;
+        font-size: 1.1rem;
+        line-height: 1;
+    }
+
+    #program-list {
+        flex: 1;
+        overflow-y: auto;
+        padding: 12px;
+        background-color: var(--bg-page);
+        list-style: none;
+        min-height: 0;
+        position: relative;
+    }
+
+    .empty-hint {
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        padding: 34px 16px;
+        border: 2px dashed var(--border-color);
+        border-radius: 8px;
+        pointer-events: none;
+        line-height: 1.45;
+    }
+
+    /* Kodeklosser i listen */
+    .cmd-item {
+        background-color: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 8px 10px;
+        margin-bottom: 7px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        transition: margin-left 0.15s ease-out, border-color 0.15s;
+        cursor: grab;
+    }
+    .cmd-item:hover { border-color: var(--border-strong); }
+    .cmd-item:active { cursor: grabbing; }
+    .cmd-item.dragging { opacity: 0.45; }
+    .cmd-item.syntax-error {
+        border-color: var(--c-delete);
+        background-color: #fef2f2;
+    }
+    .cmd-item.cmd-locked {
+        background-color: var(--panel-bg);
+        opacity: 0.72;
+    }
+
+    .locked-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        background-color: var(--bg-page);
+        padding: 2px 8px;
+        border-radius: 3px;
+    }
+
+    /* Tydelig innsettingslinje ved dra-og-slipp */
+    .drop-placeholder {
+        height: 6px;
+        background-color: var(--accent);
+        border-radius: 3px;
+        margin: 4px 0 10px 0;
+        position: relative;
+    }
+    .drop-placeholder::before {
+        content: "";
+        position: absolute;
+        left: -4px;
+        top: -3px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background-color: var(--accent);
+    }
+
+    .cmd-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 6px;
+        font-weight: 600;
+        font-size: 0.87rem;
+        user-select: none;
+    }
+
+    .drag-grip {
+        color: var(--border-strong);
+        margin-right: 6px;
+        font-weight: normal;
+    }
+
+    .cmd-actions {
+        display: flex;
+        align-items: center;
+        gap: 1px;
+        flex-shrink: 0;
+    }
+
+    .move-btn, .delete-btn {
+        background: none;
+        border: none;
+        color: var(--border-strong);
+        cursor: pointer;
+        line-height: 1;
+        padding: 3px 5px;
+        border-radius: 3px;
+    }
+    .move-btn { font-size: 0.72rem; }
+    .delete-btn { font-size: 1.1rem; font-weight: bold; padding: 1px 5px; }
+    .move-btn:hover:not(:disabled) {
+        color: var(--text-main);
+        background-color: var(--bg-page);
+    }
+    .move-btn:disabled { opacity: 0.3; cursor: default; }
+    .delete-btn:hover {
+        color: var(--c-delete);
+        background-color: var(--accent-soft);
+    }
+
+    .cmd-inputs {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 7px;
+        font-size: 0.83rem;
+        cursor: default;
+    }
+
+    .input-group {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        background: var(--panel-bg);
+        padding: 3px 7px;
+        border-radius: 3px;
+        border: 1px solid var(--border-color);
+    }
+
+    input[type="number"] {
+        width: 60px;
+        padding: 3px 5px;
+        border: 1px solid var(--border-color);
+        border-radius: 3px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        background: #ffffff;
+        color: var(--text-main);
+    }
+    input[type="number"]:focus, select:focus, input[type="text"]:focus {
+        outline: 2px solid var(--accent);
+        border-color: transparent;
+    }
+    select {
+        padding: 3px 5px;
+        border: 1px solid var(--border-color);
+        border-radius: 3px;
+        font-size: 0.83rem;
+        font-weight: 600;
+        background: #ffffff;
+        color: var(--text-main);
+        cursor: pointer;
+    }
+    input[type="color"] {
+        cursor: pointer;
+        border: 1px solid var(--border-color);
+        border-radius: 3px;
+        height: 25px;
+        width: 42px;
+        padding: 1px;
+        background: #ffffff;
+    }
+
+    /* Nederst i kodevinduet: to knapper */
+    .mid-bottom-bar {
+        padding: 10px 14px;
+        background-color: var(--panel-bg);
+        border-top: 1px solid var(--border-color);
+        display: flex;
+        gap: 10px;
+        flex-shrink: 0;
+    }
+
+    .secondary-btn {
+        flex: 1;
+        background-color: #ffffff;
+        color: var(--text-main);
+        padding: 8px 10px;
+        border: 1px solid var(--border-color);
+        border-radius: 3px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.85rem;
+        transition: background-color 0.15s, border-color 0.15s;
+    }
+    .secondary-btn:hover {
+        background-color: var(--bg-page);
+        border-color: var(--border-strong);
+    }
+
+    /* --- 3. HØYRE KOLONNE: TOPPMENY + TEGNEFLATE --- */
+    .right-panel {
+        display: grid;
+        grid-template-rows: auto 1fr;
+        height: 100%;
+        min-height: 0;
+        min-width: 0;
+        overflow: hidden;
+        background-color: var(--card-bg);
+    }
+
+    .canvas-top-bar {
+        background-color: var(--panel-bg);
+        border-bottom: 1px solid var(--border-color);
+        padding: 8px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .topbar-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .topbar-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .task-control-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 0.83rem;
+        font-weight: 600;
+        color: var(--text-main);
+    }
+
+    .top-select {
+        padding: 5px 8px;
+        border-radius: 3px;
+        border: 1px solid var(--border-color);
+        background-color: #ffffff;
+        font-size: 0.83rem;
+        font-weight: 600;
+        color: var(--text-main);
+        max-width: 240px;
+    }
+
+    .custom-text-input {
+        padding: 5px 9px;
+        border-radius: 3px;
+        border: 1px solid var(--border-color);
+        background-color: #ffffff;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text-main);
+        width: 112px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+    }
+
+    .score-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 3px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        background-color: var(--bg-page);
+        color: var(--text-muted);
+        border: 1px solid var(--border-color);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+    .score-badge.active {
+        background-color: var(--accent-soft);
+        color: var(--accent-hover);
+        border-color: var(--accent-line);
+    }
+    .score-badge.success {
+        background-color: #dcfce7;
+        color: #15803d;
+        border-color: #86efac;
+    }
+    .score-badge.fail {
+        background-color: #fee2e2;
+        color: var(--c-delete);
+        border-color: #fca5a5;
+    }
+
+    .vp-btn {
+        background-color: #ffffff;
+        border: 1px solid var(--border-color);
+        color: var(--text-main);
+        border-radius: 3px;
+        padding: 5px 9px;
+        font-size: 0.81rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.15s, border-color 0.15s;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        white-space: nowrap;
+    }
+    .vp-btn:hover {
+        background-color: var(--bg-page);
+        border-color: var(--border-strong);
+    }
+    .vp-btn.primary {
+        background-color: var(--accent-soft);
+        border-color: var(--accent-line);
+        color: var(--accent-hover);
+    }
+    .vp-btn.primary:hover {
+        border-color: var(--accent);
+    }
+
+    .check-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 4px 8px;
+        background-color: #ffffff;
+        border: 1px solid var(--border-color);
+        border-radius: 3px;
+        cursor: pointer;
+        color: var(--text-main);
+        user-select: none;
+        white-space: nowrap;
+    }
+    .check-pill input {
+        cursor: pointer;
+        accent-color: var(--accent);
+    }
+
+    .telemetry-row {
+        padding-top: 5px;
+        border-top: 1px solid var(--border-color);
+        font-size: 0.8rem;
+    }
+
+    .telemetry-items {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+        color: var(--text-muted);
+        font-weight: 600;
+    }
+
+    .telemetry-items span strong {
+        display: inline-block;
+        min-width: 36px;
+        color: var(--text-main);
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* TEGNEFLATE: kan aldri kollapse til 0 høyde */
+    .canvas-wrapper {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        min-height: 320px;
+        overflow: hidden;
+        background: var(--card-bg);
+        cursor: grab;
+        user-select: none;
+        touch-action: none;
+    }
+    .canvas-wrapper.panning { cursor: grabbing; }
+
+    #turtleCanvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+    }
+
+    /* Egendefinert bekreftelsesdialog */
+    .confirm-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(29, 31, 37, 0.45);
+        z-index: 100;
+        align-items: center;
+        justify-content: center;
+    }
+    .confirm-overlay.active { display: flex; }
+    .confirm-box {
+        background: #ffffff;
+        padding: 20px 24px;
+        border-radius: 8px;
+        border: 1px solid var(--border-color);
+        max-width: 360px;
+        width: 90%;
+        text-align: center;
+    }
+    .confirm-box h3 { font-size: 1.08rem; font-weight: 600; line-height: 1.3; margin-bottom: 8px; }
+    .confirm-box p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 18px; }
+    .confirm-actions { display: flex; gap: 10px; justify-content: center; }
+    .btn-danger {
+        background-color: var(--c-delete);
+        color: #ffffff;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 3px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+    .btn-danger:hover { background-color: #991b1b; }
+
+    /* Smalere skjermer: én kolonne. Terskelen tar høyde for sidens egen marg,
+       så de tre kolonnene (minst ~950 px) aldri presses ut av rammen. */
+    @media (max-width: 1000px) {
+        .app-container {
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-rows: auto auto minmax(460px, 70vh);
+            height: auto;
+        }
+        .left-panel, .mid-panel, .right-panel {
+            min-width: 0;
+        }
+        .task-control-label {
+            flex-wrap: wrap;
+            max-width: 100%;
+        }
+        .top-select {
+            max-width: 100%;
+            min-width: 0;
+        }
+        .left-panel, .mid-panel {
+            border-right: none;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .left-panel {
+            flex-direction: row;
+            flex-wrap: wrap;
+        }
+        .left-panel h2 {
+            width: 100%;
+        }
+        #program-list {
+            max-height: 320px;
+            min-height: 140px;
+        }
+        .right-panel {
+            min-height: 460px;
+        }
+        .canvas-wrapper {
+            min-height: 460px;
+        }
+    }
+}
+</style>
+    <div class="app-container">
+        <!-- 1. VENSTRE KOLONNE: VERKTØYKASSE -->
+        <aside class="left-panel">
+            <h2>Oppsett</h2>
+            <div id="tool-start-pos" role="button" tabindex="0" class="tool-btn c-setup" draggable="true" data-type="start_pos" onclick="handleToolClick('start_pos')">
+                <span id="tool-start-pos-label">📍 Startposisjon (X, Y)</span><span id="tool-start-pos-hint" class="add-hint">+</span>
+            </div>
+            <div role="button" tabindex="0" class="tool-btn c-setup" draggable="true" data-type="start_dir" onclick="handleToolClick('start_dir')">
+                <span>🧭 Startretning (90°=opp)</span><span class="add-hint">+</span>
+            </div>
+
+            <h2>Bevegelse</h2>
+            <div role="button" tabindex="0" class="tool-btn c-move" draggable="true" data-type="forward" onclick="handleToolClick('forward')">
+                <span>↑ Gå frem (steg)</span><span class="add-hint">+</span>
+            </div>
+            <div role="button" tabindex="0" class="tool-btn c-turn" draggable="true" data-type="right" onclick="handleToolClick('right')">
+                <span>↻ Sving høyre (grader)</span><span class="add-hint">+</span>
+            </div>
+            <div role="button" tabindex="0" class="tool-btn c-turn" draggable="true" data-type="left" onclick="handleToolClick('left')">
+                <span>↺ Sving venstre (grader)</span><span class="add-hint">+</span>
+            </div>
+            <div role="button" tabindex="0" class="tool-btn c-move" draggable="true" data-type="arc" style="background-color: #1d4ed8;" onclick="handleToolClick('arc')">
+                <span>◯ Tegn bue / sirkel</span><span class="add-hint">+</span>
+            </div>
+
+            <h2>Penn</h2>
+            <div role="button" tabindex="0" class="tool-btn c-pen" draggable="true" data-type="pen_down" onclick="handleToolClick('pen_down')">
+                <span>⇩ Penn ned</span><span class="add-hint">+</span>
+            </div>
+            <div role="button" tabindex="0" class="tool-btn c-pen" draggable="true" data-type="pen_up" style="background-color: #7A6860;" onclick="handleToolClick('pen_up')">
+                <span>⇧ Penn opp</span><span class="add-hint">+</span>
+            </div>
+            <div id="tool-color" role="button" tabindex="0" class="tool-btn c-pen" draggable="true" data-type="color" onclick="handleToolClick('color')">
+                <span id="tool-color-label">🎨 Bytt farge</span><span id="tool-color-hint" class="add-hint">+</span>
+            </div>
+            <div id="tool-thickness" role="button" tabindex="0" class="tool-btn c-pen" draggable="true" data-type="thickness" onclick="handleToolClick('thickness')">
+                <span id="tool-thickness-label">➖ Pennetykkelse (px)</span><span id="tool-thickness-hint" class="add-hint">+</span>
+            </div>
+
+            <h2>Logikk</h2>
+            <div role="button" tabindex="0" class="tool-btn c-loop" draggable="true" data-type="loop_start" onclick="handleToolClick('loop_start')">
+                <span>↬ Gjenta (antall ganger)</span><span class="add-hint">+</span>
+            </div>
+            <div role="button" tabindex="0" class="tool-btn c-loop" draggable="true" data-type="loop_end" style="background-color: #047857;" onclick="handleToolClick('loop_end')">
+                <span>↵ Avslutt løkke</span><span class="add-hint">+</span>
+            </div>
+        </aside>
+
+        <!-- 2. MIDTRE KOLONNE: PROGRAMMET -->
+        <section class="mid-panel">
+            <div class="mid-top-bar">
+                <div class="mid-title-row">
+                    <h2>Program</h2>
+                    <div class="run-stop-group">
+                        <button type="button" id="run-btn" class="run-btn" onclick="startProgram()">▶ Kjør</button>
+                        <button type="button" id="stop-btn" class="stop-btn" onclick="stopExecution()" disabled>⏹ Stopp</button>
+                    </div>
+                </div>
+                <div class="speed-control">
+                    <span>Skilpaddefart:</span>
+                    <input type="range" id="speed-slider" min="1" max="100" value="65" aria-label="Skilpaddefart">
+                    <span id="speed-label" class="speed-badge">Middels</span>
+                </div>
+            </div>
+
+            <div id="status-banner" class="status-banner">
+                <span id="status-text"></span>
+                <button type="button" onclick="hideBanner()" title="Lukk melding" aria-label="Lukk melding">×</button>
+            </div>
+
+            <ul id="program-list">
+                <!-- Kodefliser genereres her -->
+            </ul>
+
+            <div class="mid-bottom-bar">
+                <button type="button" class="secondary-btn" onclick="askClearProgram()">🗑 Tøm program</button>
+                <button type="button" class="secondary-btn" onclick="clearCanvas()">🧹 Vask tavlen</button>
+            </div>
+        </section>
+
+        <!-- 3. HØYRE KOLONNE: GRAFIKKVINDU -->
+        <main class="right-panel">
+            <div class="canvas-top-bar">
+                <!-- Rad 1: Oppgavekategori, Oppgavevalg / Egen tekst, Poeng/Status og Last ned -->
+                <div class="topbar-row">
+                    <div class="topbar-group">
+                        <label class="task-control-label" for="category-select">
+                            <span>Oppgave:</span>
+                            <select id="category-select" class="top-select" onchange="selectCategory(this.value)">
+                                <option value="none">Ingen oppgave (Fri tegning)</option>
+                                <option value="shapes">Geometriske former</option>
+                                <option value="text">Bokstaver & egen tekst</option>
+                                <option value="mazes">Labyrinter</option>
+                            </select>
+                        </label>
+
+                        <select id="shape-select" class="top-select" style="display: none;" onchange="applyCurrentTaskSelection()" aria-label="Velg geometrisk form">
+                            <option value="shape_square">1. Kvadrat (120×120)</option>
+                            <option value="shape_rectangle">2. Rektangel (160×90)</option>
+                            <option value="shape_triangle">3. Likesidet trekant (140)</option>
+                            <option value="shape_right_triangle">4. Rettvinklet trekant (90-120-150)</option>
+                            <option value="shape_isosceles_triangle">5. Likebent trekant (100-130-130)</option>
+                            <option value="shape_rhombus">6. Rombe (100)</option>
+                            <option value="shape_parallelogram">7. Parallellogram</option>
+                            <option value="shape_trapezoid">8. Trapes</option>
+                            <option value="shape_pentagon">9. Regulær femkant</option>
+                            <option value="shape_hexagon">10. Regulær sekskant</option>
+                            <option value="shape_octagon">11. Regulær åttekant</option>
+                            <option value="shape_circle">12. Sirkel (radius 70)</option>
+                            <option value="shape_semicircle">13. Halvsirkel (radius 80)</option>
+                            <option value="shape_heart">14. Hjerte</option>
+                            <option value="shape_star5">15. Femtakket stjerne</option>
+                            <option value="shape_star8">16. Åttetakket stjerne</option>
+                            <option value="shape_house">17. Hus</option>
+                            <option value="shape_clover">18. Firkløver (4 sirkler)</option>
+                        </select>
+
+                        <div id="text-task-controls" class="topbar-group" style="display: none;">
+                            <select id="letter-preset-select" class="top-select" onchange="onLetterPresetChange(this.value)" aria-label="Hurtigvalg bokstav">
+                                <option value="A">Bokstav: A</option>
+                                <option value="B">Bokstav: B</option>
+                                <option value="C">Bokstav: C</option>
+                                <option value="D">Bokstav: D</option>
+                                <option value="E">Bokstav: E</option>
+                                <option value="F">Bokstav: F</option>
+                                <option value="G">Bokstav: G</option>
+                                <option value="H">Bokstav: H</option>
+                                <option value="I">Bokstav: I</option>
+                                <option value="J">Bokstav: J</option>
+                                <option value="K">Bokstav: K</option>
+                                <option value="L">Bokstav: L</option>
+                                <option value="M">Bokstav: M</option>
+                                <option value="N">Bokstav: N</option>
+                                <option value="O">Bokstav: O</option>
+                                <option value="P">Bokstav: P</option>
+                                <option value="Q">Bokstav: Q</option>
+                                <option value="R">Bokstav: R</option>
+                                <option value="S">Bokstav: S</option>
+                                <option value="T">Bokstav: T</option>
+                                <option value="U">Bokstav: U</option>
+                                <option value="V">Bokstav: V</option>
+                                <option value="W">Bokstav: W</option>
+                                <option value="X">Bokstav: X</option>
+                                <option value="Y">Bokstav: Y</option>
+                                <option value="Z">Bokstav: Z</option>
+                                <option value="Æ">Bokstav: Æ</option>
+                                <option value="Ø">Bokstav: Ø</option>
+                                <option value="Å">Bokstav: Å</option>
+                                <option value="HEI">Ord: HEI</option>
+                            </select>
+                            <label class="task-control-label" for="custom-text-input">
+                                <span>Tekst:</span>
+                                <input type="text" id="custom-text-input" class="custom-text-input" maxlength="8" value="A" placeholder="A-Å / 0-9" oninput="onCustomTextInput(this.value)">
+                            </label>
+                        </div>
+
+                        <select id="maze-select" class="top-select" style="display: none;" onchange="applyCurrentTaskSelection()" aria-label="Velg labyrint">
+                            <option value="maze_1">1. Enkel L-sving</option>
+                            <option value="maze_2">2. Trappetrinn (løkkeutfordring)</option>
+                            <option value="maze_3">3. Sikk-sakk-korridor</option>
+                            <option value="maze_4">4. Spiralen</option>
+                            <option value="maze_5">5. U-sving og smale ganger</option>
+                            <option value="maze_6">6. Slalåm- og bueløype</option>
+                        </select>
+
+                        <div id="score-badge" class="score-badge">Fri tegning</div>
+                    </div>
+
+                    <div class="topbar-group">
+                        <button type="button" class="vp-btn" onclick="downloadHtmlFile()" title="Last ned hele simulatoren som HTML-fil">💾 Last ned HTML</button>
+                    </div>
+                </div>
+
+                <!-- Rad 2: Kamerakontroller, Visningsvalg og Telemetri -->
+                <div class="topbar-row telemetry-row">
+                    <div class="topbar-group">
+                        <button type="button" class="vp-btn" onclick="zoomByFactor(1.25)" title="Zoom inn" aria-label="Zoom inn">➕</button>
+                        <button type="button" class="vp-btn" onclick="zoomByFactor(0.8)" title="Zoom ut" aria-label="Zoom ut">➖</button>
+                        <button type="button" class="vp-btn" onclick="resetView()" title="100 % zoom sentrert i (0, 0)">🎯 Nullstill</button>
+                        <button type="button" class="vp-btn primary" onclick="fitToView()" title="Finn pila og tilpass visningen">🔍 Finn pila</button>
+                        <label class="check-pill" title="Hold pila i synsfeltet mens den tegner">
+                            <input type="checkbox" id="follow-turtle" checked>
+                            <span>Følg pila</span>
+                        </label>
+                        <label class="check-pill" title="Vis eller skjul rutenettet">
+                            <input type="checkbox" id="show-grid" checked onchange="drawAll()">
+                            <span>Rutenett</span>
+                        </label>
+                    </div>
+
+                    <div class="telemetry-items">
+                        <span>X: <strong id="hud-x">0</strong></span>
+                        <span>Y: <strong id="hud-y">0</strong></span>
+                        <span>Retning: <strong id="hud-angle">90°</strong></span>
+                        <span>Zoom: <strong id="hud-zoom">100 %</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="canvasWrapper" class="canvas-wrapper">
+                <canvas id="turtleCanvas" role="img" aria-label="Tegneflate med koordinatsystem der pila tegner"></canvas>
+            </div>
+        </main>
+    </div>
+
+    <!-- Egendefinert bekreftelsesdialog -->
+    <div id="confirm-overlay" class="confirm-overlay" role="dialog" aria-modal="true" aria-label="Tømme hele programmet?">
+        <div class="confirm-box">
+            <h3>Tømme hele programmet?</h3>
+            <p>Alle kodeflisene i programvinduet vil bli slettet.</p>
+            <div class="confirm-actions">
+                <button type="button" class="secondary-btn" onclick="closeConfirm()">Avbryt</button>
+                <button type="button" class="btn-danger" onclick="confirmClearProgram()">Ja, tøm program</button>
+            </div>
+        </div>
+    </div>
+
+  <script>
+        // --- KONSTANTER OG TILSTAND ---
+        const MAX_TOTAL_STEPS = 50000;
+        const MIN_ZOOM = 0.1;     // 10 %
+        const MAX_ZOOM = 30.0;    // 3000 %
+        const DEFAULT_ZOOM = 1.0; // 100 % sentrert i (0, 0)
+
+        // Standard penneinnstillinger i oppgavemodus
+        const TASK_STROKE_WIDTH = 6;
+        const TASK_PEN_COLOR = '#C26148';
+        const TASK_TARGET_COLOR = '#5B7C99';
+        const TASK_WALL_COLOR = '#1D1F25';
+        const COVERAGE_TOLERANCE = 6;
+        const CANVAS_FONT = '"Readex Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+
+        // Grenser som hindrer at enorme tall fryser nettleseren
+        const LIMITS = { dist: 10000, turn: 3600, pos: 10000, radius: 10000, loop: 5000, thickMin: 1, thickMax: 40 };
+
+        let program = [];              // Liste over kommandoklosser
+        let segments = [];             // Tegnede linjestykker: { x1, y1, x2, y2, color, width }
+        let isRunning = false;
+        let currentRunId = 0;
+
+        // Skilpaddens matematiske tilstand (standard trigonometrisk/Turtle-vinkel):
+        // Origo (0, 0) i midten. +X mot høyre, +Y oppover.
+        // Vinkel: 90° = rett opp (+Y / Nord), 0° = mot høyre (+X / Øst), 180° = venstre (-X), 270° = ned (-Y).
+        let state = {
+            x: 0,
+            y: 0,
+            angle: 90,
+            color: TASK_PEN_COLOR,
+            thickness: 6,
+            isPenDown: true
+        };
+
+        // Kamera / Viewport-tilstand
+        let view = {
+            scale: DEFAULT_ZOOM,
+            offsetX: 0,
+            offsetY: 0
+        };
+
+        // Oppgavetilstand
+        let activeCategory = 'none';
+        let activeTaskData = null;
+
+        const canvas = document.getElementById('turtleCanvas');
+        const ctx = canvas.getContext('2d');
+        const canvasWrapper = document.getElementById('canvasWrapper');
+        const listEl = document.getElementById('program-list');
+
+        // --- VINKEL-, SNAP- OG TRIGONOMETRI-HJELPERE (90° = opp/+Y, 0° = høyre/+X) ---
+        function normalizeAngle(deg) {
+            return ((deg % 360) + 360) % 360;
+        }
+
+        function degToRad(deg) {
+            return (deg * Math.PI) / 180;
+        }
+
+        function headingVector(angleDeg) {
+            const rad = degToRad(angleDeg);
+            return {
+                dx: Math.cos(rad),
+                dy: Math.sin(rad)
+            };
+        }
+
+        function sanitizeNumber(raw, fallback = 0) {
+            const parsed = parseFloat(raw);
+            return Number.isFinite(parsed) ? parsed : fallback;
+        }
+
+        function snapTo5(val) {
+            const snapped = Math.round(val / 5) * 5;
+            return Object.is(snapped, -0) ? 0 : snapped;
+        }
+
+        // --- ROBUST STØRRELSESSTYRING FOR GRAFIKKVINDUET (INGEN COLLAPSE / LØKKER) ---
+        let cssWidth = 0;
+        let cssHeight = 0;
+
+        function resizeCanvasToWrapper() {
+            const rect = canvasWrapper.getBoundingClientRect();
+            const nextW = Math.max(1, Math.floor(rect.width));
+            const nextH = Math.max(1, Math.floor(rect.height));
+            const dpr = window.devicePixelRatio || 1;
+            const targetPixelW = Math.round(nextW * dpr);
+            const targetPixelH = Math.round(nextH * dpr);
+
+            if (canvas.width !== targetPixelW || canvas.height !== targetPixelH || cssWidth !== nextW || cssHeight !== nextH) {
+                cssWidth = nextW;
+                cssHeight = nextH;
+                canvas.width = targetPixelW;
+                canvas.height = targetPixelH;
+            }
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            drawAll();
+        }
+
+        if (typeof ResizeObserver !== 'undefined') {
+            const wrapperResizeObserver = new ResizeObserver(() => {
+                resizeCanvasToWrapper();
+            });
+            wrapperResizeObserver.observe(canvasWrapper);
+        }
+        window.addEventListener('resize', resizeCanvasToWrapper);
+
+        // --- HASTIGHETSVISNING OG EKSPONENTIELL FARTSSKALA ---
+        // Laveste fart (verdi 1): 0.5 px per bildeoppdatering og 1.5° rotasjon per bildeoppdatering.
+        // Verdi 100: Umiddelbar tegning (Maks).
+        const speedSlider = document.getElementById('speed-slider');
+        const speedLabel = document.getElementById('speed-label');
+
+        function getSpeedProfile() {
+            const v = parseInt(speedSlider.value, 10);
+            if (v >= 100) {
+                return { instant: true, pxPerFrame: Infinity, degPerFrame: Infinity };
+            }
+            const t = (v - 1) / 98; // 0 ved nivå 1, 1 ved nivå 99
+            const pxPerFrame = 0.5 * Math.pow(120, t);
+            const degPerFrame = 1.5 * Math.pow(60, t);
+            return { instant: false, pxPerFrame, degPerFrame };
+        }
+
+        function updateSpeedLabel() {
+            const v = parseInt(speedSlider.value, 10);
+            if (v === 100) speedLabel.textContent = 'Maks';
+            else if (v >= 80) speedLabel.textContent = 'Rask';
+            else if (v >= 45) speedLabel.textContent = 'Middels';
+            else if (v === 1) speedLabel.textContent = '25 % (Sakte)';
+            else speedLabel.textContent = 'Sakte';
+        }
+        speedSlider.addEventListener('input', updateSpeedLabel);
+
+        // --- MELDINGSBANNER ---
+        function showBanner(msg, type = 'error') {
+            const banner = document.getElementById('status-banner');
+            const text = document.getElementById('status-text');
+            banner.className = 'status-banner ' + type;
+            text.textContent = msg;
+        }
+        function hideBanner() {
+            const banner = document.getElementById('status-banner');
+            banner.className = 'status-banner';
+        }
+
+        // --- EKSAKT BUEMOTOR (Vinkel: 90° = opp/+Y, 0° = høyre/+X) ---
+        // Returnerer både glatt bueprimitiv for ctx.arc (uten trappetrinn) og eksakte delsegmenter for scoreberegning.
+        function buildArcData(startX, startY, startAngleDeg, radius, extentDeg, dir) {
+            const R = Math.abs(radius);
+            if (R <= 0 || extentDeg === 0) {
+                return { primitives: [], segs: [], endX: startX, endY: startY, endAngle: startAngleDeg };
+            }
+
+            const fwd = headingVector(startAngleDeg);
+            // Venstre sving: senter 90° mot klokken (-dy, dx). Høyre sving: senter 90° med klokken (dy, -dx).
+            const toCenter = dir === 'left'
+                ? { dx: -fwd.dy, dy: fwd.dx }
+                : { dx: fwd.dy, dy: -fwd.dx };
+
+            const cx = startX + toCenter.dx * R;
+            const cy = startY + toCenter.dy * R;
+
+            const r0x = startX - cx;
+            const r0y = startY - cy;
+
+            const sign = dir === 'left' ? 1 : -1;
+            const totalSweepRad = degToRad(sign * extentDeg);
+
+            // Vinkler i matematisk verden (+Y oppover) -> konverteres til skjermvinkel (-Y) ved ctx.arc
+            const startWorldAngle = Math.atan2(r0y, r0x);
+            const endWorldAngle = startWorldAngle + totalSweepRad;
+            const screenStartAngle = -startWorldAngle;
+            const screenEndAngle = -endWorldAngle;
+            // I skjermkoordinater (Y ned) er matematisk venstre (CCW) også anticlockwise = true (når extentDeg > 0)
+            const screenCounterClockwise = (sign * extentDeg) > 0;
+
+            const primitive = {
+                type: 'arc',
+                cx,
+                cy,
+                r: R,
+                screenStartAngle,
+                screenEndAngle,
+                counterclockwise: screenCounterClockwise
+            };
+
+            const numSteps = Math.max(1, Math.ceil(Math.abs(extentDeg) / 2));
+            const segs = [];
+            let prevX = startX;
+            let prevY = startY;
+
+            for (let i = 1; i <= numSteps; i++) {
+                const theta = (totalSweepRad * i) / numSteps;
+                const cosT = Math.cos(theta);
+                const sinT = Math.sin(theta);
+
+                let nx = cx + (r0x * cosT - r0y * sinT);
+                let ny = cy + (r0x * sinT + r0y * cosT);
+
+                if (i === numSteps) {
+                    const near5X = snapTo5(nx);
+                    const near5Y = snapTo5(ny);
+                    if (Math.abs(nx - near5X) < 0.05) nx = near5X;
+                    if (Math.abs(ny - near5Y) < 0.05) ny = near5Y;
+                }
+
+                segs.push({ x1: prevX, y1: prevY, x2: nx, y2: ny });
+                prevX = nx;
+                prevY = ny;
+            }
+
+            const endAngle = normalizeAngle(startAngleDeg + sign * extentDeg);
+            return { primitives: [primitive], segs, endX: prevX, endY: prevY, endAngle };
+        }
+
+        function samplePointsFromSegments(segs, stepDist = 2) {
+            const pts = [];
+            for (const s of segs) {
+                const dx = s.x2 - s.x1;
+                const dy = s.y2 - s.y1;
+                const len = Math.hypot(dx, dy);
+                const count = Math.max(1, Math.ceil(len / stepDist));
+                for (let i = 0; i <= count; i++) {
+                    const t = i / count;
+                    pts.push({ x: s.x1 + dx * t, y: s.y1 + dy * t, covered: false });
+                }
+            }
+            return pts;
+        }
+
+        // --- VEKTORFONT FOR NORSK ALFABET (A–Z, Æ, Ø, Å) OG TALL (0–9) ---
+        // Boks W = 60, høyde fra y = -50 til y = +50 (totalt 100).
+        // Alle start-/sluttpunkter og buesentre ligger på eksakte 5-streker; buer tegnes helt glatt med ctx.arc.
+        function getGlyphGeometry(char) {
+            const ch = char.toUpperCase();
+            const primitives = [];
+            const segs = [];
+
+            const line = (x1, y1, x2, y2) => {
+                const sx1 = snapTo5(x1), sy1 = snapTo5(y1), sx2 = snapTo5(x2), sy2 = snapTo5(y2);
+                primitives.push({ type: 'line', x1: sx1, y1: sy1, x2: sx2, y2: sy2 });
+                segs.push({ x1: sx1, y1: sy1, x2: sx2, y2: sy2 });
+            };
+
+            const arc = (sx, sy, angleDeg, r, ext, dir) => {
+                const res = buildArcData(snapTo5(sx), snapTo5(sy), angleDeg, r, ext, dir);
+                primitives.push(...res.primitives);
+                segs.push(...res.segs);
+                return res;
+            };
+
+            switch (ch) {
+                case 'A':
+                    line(0, -50, 30, 50);
+                    line(30, 50, 60, -50);
+                    line(10, -10, 50, -10);
+                    break;
+                case 'B':
+                    line(0, -50, 0, 50);
+                    line(0, 50, 35, 50);
+                    arc(35, 50, 0, 25, 180, 'right');
+                    line(35, 0, 0, 0);
+                    arc(35, 0, 0, 25, 180, 'right');
+                    line(35, -50, 0, -50);
+                    break;
+                case 'C':
+                    line(60, 50, 50, 50);
+                    arc(50, 50, 180, 50, 180, 'left');
+                    line(50, -50, 60, -50);
+                    break;
+                case 'D':
+                    line(0, -50, 0, 50);
+                    line(0, 50, 10, 50);
+                    arc(10, 50, 0, 50, 180, 'right');
+                    line(10, -50, 0, -50);
+                    break;
+                case 'E':
+                    line(0, -50, 0, 50);
+                    line(0, 50, 55, 50);
+                    line(0, 0, 45, 0);
+                    line(0, -50, 55, -50);
+                    break;
+                case 'F':
+                    line(0, -50, 0, 50);
+                    line(0, 50, 55, 50);
+                    line(0, 0, 45, 0);
+                    break;
+                case 'G':
+                    line(60, 50, 50, 50);
+                    arc(50, 50, 180, 50, 180, 'left');
+                    line(50, -50, 60, -50);
+                    line(60, -50, 60, 0);
+                    line(60, 0, 35, 0);
+                    break;
+                case 'H':
+                    line(0, -50, 0, 50);
+                    line(60, -50, 60, 50);
+                    line(0, 0, 60, 0);
+                    break;
+                case 'I':
+                    line(30, -50, 30, 50);
+                    line(10, 50, 50, 50);
+                    line(10, -50, 50, -50);
+                    break;
+                case 'J':
+                    line(10, 50, 60, 50);
+                    line(50, 50, 50, -25);
+                    arc(50, -25, 270, 25, 180, 'right');
+                    break;
+                case 'K':
+                    line(0, -50, 0, 50);
+                    line(60, 50, 0, 0);
+                    line(15, 10, 60, -50);
+                    break;
+                case 'L':
+                    line(0, 50, 0, -50);
+                    line(0, -50, 55, -50);
+                    break;
+                case 'M':
+                    line(0, -50, 0, 50);
+                    line(0, 50, 30, -10);
+                    line(30, -10, 60, 50);
+                    line(60, 50, 60, -50);
+                    break;
+                case 'N':
+                    line(0, -50, 0, 50);
+                    line(0, 50, 60, -50);
+                    line(60, -50, 60, 50);
+                    break;
+                case 'O':
+                    line(0, -20, 0, 20);
+                    arc(0, 20, 90, 30, 180, 'right');
+                    line(60, 20, 60, -20);
+                    arc(60, -20, 270, 30, 180, 'right');
+                    break;
+                case 'P':
+                    line(0, -50, 0, 50);
+                    line(0, 50, 35, 50);
+                    arc(35, 50, 0, 25, 180, 'right');
+                    line(35, 0, 0, 0);
+                    break;
+                case 'Q':
+                    line(0, -20, 0, 20);
+                    arc(0, 20, 90, 30, 180, 'right');
+                    line(60, 20, 60, -20);
+                    arc(60, -20, 270, 30, 180, 'right');
+                    line(35, -25, 60, -50);
+                    break;
+                case 'R':
+                    line(0, -50, 0, 50);
+                    line(0, 50, 35, 50);
+                    arc(35, 50, 0, 25, 180, 'right');
+                    line(35, 0, 0, 0);
+                    line(30, 0, 60, -50);
+                    break;
+                case 'S':
+                    line(55, 50, 30, 50);
+                    arc(30, 50, 180, 25, 180, 'left');
+                    arc(30, 0, 0, 25, 180, 'right');
+                    line(30, -50, 5, -50);
+                    break;
+                case 'T':
+                    line(0, 50, 60, 50);
+                    line(30, 50, 30, -50);
+                    break;
+                case 'U':
+                    line(0, 50, 0, -20);
+                    arc(0, -20, 270, 30, 180, 'left');
+                    line(60, -20, 60, 50);
+                    break;
+                case 'V':
+                    line(0, 50, 30, -50);
+                    line(30, -50, 60, 50);
+                    break;
+                case 'W':
+                    line(0, 50, 15, -50);
+                    line(15, -50, 30, 15);
+                    line(30, 15, 45, -50);
+                    line(45, -50, 60, 50);
+                    break;
+                case 'X':
+                    line(0, 50, 60, -50);
+                    line(0, -50, 60, 50);
+                    break;
+                case 'Y':
+                    line(0, 50, 30, 0);
+                    line(60, 50, 30, 0);
+                    line(30, 0, 30, -50);
+                    break;
+                case 'Z':
+                    line(0, 50, 60, 50);
+                    line(60, 50, 0, -50);
+                    line(0, -50, 60, -50);
+                    break;
+                case 'Æ':
+                    line(0, -50, 25, 50);
+                    line(25, 50, 25, -50);
+                    line(10, -10, 25, -10);
+                    line(25, 50, 60, 50);
+                    line(25, 0, 55, 0);
+                    line(25, -50, 60, -50);
+                    break;
+                case 'Ø':
+                    line(0, -20, 0, 20);
+                    arc(0, 20, 90, 30, 180, 'right');
+                    line(60, 20, 60, -20);
+                    arc(60, -20, 270, 30, 180, 'right');
+                    line(-5, -50, 65, 50);
+                    break;
+                case 'Å':
+                    line(0, -50, 30, 50);
+                    line(30, 50, 60, -50);
+                    line(10, -10, 50, -10);
+                    arc(20, 65, 90, 10, 360, 'right');
+                    break;
+                case '0':
+                    line(5, -25, 5, 25);
+                    arc(5, 25, 90, 25, 180, 'right');
+                    line(55, 25, 55, -25);
+                    arc(55, -25, 270, 25, 180, 'right');
+                    break;
+                case '1':
+                    line(15, 30, 30, 50);
+                    line(30, 50, 30, -50);
+                    line(15, -50, 50, -50);
+                    break;
+                case '2':
+                    arc(5, 25, 90, 25, 180, 'right');
+                    line(55, 25, 5, -50);
+                    line(5, -50, 55, -50);
+                    break;
+                case '3':
+                    line(10, 50, 30, 50);
+                    arc(30, 50, 0, 25, 180, 'right');
+                    line(30, 0, 15, 0);
+                    arc(30, 0, 0, 25, 180, 'right');
+                    line(30, -50, 10, -50);
+                    break;
+                case '4':
+                    line(45, -50, 45, 50);
+                    line(45, 50, 5, -15);
+                    line(5, -15, 60, -15);
+                    break;
+                case '5':
+                    line(55, 50, 10, 50);
+                    line(10, 50, 10, 0);
+                    line(10, 0, 35, 0);
+                    arc(35, 0, 0, 25, 180, 'right');
+                    line(35, -50, 10, -50);
+                    break;
+                case '6':
+                    line(50, 50, 30, 50);
+                    arc(30, 50, 180, 25, 90, 'left');
+                    line(5, 25, 5, -25);
+                    arc(5, -25, 270, 25, 360, 'left');
+                    break;
+                case '7':
+                    line(5, 50, 55, 50);
+                    line(55, 50, 20, -50);
+                    break;
+                case '8':
+                    arc(30, 50, 0, 25, 360, 'right');
+                    arc(30, 0, 0, 25, 360, 'right');
+                    break;
+                case '9':
+                    arc(55, 25, 90, 25, 360, 'left');
+                    line(55, 25, 55, -25);
+                    arc(55, -25, 270, 25, 90, 'right');
+                    line(30, -50, 10, -50);
+                    break;
+                case '-':
+                    line(10, 0, 50, 0);
+                    break;
+                case '!':
+                    line(30, 50, 30, -25);
+                    arc(25, -45, 90, 5, 360, 'right');
+                    break;
+                default:
+                    break;
+            }
+            return { primitives, segs };
+        }
+
+        function buildTextGeometry(rawText) {
+            const cleaned = (rawText || '').toUpperCase().replace(/[^A-ZÆØÅ0-9\-! ]/g, '').slice(0, 8);
+            const textToRender = cleaned.trim().length > 0 ? cleaned : 'A';
+            const chars = Array.from(textToRender);
+
+            const glyphW = 60;
+            const spacing = 25;
+            const totalWidth = chars.length * glyphW + (chars.length - 1) * spacing;
+            const startOffsetX = snapTo5(-totalWidth / 2);
+
+            const allPrimitives = [];
+            const allSegs = [];
+
+            chars.forEach((ch, idx) => {
+                if (ch === ' ') return;
+                const charOffsetX = startOffsetX + idx * (glyphW + spacing);
+                const glyph = getGlyphGeometry(ch);
+
+                for (const p of glyph.primitives) {
+                    if (p.type === 'line') {
+                        allPrimitives.push({
+                            type: 'line',
+                            x1: snapTo5(charOffsetX + p.x1),
+                            y1: snapTo5(p.y1),
+                            x2: snapTo5(charOffsetX + p.x2),
+                            y2: snapTo5(p.y2)
+                        });
+                    } else if (p.type === 'arc') {
+                        allPrimitives.push({
+                            type: 'arc',
+                            cx: snapTo5(charOffsetX + p.cx),
+                            cy: snapTo5(p.cy),
+                            r: p.r,
+                            screenStartAngle: p.screenStartAngle,
+                            screenEndAngle: p.screenEndAngle,
+                            counterclockwise: p.counterclockwise
+                        });
+                    }
+                }
+
+                for (const s of glyph.segs) {
+                    allSegs.push({
+                        x1: charOffsetX + s.x1,
+                        y1: s.y1,
+                        x2: charOffsetX + s.x2,
+                        y2: s.y2
+                    });
+                }
+            });
+
+            return { label: textToRender, primitives: allPrimitives, segments: allSegs };
+        }
+
+        // --- 18 GEOMETRISKE FORMER (ALLE START-/SLUTTPUNKTER PÅ EKSAKTE 5-STREKER, GLATTE BUER) ---
+        function buildShapeGeometry(shapeId) {
+            const primitives = [];
+            const segs = [];
+
+            const line = (x1, y1, x2, y2) => {
+                const sx1 = snapTo5(x1), sy1 = snapTo5(y1), sx2 = snapTo5(x2), sy2 = snapTo5(y2);
+                primitives.push({ type: 'line', x1: sx1, y1: sy1, x2: sx2, y2: sy2 });
+                segs.push({ x1: sx1, y1: sy1, x2: sx2, y2: sy2 });
+            };
+
+            const arc = (sx, sy, angleDeg, r, ext, dir) => {
+                const res = buildArcData(snapTo5(sx), snapTo5(sy), angleDeg, r, ext, dir);
+                primitives.push(...res.primitives);
+                segs.push(...res.segs);
+                return res;
+            };
+
+            if (shapeId === 'shape_square') {
+                line(0, 0, 0, 120);
+                line(0, 120, 120, 120);
+                line(120, 120, 120, 0);
+                line(120, 0, 0, 0);
+            } else if (shapeId === 'shape_rectangle') {
+                line(0, 0, 0, 90);
+                line(0, 90, 160, 90);
+                line(160, 90, 160, 0);
+                line(160, 0, 0, 0);
+            } else if (shapeId === 'shape_triangle') {
+                line(0, 0, 70, 120);
+                line(70, 120, 140, 0);
+                line(140, 0, 0, 0);
+            } else if (shapeId === 'shape_right_triangle') {
+                line(0, 0, 0, 120);
+                line(0, 120, 90, 0);
+                line(90, 0, 0, 0);
+            } else if (shapeId === 'shape_isosceles_triangle') {
+                line(0, 0, 50, 120);
+                line(50, 120, 100, 0);
+                line(100, 0, 0, 0);
+            } else if (shapeId === 'shape_rhombus') {
+                line(0, 0, -60, 80);
+                line(-60, 80, 0, 160);
+                line(0, 160, 60, 80);
+                line(60, 80, 0, 0);
+            } else if (shapeId === 'shape_parallelogram') {
+                line(0, 0, 40, 90);
+                line(40, 90, 160, 90);
+                line(160, 90, 120, 0);
+                line(120, 0, 0, 0);
+            } else if (shapeId === 'shape_trapezoid') {
+                line(0, 0, 35, 80);
+                line(35, 80, 125, 80);
+                line(125, 80, 160, 0);
+                line(160, 0, 0, 0);
+            } else if (shapeId === 'shape_pentagon') {
+                const pts = [[0, 100], [95, 30], [60, -80], [-60, -80], [-95, 30]];
+                for (let i = 0; i < pts.length; i++) {
+                    const next = pts[(i + 1) % pts.length];
+                    line(pts[i][0], pts[i][1], next[0], next[1]);
+                }
+            } else if (shapeId === 'shape_hexagon') {
+                const pts = [[0, 80], [70, 40], [70, -40], [0, -80], [-70, -40], [-70, 40]];
+                for (let i = 0; i < pts.length; i++) {
+                    const next = pts[(i + 1) % pts.length];
+                    line(pts[i][0], pts[i][1], next[0], next[1]);
+                }
+            } else if (shapeId === 'shape_octagon') {
+                const pts = [[-30, 75], [30, 75], [75, 30], [75, -30], [30, -75], [-30, -75], [-75, -30], [-75, 30]];
+                for (let i = 0; i < pts.length; i++) {
+                    const next = pts[(i + 1) % pts.length];
+                    line(pts[i][0], pts[i][1], next[0], next[1]);
+                }
+            } else if (shapeId === 'shape_circle') {
+                arc(0, 0, 90, 70, 360, 'right');
+            } else if (shapeId === 'shape_semicircle') {
+                arc(0, 0, 90, 80, 180, 'right');
+            } else if (shapeId === 'shape_heart') {
+                // Symmetrisk stående hjerte på 5-streker:
+                // Bunnspiss (0, -70), rette sider til (-50, -20) og (50, -20), og to glatte 180° halvsirkelbuer
+                // med senter (-25, 5) og (25, 5) og radius 25 * Math.SQRT2 som møtes eksakt i (0, 30).
+                line(0, -70, -50, -20);
+                const rLobe = 25 * Math.SQRT2;
+                arc(-50, -20, 135, rLobe, 180, 'right');
+                arc(0, 30, 45, rLobe, 180, 'right');
+                line(50, -20, 0, -70);
+            } else if (shapeId === 'shape_star5') {
+                const tips = [[0, 100], [60, -80], [-95, 30], [95, 30], [-60, -80]];
+                for (let i = 0; i < tips.length; i++) {
+                    const next = tips[(i + 1) % tips.length];
+                    line(tips[i][0], tips[i][1], next[0], next[1]);
+                }
+            } else if (shapeId === 'shape_star8') {
+                line(-65, 65, 65, 65);
+                line(65, 65, 65, -65);
+                line(65, -65, -65, -65);
+                line(-65, -65, -65, 65);
+                line(0, 90, 90, 0);
+                line(90, 0, 0, -90);
+                line(0, -90, -90, 0);
+                line(-90, 0, 0, 90);
+            } else if (shapeId === 'shape_house') {
+                line(0, 0, 0, 100);
+                line(0, 100, 100, 100);
+                line(100, 100, 100, 0);
+                line(100, 0, 0, 0);
+                line(0, 100, 50, 165);
+                line(50, 165, 100, 100);
+            } else if (shapeId === 'shape_clover') {
+                for (let i = 0; i < 4; i++) {
+                    arc(0, 0, i * 90, 50, 360, 'right');
+                }
+            }
+
+            return { primitives, segments: segs };
+        }
+
+        // --- 6 LABYRINTER MED STIGENDE VANSKELIGHETSGRAD (ALLE VEGGER PÅ EKSAKTE 5-STREKER) ---
+        function buildMazeDefinition(mazeId) {
+            const maze = {
+                startPos: { x: 0, y: 0 },
+                startDir: 90,
+                primitives: [],
+                walls: [],
+                goal: { x: 0, y: 0, r: 20 }
+            };
+            const wall = (x1, y1, x2, y2) => {
+                const sx1 = snapTo5(x1), sy1 = snapTo5(y1), sx2 = snapTo5(x2), sy2 = snapTo5(y2);
+                maze.primitives.push({ type: 'line', x1: sx1, y1: sy1, x2: sx2, y2: sy2 });
+                maze.walls.push({ x1: sx1, y1: sy1, x2: sx2, y2: sy2 });
+            };
+            const wallArc = (sx, sy, angleDeg, r, ext, dir) => {
+                const res = buildArcData(snapTo5(sx), snapTo5(sy), angleDeg, r, ext, dir);
+                maze.primitives.push(...res.primitives);
+                maze.walls.push(...res.segs);
+            };
+
+            if (mazeId === 'maze_1') {
+                // 1. Enkel L-sving: Start (0,0) pekende 90° -> opp til (0,140) -> høyre til (150,140)
+                maze.goal = { x: 150, y: 140, r: 20 };
+                wall(-30, -30, -30, 170);
+                wall(-30, 170, 180, 170);
+                wall(30, -30, 30, 110);
+                wall(30, 110, 180, 110);
+                wall(-30, -30, 30, -30);
+            } else if (mazeId === 'maze_2') {
+                // 2. Trappetrinn (løkkeutfordring): 3 trinn (opp 70, høyre 70) til (210, 210)
+                maze.goal = { x: 210, y: 210, r: 20 };
+                const hw = 25;
+                wall(-hw, -hw, -hw, 70 + hw);
+                wall(-hw, 70 + hw, 70 - hw, 70 + hw);
+                wall(70 - hw, 70 + hw, 70 - hw, 140 + hw);
+                wall(70 - hw, 140 + hw, 140 - hw, 140 + hw);
+                wall(140 - hw, 140 + hw, 140 - hw, 210 + hw);
+                wall(140 - hw, 210 + hw, 235, 210 + hw);
+
+                wall(hw, -hw, hw, 70 - hw);
+                wall(hw, 70 - hw, 70 + hw, 70 - hw);
+                wall(70 + hw, 70 - hw, 70 + hw, 140 - hw);
+                wall(70 + hw, 140 - hw, 140 + hw, 140 - hw);
+                wall(140 + hw, 140 - hw, 140 + hw, 210 - hw);
+                wall(140 + hw, 210 - hw, 235, 210 - hw);
+                wall(-hw, -hw, hw, -hw);
+            } else if (mazeId === 'maze_3') {
+                // 3. Sikk-sakk-korridor til (180, 140)
+                maze.goal = { x: 180, y: 140, r: 20 };
+                const hw = 25;
+                wall(-hw, -hw, -hw, 120 + hw);
+                wall(-hw, 120 + hw, 90 + hw, 120 + hw);
+                wall(90 + hw, 120 + hw, 90 + hw, 20 + hw);
+                wall(90 + hw, 20 + hw, 180 - hw, 20 + hw);
+                wall(180 - hw, 20 + hw, 180 - hw, 165);
+
+                wall(hw, -hw, hw, 120 - hw);
+                wall(hw, 120 - hw, 90 - hw, 120 - hw);
+                wall(90 - hw, 120 - hw, 90 - hw, 20 - hw);
+                wall(90 - hw, 20 - hw, 180 + hw, 20 - hw);
+                wall(180 + hw, 20 - hw, 180 + hw, 165);
+                wall(-hw, -hw, hw, -hw);
+            } else if (mazeId === 'maze_4') {
+                // 4. Spiralen til (70, 110)
+                maze.goal = { x: 70, y: 110, r: 20 };
+                const hw = 25;
+                wall(-hw, -hw, -hw, 180 + hw);
+                wall(-hw, 180 + hw, 180 + hw, 180 + hw);
+                wall(180 + hw, 180 + hw, 180 + hw, 40 - hw);
+                wall(180 + hw, 40 - hw, 70 - hw, 40 - hw);
+                wall(70 - hw, 40 - hw, 70 - hw, 130);
+
+                wall(hw, -hw, hw, 180 - hw);
+                wall(hw, 180 - hw, 180 - hw, 180 - hw);
+                wall(180 - hw, 180 - hw, 180 - hw, 40 + hw);
+                wall(180 - hw, 40 + hw, 70 + hw, 40 + hw);
+                wall(70 + hw, 40 + hw, 70 + hw, 130);
+                wall(-hw, -hw, hw, -hw);
+            } else if (mazeId === 'maze_5') {
+                // 5. U-sving og smale ganger til (160, 180)
+                maze.goal = { x: 160, y: 180, r: 20 };
+                const hw = 20;
+                wall(-hw, -hw, -hw, 160 + hw);
+                wall(-hw, 160 + hw, 80 + hw, 160 + hw);
+                wall(80 + hw, 160 + hw, 80 + hw, 20 + hw);
+                wall(80 + hw, 20 + hw, 160 - hw, 20 + hw);
+                wall(160 - hw, 20 + hw, 160 - hw, 200);
+
+                wall(hw, -hw, hw, 160 - hw);
+                wall(hw, 160 - hw, 80 - hw, 160 - hw);
+                wall(80 - hw, 160 - hw, 80 - hw, 20 - hw);
+                wall(80 - hw, 20 - hw, 160 + hw, 20 - hw);
+                wall(160 + hw, 20 - hw, 160 + hw, 200);
+                wall(-hw, -hw, hw, -hw);
+            } else if (mazeId === 'maze_6') {
+                // 6. Slalåm- og bueløype: To sammenhengende glatte 180° sirkelbuer (R = 80) til (320, 0)
+                maze.goal = { x: 320, y: 0, r: 20 };
+                const hw = 25;
+
+                wallArc(hw, 0, 90, 80 - hw, 180, 'right');
+                wallArc(-hw, 0, 90, 80 + hw, 180, 'right');
+
+                wallArc(160 + hw, 0, 270, 80 - hw, 180, 'left');
+                wallArc(160 - hw, 0, 270, 80 + hw, 180, 'left');
+
+                // Startlomme bak pila. Originalen hadde veggen (-hw, 0)–(hw, 0), som går
+                // gjennom startpunktet, så pila traff vegg i første steg.
+                wall(-hw, 0, -hw, -hw);
+                wall(-hw, -hw, hw, -hw);
+                wall(hw, -hw, hw, 0);
+            }
+
+            return maze;
+        }
+
+        // --- OPPGAVESTYRING OG UI-OPPDATERING ---
+        function selectCategory(category) {
+            if (isRunning) {
+                stopExecution();
+            }
+            activeCategory = category;
+
+            document.getElementById('shape-select').style.display = category === 'shapes' ? 'inline-block' : 'none';
+            document.getElementById('text-task-controls').style.display = category === 'text' ? 'flex' : 'none';
+            document.getElementById('maze-select').style.display = category === 'mazes' ? 'inline-block' : 'none';
+
+            applyCurrentTaskSelection();
+        }
+
+        function onLetterPresetChange(val) {
+            document.getElementById('custom-text-input').value = val;
+            applyCurrentTaskSelection();
+        }
+
+        function onCustomTextInput() {
+            applyCurrentTaskSelection();
+        }
+
+        function buildCurrentTaskData() {
+            if (activeCategory === 'none') return null;
+
+            const base = {
+                category: 'trace',
+                startPos: { x: 0, y: 0 },
+                startDir: 90,
+                primitives: [],
+                segments: [],
+                samplePoints: [],
+                walls: [],
+                goal: null,
+                collisionPoint: null,
+                mazeCompleted: false,
+                coveragePct: 0,
+                userDrawnLength: 0,
+                targetTotalLength: 0
+            };
+
+            if (activeCategory === 'shapes') {
+                const shapeId = document.getElementById('shape-select').value;
+                const geom = buildShapeGeometry(shapeId);
+                base.primitives = geom.primitives;
+                base.segments = geom.segments;
+            } else if (activeCategory === 'text') {
+                const rawText = document.getElementById('custom-text-input').value;
+                const textRes = buildTextGeometry(rawText);
+                base.primitives = textRes.primitives;
+                base.segments = textRes.segments;
+            } else if (activeCategory === 'mazes') {
+                const mazeId = document.getElementById('maze-select').value;
+                const mazeDef = buildMazeDefinition(mazeId);
+                base.category = 'maze';
+                base.startPos = { ...mazeDef.startPos };
+                base.startDir = mazeDef.startDir;
+                base.primitives = mazeDef.primitives;
+                base.walls = mazeDef.walls;
+                base.goal = mazeDef.goal;
+            }
+
+            if (base.category === 'trace') {
+                base.samplePoints = samplePointsFromSegments(base.segments, 2);
+                let totalLen = 0;
+                for (const s of base.segments) {
+                    totalLen += Math.hypot(s.x2 - s.x1, s.y2 - s.y1);
+                }
+                base.targetTotalLength = totalLen;
+            }
+
+            return base;
+        }
+
+        function applyCurrentTaskSelection() {
+            if (isRunning) {
+                stopExecution();
+            }
+
+            activeTaskData = buildCurrentTaskData();
+            updatePenLockUI();
+
+            segments = [];
+            state = {
+                x: activeTaskData ? activeTaskData.startPos.x : 0,
+                y: activeTaskData ? activeTaskData.startPos.y : 0,
+                angle: activeTaskData ? activeTaskData.startDir : 90,
+                color: TASK_PEN_COLOR,
+                thickness: TASK_STROKE_WIDTH,
+                isPenDown: true
+            };
+
+            hideBanner();
+            renderProgram();
+            updateScoreBadge();
+            fitToView();
+        }
+
+        function isPenLocked() {
+            return activeCategory !== 'none';
+        }
+
+        // Hvilke kodeklosser er låst i gjeldende oppgave? Penn-klossene i alle oppgaver,
+        // og Startposisjon i labyrintene (ellers kan pila hoppe over veggene eller rett i mål).
+        function isTypeLocked(type) {
+            if (activeCategory === 'none') return false;
+            if (type === 'color' || type === 'thickness') return true;
+            return type === 'start_pos' && activeCategory === 'mazes';
+        }
+
+        function updateStartPosLockUI() {
+            const btn = document.getElementById('tool-start-pos');
+            const locked = isTypeLocked('start_pos');
+            btn.classList.toggle('locked', locked);
+            btn.setAttribute('draggable', locked ? 'false' : 'true');
+            document.getElementById('tool-start-pos-label').textContent = locked ? '🔒 Startposisjon (Låst)' : '📍 Startposisjon (X, Y)';
+            document.getElementById('tool-start-pos-hint').textContent = locked ? 'Låst' : '+';
+            document.querySelectorAll('.tool-btn').forEach(b => {
+                b.setAttribute('aria-disabled', isTypeLocked(b.getAttribute('data-type')) ? 'true' : 'false');
+            });
+        }
+
+        function updatePenLockUI() {
+            updateStartPosLockUI();
+            const locked = isPenLocked();
+            const colorBtn = document.getElementById('tool-color');
+            const thickBtn = document.getElementById('tool-thickness');
+
+            if (locked) {
+                colorBtn.classList.add('locked');
+                colorBtn.setAttribute('draggable', 'false');
+                document.getElementById('tool-color-label').textContent = '🔒 Bytt farge (Låst)';
+                document.getElementById('tool-color-hint').textContent = 'Låst';
+
+                thickBtn.classList.add('locked');
+                thickBtn.setAttribute('draggable', 'false');
+                document.getElementById('tool-thickness-label').textContent = '🔒 Pennetykkelse (Låst)';
+                document.getElementById('tool-thickness-hint').textContent = 'Låst';
+            } else {
+                colorBtn.classList.remove('locked');
+                colorBtn.setAttribute('draggable', 'true');
+                document.getElementById('tool-color-label').textContent = '🎨 Bytt farge';
+                document.getElementById('tool-color-hint').textContent = '+';
+
+                thickBtn.classList.remove('locked');
+                thickBtn.setAttribute('draggable', 'true');
+                document.getElementById('tool-thickness-label').textContent = '➖ Pennetykkelse (px)';
+                document.getElementById('tool-thickness-hint').textContent = '+';
+            }
+        }
+
+        // --- SCOREBEREGNING OG KOLLISJONSDETEKSJON ---
+        function distPointToSegment(px, py, x1, y1, x2, y2) {
+            const dx = x2 - x1;
+            const dy = y2 - y1;
+            const lenSq = dx * dx + dy * dy;
+            if (lenSq === 0) return Math.hypot(px - x1, py - y1);
+            let t = ((px - x1) * dx + (py - y1) * dy) / lenSq;
+            t = Math.max(0, Math.min(1, t));
+            const projX = x1 + t * dx;
+            const projY = y1 + t * dy;
+            return Math.hypot(px - projX, py - projY);
+        }
+
+        function segmentsMinDistance(ax1, ay1, ax2, ay2, bx1, by1, bx2, by2) {
+            function ccw(p1x, p1y, p2x, p2y, p3x, p3y) {
+                return (p3y - p1y) * (p2x - p1x) > (p2y - p1y) * (p3x - p1x);
+            }
+            const intersect =
+                ccw(ax1, ay1, bx1, by1, bx2, by2) !== ccw(ax2, ay2, bx1, by1, bx2, by2) &&
+                ccw(ax1, ay1, ax2, ay2, bx1, by1) !== ccw(ax1, ay1, ax2, ay2, bx2, by2);
+            if (intersect) return 0;
+
+            return Math.min(
+                distPointToSegment(ax1, ay1, bx1, by1, bx2, by2),
+                distPointToSegment(ax2, ay2, bx1, by1, bx2, by2),
+                distPointToSegment(bx1, by1, ax1, ay1, ax2, ay2),
+                distPointToSegment(bx2, by2, ax1, ay1, ax2, ay2)
+            );
+        }
+
+        function evaluateTraceSegment(seg) {
+            if (!activeTaskData || activeTaskData.category !== 'trace') return;
+
+            const segLen = Math.hypot(seg.x2 - seg.x1, seg.y2 - seg.y1);
+            activeTaskData.userDrawnLength += segLen;
+
+            let coveredCount = 0;
+            const pts = activeTaskData.samplePoints;
+            for (let i = 0; i < pts.length; i++) {
+                const pt = pts[i];
+                if (!pt.covered) {
+                    const d = distPointToSegment(pt.x, pt.y, seg.x1, seg.y1, seg.x2, seg.y2);
+                    if (d <= COVERAGE_TOLERANCE) {
+                        pt.covered = true;
+                    }
+                }
+                if (pt.covered) coveredCount++;
+            }
+
+            const rawCoverage = pts.length > 0 ? (coveredCount / pts.length) : 0;
+
+            const allowedLength = activeTaskData.targetTotalLength * 1.25;
+            let penaltyFactor = 1.0;
+            if (activeTaskData.userDrawnLength > allowedLength && activeTaskData.userDrawnLength > 0) {
+                penaltyFactor = Math.max(0.2, allowedLength / activeTaskData.userDrawnLength);
+            }
+
+            activeTaskData.coveragePct = Math.min(100, Math.round(rawCoverage * penaltyFactor * 100));
+            updateScoreBadge();
+        }
+
+        function checkMazeStep(x1, y1, x2, y2) {
+            if (!activeTaskData || activeTaskData.category !== 'maze') return false;
+
+            const wallClearance = 3.5;
+            for (const w of activeTaskData.walls) {
+                const d = segmentsMinDistance(x1, y1, x2, y2, w.x1, w.y1, w.x2, w.y2);
+                if (d <= wallClearance) {
+                    activeTaskData.collisionPoint = { x: x2, y: y2 };
+                    updateScoreBadge();
+                    return true;
+                }
+            }
+
+            const g = activeTaskData.goal;
+            if (g) {
+                const distToGoal = distPointToSegment(g.x, g.y, x1, y1, x2, y2);
+                if (distToGoal <= g.r) {
+                    activeTaskData.mazeCompleted = true;
+                    updateScoreBadge();
+                }
+            }
+            return false;
+        }
+
+        function updateScoreBadge() {
+            const badge = document.getElementById('score-badge');
+            badge.className = 'score-badge';
+
+            if (!activeTaskData) {
+                badge.textContent = 'Fri tegning';
+                return;
+            }
+
+            if (activeTaskData.category === 'trace') {
+                const pct = activeTaskData.coveragePct;
+                badge.textContent = `Dekning: ${pct}%`;
+                if (pct >= 95) {
+                    badge.classList.add('success');
+                } else {
+                    badge.classList.add('active');
+                }
+            } else if (activeTaskData.category === 'maze') {
+                if (activeTaskData.collisionPoint) {
+                    badge.textContent = 'Status: Traff vegg! 💥';
+                    badge.classList.add('fail');
+                } else if (activeTaskData.mazeCompleted) {
+                    badge.textContent = 'Status: Mål nådd! 🎉';
+                    badge.classList.add('success');
+                } else {
+                    badge.textContent = 'Status: På vei';
+                    badge.classList.add('active');
+                }
+            }
+        }
+
+        // --- KOMMANDODEFINISJONER ---
+        const cmdDefs = {
+            'start_pos': {
+                title: '📍 Startposisjon (X, Y)',
+                color: 'var(--c-setup)',
+                html: (idx, cmd, locked) => locked
+                    ? `<span class="locked-badge">🔒 Låst i labyrinten: pila starter ved START</span>`
+                    : `
+                    <div class="input-group">X: <input type="number" step="5" aria-label="X-koordinat" value="${cmd.valX}" onchange="this.value = updateCmd(${idx}, 'valX', this.value)"></div>
+                    <div class="input-group">Y: <input type="number" step="5" aria-label="Y-koordinat" value="${cmd.valY}" onchange="this.value = updateCmd(${idx}, 'valY', this.value)"></div>`
+            },
+            'start_dir': {
+                title: '🧭 Startretning (90°=opp, 0°=høyre)',
+                color: 'var(--c-setup)',
+                html: (idx, cmd) => `
+                    <div class="input-group"><input type="number" step="15" aria-label="Antall grader" value="${cmd.val}" onchange="this.value = updateCmd(${idx}, 'val', this.value)"> grader</div>`
+            },
+            'forward': {
+                title: '↑ Gå frem',
+                color: 'var(--c-move)',
+                html: (idx, cmd) => `
+                    <div class="input-group"><input type="number" step="5" aria-label="Antall steg" value="${cmd.val}" onchange="this.value = updateCmd(${idx}, 'val', this.value)"> steg</div>`
+            },
+            'right': {
+                title: '↻ Sving høyre',
+                color: 'var(--c-turn)',
+                html: (idx, cmd) => `
+                    <div class="input-group"><input type="number" step="15" aria-label="Antall grader" value="${cmd.val}" onchange="this.value = updateCmd(${idx}, 'val', this.value)"> grader</div>`
+            },
+            'left': {
+                title: '↺ Sving venstre',
+                color: 'var(--c-turn)',
+                html: (idx, cmd) => `
+                    <div class="input-group"><input type="number" step="15" aria-label="Antall grader" value="${cmd.val}" onchange="this.value = updateCmd(${idx}, 'val', this.value)"> grader</div>`
+            },
+            'arc': {
+                title: '◯ Tegn bue / sirkel',
+                color: '#1d4ed8',
+                html: (idx, cmd) => `
+                    <div class="input-group">Radius: <input type="number" min="0" step="5" aria-label="Radius" value="${cmd.r}" onchange="this.value = updateCmd(${idx}, 'r', this.value)"></div>
+                    <div class="input-group">Grader: <input type="number" step="15" aria-label="Antall grader i buen" value="${cmd.ext}" onchange="this.value = updateCmd(${idx}, 'ext', this.value)"></div>
+                    <div class="input-group">Retning:
+                        <select aria-label="Retning" onchange="this.value = updateCmd(${idx}, 'dir', this.value)">
+                            <option value="left" ${cmd.dir === 'left' ? 'selected' : ''}>Venstre</option>
+                            <option value="right" ${cmd.dir === 'right' ? 'selected' : ''}>Høyre</option>
+                        </select>
+                    </div>`
+            },
+            'pen_down': {
+                title: '⇩ Penn ned',
+                color: 'var(--c-pen)',
+                html: () => `<span style="color: var(--text-muted); font-size: 0.78rem;">Tegner spor når pila beveger seg</span>`
+            },
+            'pen_up': {
+                title: '⇧ Penn opp',
+                color: '#7A6860',
+                html: () => `<span style="color: var(--text-muted); font-size: 0.78rem;">Flytter pila uten å tegne</span>`
+            },
+            'color': {
+                title: '🎨 Bytt farge',
+                color: 'var(--c-pen)',
+                html: (idx, cmd, locked) => locked
+                    ? `<span class="locked-badge">🔒 Standard i oppgave</span>`
+                    : `<div class="input-group">Farge: <input type="color" aria-label="Pennefarge" value="${cmd.color}" onchange="this.value = updateCmd(${idx}, 'color', this.value)"></div>`
+            },
+            'thickness': {
+                title: '➖ Pennetykkelse',
+                color: 'var(--c-pen)',
+                html: (idx, cmd, locked) => locked
+                    ? `<span class="locked-badge">🔒 Standard i oppgave (${TASK_STROKE_WIDTH} px)</span>`
+                    : `<div class="input-group"><input type="number" min="1" max="40" aria-label="Pennetykkelse i piksler" value="${cmd.val}" onchange="this.value = updateCmd(${idx}, 'val', this.value)"> px</div>`
+            },
+            'loop_start': {
+                title: '↬ Gjenta',
+                color: 'var(--c-loop)',
+                html: (idx, cmd) => `
+                    <div class="input-group"><input type="number" min="1" max="5000" aria-label="Antall ganger" value="${cmd.val}" onchange="this.value = updateCmd(${idx}, 'val', this.value)"> ganger</div>`
+            },
+            'loop_end': {
+                title: '↵ Avslutt løkke',
+                color: '#047857',
+                html: () => ``
+            }
+        };
+
+        function createCmdObj(type) {
+            const obj = {
+                id: 'cmd_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
+                type: type
+            };
+            if (type === 'start_pos') { obj.valX = 0; obj.valY = 0; }
+            else if (type === 'start_dir') { obj.val = 90; }
+            else if (type === 'forward') { obj.val = 50; }
+            else if (type === 'right' || type === 'left') { obj.val = 90; }
+            else if (type === 'arc') { obj.r = 40; obj.ext = 360; obj.dir = 'left'; }
+            else if (type === 'color') { obj.color = TASK_PEN_COLOR; }
+            else if (type === 'thickness') { obj.val = 6; }
+            else if (type === 'loop_start') { obj.val = 4; }
+            return obj;
+        }
+
+        function handleToolClick(type) {
+            if (isTypeLocked(type)) {
+                showBanner(type === 'start_pos'
+                    ? 'Startposisjon er låst i labyrintene. Pila må gå hele veien fra START selv.'
+                    : 'Pennefarge og pennetykkelse er låst til standard i oppgavemodus.', 'warning');
+                return;
+            }
+            hideBanner();
+            program.push(createCmdObj(type));
+            renderProgram();
+            listEl.scrollTop = listEl.scrollHeight;
+        }
+
+        // --- DRA-OG-SLIPP (MED BESKYTTELSE AV INPUT-FELT) ---
+        let dragSrcData = null;
+
+        document.querySelectorAll('.tool-btn').forEach(btn => {
+            btn.addEventListener('dragstart', e => {
+                const type = btn.getAttribute('data-type');
+                if (isTypeLocked(type)) {
+                    e.preventDefault();
+                    return;
+                }
+                e.dataTransfer.effectAllowed = 'copy';
+                dragSrcData = { source: 'menu', type };
+                e.dataTransfer.setData('text/plain', 'menu');
+            });
+            btn.addEventListener('dragend', () => {
+                removePlaceholder();
+                dragSrcData = null;
+            });
+        });
+
+        // Tastatur: Enter eller mellomrom på en verktøyflis legger den nederst i programmet
+        document.querySelectorAll('.tool-btn').forEach(btn => {
+            btn.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleToolClick(btn.getAttribute('data-type'));
+                }
+            });
+        });
+
+        function handleListDragStart(e, index) {
+            if (e.target.closest('input, select, button')) {
+                e.preventDefault();
+                return;
+            }
+            e.dataTransfer.effectAllowed = 'move';
+            dragSrcData = { source: 'list', index };
+            e.dataTransfer.setData('text/plain', 'list');
+            setTimeout(() => {
+                if (e.target && e.target.classList) e.target.classList.add('dragging');
+            }, 0);
+        }
+
+        function handleListDragEnd(e) {
+            if (e.target && e.target.classList) e.target.classList.remove('dragging');
+            removePlaceholder();
+            dragSrcData = null;
+        }
+
+        listEl.addEventListener('dragover', e => {
+            if (!dragSrcData) return;
+            e.preventDefault();
+            e.dataTransfer.dropEffect = dragSrcData.source === 'menu' ? 'copy' : 'move';
+
+            const afterElement = getDragAfterElement(listEl, e.clientY);
+            const placeholder = getOrCreatePlaceholder();
+
+            if (afterElement == null) {
+                listEl.appendChild(placeholder);
+            } else {
+                listEl.insertBefore(placeholder, afterElement);
+            }
+        });
+
+        listEl.addEventListener('dragleave', e => {
+            if (e.relatedTarget === null || !listEl.contains(e.relatedTarget)) {
+                removePlaceholder();
+            }
+        });
+
+        listEl.addEventListener('drop', e => {
+            e.preventDefault();
+            const placeholder = document.getElementById('drop-placeholder');
+            if (!placeholder || !dragSrcData) {
+                removePlaceholder();
+                return;
+            }
+
+            const relevantChildren = Array.from(listEl.children).filter(
+                el => el.classList.contains('cmd-item') || el.id === 'drop-placeholder'
+            );
+            let dropIndex = relevantChildren.indexOf(placeholder);
+            if (dropIndex < 0) dropIndex = program.length;
+
+            removePlaceholder();
+            document.querySelectorAll('.dragging').forEach(el => el.classList.remove('dragging'));
+
+            if (dragSrcData.source === 'menu') {
+                program.splice(dropIndex, 0, createCmdObj(dragSrcData.type));
+            } else if (dragSrcData.source === 'list') {
+                const srcIndex = dragSrcData.index;
+                if (srcIndex !== dropIndex) {
+                    const [movedObj] = program.splice(srcIndex, 1);
+                    if (dropIndex > srcIndex) dropIndex--;
+                    program.splice(dropIndex, 0, movedObj);
+                }
+            }
+
+            dragSrcData = null;
+            hideBanner();
+            renderProgram();
+        });
+
+        function getDragAfterElement(containerEl, y) {
+            const draggableElements = [...containerEl.querySelectorAll('.cmd-item:not(.dragging)')];
+            return draggableElements.reduce((closest, child) => {
+                const box = child.getBoundingClientRect();
+                const offset = y - box.top - box.height / 2;
+                if (offset < 0 && offset > closest.offset) {
+                    return { offset, element: child };
+                }
+                return closest;
+            }, { offset: Number.NEGATIVE_INFINITY, element: null }).element;
+        }
+
+        function getOrCreatePlaceholder() {
+            let ph = document.getElementById('drop-placeholder');
+            if (!ph) {
+                ph = document.createElement('li');
+                ph.id = 'drop-placeholder';
+                ph.className = 'drop-placeholder';
+            }
+            return ph;
+        }
+
+        function removePlaceholder() {
+            const ph = document.getElementById('drop-placeholder');
+            if (ph) ph.remove();
+        }
+
+        // --- OPPDATERING AV FLISER OG INNRYKK ---
+        function clampNum(v, lo, hi) {
+            return Math.min(hi, Math.max(lo, v));
+        }
+
+        // Lagrer verdien og returnerer den slik den faktisk brukes, så feltet viser
+        // det samme som pila gjør (f.eks. «0 ganger» blir 1, tomt felt blir 0).
+        function updateCmd(index, key, value) {
+            if (!program[index]) return value;
+            const cmd = program[index];
+            let v;
+            if (key === 'color' || key === 'dir') {
+                v = value;
+            } else if (cmd.type === 'loop_start') {
+                v = clampNum(Math.floor(sanitizeNumber(value, 1)), 1, LIMITS.loop);
+            } else if (cmd.type === 'thickness') {
+                v = clampNum(sanitizeNumber(value, 1), LIMITS.thickMin, LIMITS.thickMax);
+            } else if (cmd.type === 'start_pos') {
+                v = clampNum(sanitizeNumber(value, 0), -LIMITS.pos, LIMITS.pos);
+            } else if (cmd.type === 'forward') {
+                v = clampNum(sanitizeNumber(value, 0), -LIMITS.dist, LIMITS.dist);
+            } else if (cmd.type === 'arc' && key === 'r') {
+                v = clampNum(Math.abs(sanitizeNumber(value, 40)), 0, LIMITS.radius);
+            } else {
+                // Svinger, startretning og antall grader i en bue
+                v = clampNum(sanitizeNumber(value, 0), -LIMITS.turn, LIMITS.turn);
+            }
+            cmd[key] = v;
+            return v;
+        }
+
+        function deleteCmd(index) {
+            program.splice(index, 1);
+            hideBanner();
+            renderProgram();
+        }
+
+        // Flytt en flis opp eller ned uten å dra: virker med tastatur og på berøringsskjerm,
+        // der dra-og-slipp ofte ikke virker.
+        function moveCmd(index, delta) {
+            const target = index + delta;
+            if (target < 0 || target >= program.length) return;
+            const [moved] = program.splice(index, 1);
+            program.splice(target, 0, moved);
+            hideBanner();
+            renderProgram();
+            const item = listEl.querySelectorAll('.cmd-item')[target];
+            if (!item) return;
+            const same = item.querySelector('.move-btn[data-move="' + delta + '"]');
+            const focusBtn = (same && !same.disabled) ? same : item.querySelector('.move-btn:not(:disabled)');
+            if (focusBtn) focusBtn.focus();
+        }
+
+        function askClearProgram() {
+            if (program.length === 0) return;
+            document.getElementById('confirm-overlay').classList.add('active');
+        }
+        function closeConfirm() {
+            document.getElementById('confirm-overlay').classList.remove('active');
+        }
+        function confirmClearProgram() {
+            program = [];
+            hideBanner();
+            renderProgram();
+            closeConfirm();
+        }
+
+        function renderProgram() {
+            listEl.innerHTML = '';
+            const locked = isPenLocked();
+
+            if (program.length === 0) {
+                const hint = document.createElement('div');
+                hint.className = 'empty-hint';
+                hint.textContent = 'Programmet er tomt. Dra fliser fra verktøykassen til venstre og slipp dem her!';
+                listEl.appendChild(hint);
+                return;
+            }
+
+            let indentLevel = 0;
+
+            program.forEach((cmd, index) => {
+                let isUnmatchedEnd = false;
+                if (cmd.type === 'loop_end') {
+                    if (indentLevel === 0) {
+                        isUnmatchedEnd = true;
+                    } else {
+                        indentLevel--;
+                    }
+                }
+
+                const isCmdLocked = isTypeLocked(cmd.type);
+                const li = document.createElement('li');
+                li.className = 'cmd-item' + (isUnmatchedEnd ? ' syntax-error' : '') + (isCmdLocked ? ' cmd-locked' : '');
+                li.setAttribute('draggable', 'true');
+                li.addEventListener('dragstart', e => handleListDragStart(e, index));
+                li.addEventListener('dragend', handleListDragEnd);
+
+                const def = cmdDefs[cmd.type];
+                li.style.borderLeft = `6px solid ${def.color}`;
+                li.style.marginLeft = (indentLevel * 20) + 'px';
+
+                const inputsHtml = def.html(index, cmd, isCmdLocked);
+                li.innerHTML = `
+                    <div class="cmd-header">
+                        <span><span class="drag-grip" aria-hidden="true">⋮⋮</span>${def.title}</span>
+                        <span class="cmd-actions">
+                            <button type="button" class="move-btn" data-move="-1" onclick="moveCmd(${index}, -1)" title="Flytt opp" aria-label="Flytt flisen opp"${index === 0 ? ' disabled' : ''}>▲</button>
+                            <button type="button" class="move-btn" data-move="1" onclick="moveCmd(${index}, 1)" title="Flytt ned" aria-label="Flytt flisen ned"${index === program.length - 1 ? ' disabled' : ''}>▼</button>
+                            <button type="button" class="delete-btn" onclick="deleteCmd(${index})" title="Slett flis" aria-label="Slett flisen">✕</button>
+                        </span>
+                    </div>
+                    ${inputsHtml ? `<div class="cmd-inputs">${inputsHtml}</div>` : ''}
+                `;
+
+                // Beskytt input- og select-felt mot dra-og-slipp
+                li.querySelectorAll('input, select').forEach(field => {
+                    field.addEventListener('pointerdown', e => {
+                        e.stopPropagation();
+                        li.setAttribute('draggable', 'false');
+                    });
+                    field.addEventListener('mousedown', e => {
+                        e.stopPropagation();
+                        li.setAttribute('draggable', 'false');
+                    });
+                    field.addEventListener('focus', () => {
+                        li.setAttribute('draggable', 'false');
+                    });
+                    field.addEventListener('blur', () => {
+                        li.setAttribute('draggable', 'true');
+                    });
+                });
+                li.addEventListener('pointerup', () => {
+                    if (document.activeElement && !['INPUT', 'SELECT'].includes(document.activeElement.tagName)) {
+                        li.setAttribute('draggable', 'true');
+                    }
+                });
+
+                listEl.appendChild(li);
+
+                if (cmd.type === 'loop_start') {
+                    indentLevel++;
+                }
+            });
+        }
+
+        // --- KOMPILERING TIL AST OG VALIDERING ---
+        function compileToAST(flatProgram) {
+            const root = [];
+            const stack = [root];
+            let openLoops = 0;
+
+            for (let i = 0; i < flatProgram.length; i++) {
+                const cmd = flatProgram[i];
+                if (cmd.type === 'loop_start') {
+                    const count = Math.min(LIMITS.loop, Math.max(0, Math.floor(sanitizeNumber(cmd.val, 1))));
+                    const loopNode = { type: 'loop', iterations: count, body: [] };
+                    stack[stack.length - 1].push(loopNode);
+                    stack.push(loopNode.body);
+                    openLoops++;
+                } else if (cmd.type === 'loop_end') {
+                    if (openLoops === 0) {
+                        return { error: 'Du har en «Avslutt løkke» uten en «Gjenta»-flis foran.' };
+                    }
+                    stack.pop();
+                    openLoops--;
+                } else {
+                    stack[stack.length - 1].push(cmd);
+                }
+            }
+
+            if (openLoops > 0) {
+                return {
+                    error: `Du mangler ${openLoops === 1 ? 'én «Avslutt løkke»-flis' : openLoops + ' «Avslutt løkke»-fliser'} i programmet.`
+                };
+            }
+
+            return { ast: root };
+        }
+
+        // --- KJØREMOTOR ---
+        let executedStepsCount = 0;
+        let stepLimitReached = false;
+        let mazeWallHit = false;
+        let liveSegment = null;   // strek som er under tegning akkurat nå
+
+        function stopExecution() {
+            currentRunId++;
+            isRunning = false;
+            // En strek som var halvveis tegnet da Stopp ble trykket, blir stående
+            if (liveSegment) {
+                segments.push(liveSegment);
+                evaluateTraceSegment(liveSegment);
+                liveSegment = null;
+            }
+            document.getElementById('run-btn').disabled = false;
+            document.getElementById('stop-btn').disabled = true;
+            drawAll();
+        }
+
+        function resetActiveTaskProgress() {
+            activeTaskData = buildCurrentTaskData();
+            updateScoreBadge();
+        }
+
+        function clearCanvas() {
+            if (isRunning) {
+                stopExecution();
+            }
+            segments = [];
+            resetActiveTaskProgress();
+
+            state = {
+                x: activeTaskData ? activeTaskData.startPos.x : 0,
+                y: activeTaskData ? activeTaskData.startPos.y : 0,
+                angle: activeTaskData ? activeTaskData.startDir : 90,
+                color: TASK_PEN_COLOR,
+                thickness: TASK_STROKE_WIDTH,
+                isPenDown: true
+            };
+            hideBanner();
+            drawAll();
+        }
+
+        function nextFrame() {
+            return new Promise(resolve => requestAnimationFrame(resolve));
+        }
+
+        async function startProgram() {
+            if (isRunning) return;
+            if (program.length === 0) {
+                showBanner('Legg til minst én kommandoflis før du trykker Kjør.', 'warning');
+                return;
+            }
+
+            const compiled = compileToAST(program);
+            if (compiled.error) {
+                showBanner(compiled.error, 'error');
+                return;
+            }
+
+            hideBanner();
+            clearCanvas();
+
+            const runId = ++currentRunId;
+            isRunning = true;
+            executedStepsCount = 0;
+            stepLimitReached = false;
+            mazeWallHit = false;
+
+            document.getElementById('run-btn').disabled = true;
+            document.getElementById('stop-btn').disabled = false;
+
+            try {
+                await executeAST(compiled.ast, runId);
+            } catch (err) {
+                console.error('Feil under kjøring:', err);
+            }
+
+            if (runId === currentRunId) {
+                isRunning = false;
+                document.getElementById('run-btn').disabled = false;
+                document.getElementById('stop-btn').disabled = true;
+
+                if (mazeWallHit) {
+                    showBanner('Traff vegg! Pila berørte labyrintveggen.', 'error');
+                } else if (stepLimitReached) {
+                    showBanner(`Programmet ble stoppet etter ${MAX_TOTAL_STEPS.toLocaleString('nb-NO')} steg for å unngå at nettleseren henger seg.`, 'warning');
+                } else if (activeTaskData) {
+                    if (activeTaskData.category === 'trace') {
+                        if (activeTaskData.coveragePct >= 95) {
+                            showBanner(`Flott jobbet! Du dekket ${activeTaskData.coveragePct} % av figuren! 🎉`, 'success');
+                        } else {
+                            showBanner(`Ferdig kjørt! Du dekket ${activeTaskData.coveragePct} % av oppgavestrekene.`, 'warning');
+                        }
+                    } else if (activeTaskData.category === 'maze') {
+                        if (activeTaskData.mazeCompleted) {
+                            showBanner('Mål nådd! Labyrinten er fullført! 🎉', 'success');
+                        } else {
+                            showBanner('Pila nådde ikke helt frem til den grønne MÅL-sonen.', 'warning');
+                        }
+                    }
+                }
+                drawAll();
+            }
+        }
+
+        async function executeAST(nodes, runId) {
+            for (const node of nodes) {
+                if (!isRunning || runId !== currentRunId || mazeWallHit) return;
+
+                if (node.type === 'loop') {
+                    for (let i = 0; i < node.iterations; i++) {
+                        if (!isRunning || runId !== currentRunId || mazeWallHit) return;
+                        // Hver runde i en løkke teller som et steg, så også en tom løkke
+                        // med et stort antall runder stopper ved grensen.
+                        executedStepsCount++;
+                        if (executedStepsCount > MAX_TOTAL_STEPS) {
+                            stepLimitReached = true;
+                            return;
+                        }
+                        await executeAST(node.body, runId);
+                    }
+                    continue;
+                }
+
+                executedStepsCount++;
+                if (executedStepsCount > MAX_TOTAL_STEPS) {
+                    stepLimitReached = true;
+                    return;
+                }
+
+                if (node.type === 'start_pos') {
+                    if (isTypeLocked('start_pos')) continue;
+                    state.x = sanitizeNumber(node.valX, 0);
+                    state.y = sanitizeNumber(node.valY, 0);
+                    ensureTurtleVisibleIfFollowing();
+                    await delayJump(runId);
+                } else if (node.type === 'start_dir') {
+                    state.angle = normalizeAngle(sanitizeNumber(node.val, 90));
+                    await delayJump(runId);
+                } else if (node.type === 'forward') {
+                    await animateMove(sanitizeNumber(node.val, 0), runId);
+                } else if (node.type === 'right') {
+                    await animateTurn(-sanitizeNumber(node.val, 0), runId);
+                } else if (node.type === 'left') {
+                    await animateTurn(sanitizeNumber(node.val, 0), runId);
+                } else if (node.type === 'arc') {
+                    await animateArc(
+                        sanitizeNumber(node.r, 40),
+                        sanitizeNumber(node.ext, 360),
+                        node.dir === 'right' ? 'right' : 'left',
+                        runId
+                    );
+                } else if (node.type === 'pen_down') {
+                    state.isPenDown = true;
+                } else if (node.type === 'pen_up') {
+                    state.isPenDown = false;
+                } else if (node.type === 'color') {
+                    if (!isPenLocked()) {
+                        state.color = node.color || TASK_PEN_COLOR;
+                    }
+                } else if (node.type === 'thickness') {
+                    if (!isPenLocked()) {
+                        state.thickness = Math.max(1, sanitizeNumber(node.val, TASK_STROKE_WIDTH));
+                    }
+                }
+            }
+        }
+
+        async function delayJump(runId) {
+            const profile = getSpeedProfile();
+            if (!profile.instant) {
+                drawAll();
+                await nextFrame();
+                if (runId !== currentRunId) return;
+            }
+        }
+
+        async function animateTurn(deltaDeg, runId) {
+            if (deltaDeg === 0) return;
+
+            let remaining = Math.abs(deltaDeg);
+            const sign = deltaDeg >= 0 ? 1 : -1;
+
+            while (remaining > 0) {
+                if (!isRunning || runId !== currentRunId) return;
+
+                const profile = getSpeedProfile();
+                if (profile.instant) {
+                    state.angle = normalizeAngle(state.angle + sign * remaining);
+                    break;
+                }
+
+                const step = Math.min(remaining, profile.degPerFrame);
+                state.angle = normalizeAngle(state.angle + sign * step);
+                remaining -= step;
+
+                drawAll();
+                await nextFrame();
+            }
+        }
+
+        // --- BEVEGELSE OG DRIFTFRI SIRKEL-/BUETEGNING ---
+        function recordCompletedSegment(x1, y1, x2, y2) {
+            if (state.isPenDown) {
+                const seg = {
+                    x1,
+                    y1,
+                    x2,
+                    y2,
+                    color: isPenLocked() ? TASK_PEN_COLOR : state.color,
+                    width: isPenLocked() ? TASK_STROKE_WIDTH : state.thickness
+                };
+                segments.push(seg);
+                evaluateTraceSegment(seg);
+            }
+        }
+
+        async function animateMove(distance, runId) {
+            if (distance === 0) return;
+
+            const dir = headingVector(state.angle);
+            const sign = distance >= 0 ? 1 : -1;
+            let remaining = Math.abs(distance);
+
+            let chunkStartX = state.x;
+            let chunkStartY = state.y;
+
+            while (remaining > 0) {
+                if (!isRunning || runId !== currentRunId) return;
+
+                const profile = getSpeedProfile();
+                const frameBudget = profile.instant ? remaining : Math.min(remaining, profile.pxPerFrame);
+
+                const subSteps = Math.max(1, Math.ceil(frameBudget / 4));
+                const subDist = (sign * frameBudget) / subSteps;
+
+                for (let s = 0; s < subSteps; s++) {
+                    const prevX = state.x;
+                    const prevY = state.y;
+                    const nextX = prevX + dir.dx * subDist;
+                    const nextY = prevY + dir.dy * subDist;
+
+                    if (checkMazeStep(prevX, prevY, nextX, nextY)) {
+                        state.x = nextX;
+                        state.y = nextY;
+                        liveSegment = null;
+                        recordCompletedSegment(chunkStartX, chunkStartY, state.x, state.y);
+                        mazeWallHit = true;
+                        drawAll();
+                        return;
+                    }
+
+                    state.x = nextX;
+                    state.y = nextY;
+                }
+
+                remaining -= frameBudget;
+
+                if (!profile.instant && remaining > 0) {
+                    ensureTurtleVisibleIfFollowing();
+                    liveSegment = state.isPenDown ? {
+                        x1: chunkStartX,
+                        y1: chunkStartY,
+                        x2: state.x,
+                        y2: state.y,
+                        color: isPenLocked() ? TASK_PEN_COLOR : state.color,
+                        width: isPenLocked() ? TASK_STROKE_WIDTH : state.thickness
+                    } : null;
+                    drawAll(liveSegment);
+                    await nextFrame();
+                }
+            }
+
+            liveSegment = null;
+            recordCompletedSegment(chunkStartX, chunkStartY, state.x, state.y);
+            ensureTurtleVisibleIfFollowing();
+        }
+
+        // Eksakt bueberegning med kordelengde 2 * R * sin(|dTheta|/2) og halv-vinkelrotasjon
+        async function animateArc(radius, extent, direction, runId) {
+            const R = Math.abs(radius);
+            if (R <= 0 || extent === 0) return;
+
+            const sign = direction === 'left' ? 1 : -1; // Venstre = +vinkel (mot klokken), Høyre = -vinkel (med klokken)
+            const totalAbsExtent = Math.abs(extent);
+            const totalSteps = Math.max(1, Math.ceil(totalAbsExtent / 3));
+            const stepExtentDeg = (extent >= 0 ? 1 : -1) * (totalAbsExtent / totalSteps);
+            const signedStepDeg = sign * stepExtentDeg;
+            const halfStepDeg = signedStepDeg / 2;
+            const chordLength = 2 * R * Math.sin(Math.abs(degToRad(signedStepDeg)) / 2);
+
+            let completedSteps = 0;
+            let stepCredit = 0;
+
+            while (completedSteps < totalSteps) {
+                if (!isRunning || runId !== currentRunId) return;
+
+                const profile = getSpeedProfile();
+                let stepsThisFrame;
+                if (profile.instant) {
+                    stepsThisFrame = totalSteps - completedSteps;
+                } else {
+                    const stepsByLinearSpeed = profile.pxPerFrame / Math.max(0.25, chordLength);
+                    const stepsByAngularSpeed = profile.degPerFrame / Math.max(0.25, Math.abs(signedStepDeg));
+                    stepCredit += Math.min(stepsByLinearSpeed, stepsByAngularSpeed);
+                    stepsThisFrame = Math.floor(stepCredit);
+                    if (stepsThisFrame < 1) {
+                        drawAll();
+                        await nextFrame();
+                        continue;
+                    }
+                    stepCredit -= stepsThisFrame;
+                    stepsThisFrame = Math.min(stepsThisFrame, totalSteps - completedSteps);
+                }
+
+                for (let k = 0; k < stepsThisFrame; k++) {
+                    // 1. Halv vinkelrotasjon før kordesteg
+                    state.angle = normalizeAngle(state.angle + halfStepDeg);
+
+                    // 2. Kordesteg langs tangenten
+                    const dir = headingVector(state.angle);
+                    const prevX = state.x;
+                    const prevY = state.y;
+                    const nextX = prevX + dir.dx * chordLength;
+                    const nextY = prevY + dir.dy * chordLength;
+
+                    // 3. Halv vinkelrotasjon etter kordesteg
+                    state.angle = normalizeAngle(state.angle + halfStepDeg);
+
+                    if (checkMazeStep(prevX, prevY, nextX, nextY)) {
+                        state.x = nextX;
+                        state.y = nextY;
+                        recordCompletedSegment(prevX, prevY, nextX, nextY);
+                        mazeWallHit = true;
+                        drawAll();
+                        return;
+                    }
+
+                    state.x = nextX;
+                    state.y = nextY;
+                    recordCompletedSegment(prevX, prevY, nextX, nextY);
+                    completedSteps++;
+                }
+
+                if (!profile.instant && completedSteps < totalSteps) {
+                    ensureTurtleVisibleIfFollowing();
+                    drawAll();
+                    await nextFrame();
+                }
+            }
+
+            ensureTurtleVisibleIfFollowing();
+        }
+
+        // --- ZOOM (10 % TIL 3000 %), PANORERING OG KAMERAKONTROLLER ---
+        function worldToScreen(wx, wy) {
+            return {
+                x: cssWidth / 2 + view.offsetX + wx * view.scale,
+                y: cssHeight / 2 + view.offsetY - wy * view.scale
+            };
+        }
+
+        function screenToWorld(sx, sy) {
+            return {
+                x: (sx - cssWidth / 2 - view.offsetX) / view.scale,
+                y: -(sy - cssHeight / 2 - view.offsetY) / view.scale
+            };
+        }
+
+        function zoomAtScreenPoint(newScale, sx, sy) {
+            const clampedScale = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, newScale));
+            const worldBefore = screenToWorld(sx, sy);
+
+            view.scale = clampedScale;
+            view.offsetX = sx - cssWidth / 2 - worldBefore.x * view.scale;
+            view.offsetY = sy - cssHeight / 2 + worldBefore.y * view.scale;
+            drawAll();
+        }
+
+        function zoomByFactor(factor) {
+            zoomAtScreenPoint(view.scale * factor, cssWidth / 2, cssHeight / 2);
+        }
+
+        function resetView() {
+            view.scale = DEFAULT_ZOOM;
+            view.offsetX = 0;
+            view.offsetY = 0;
+            drawAll();
+        }
+
+        function fitToView() {
+            let minX = Math.min(0, state.x);
+            let maxX = Math.max(0, state.x);
+            let minY = Math.min(0, state.y);
+            let maxY = Math.max(0, state.y);
+
+            const expandBounds = (x, y) => {
+                if (x < minX) minX = x;
+                if (x > maxX) maxX = x;
+                if (y < minY) minY = y;
+                if (y > maxY) maxY = y;
+            };
+
+            for (const seg of segments) {
+                expandBounds(seg.x1, seg.y1);
+                expandBounds(seg.x2, seg.y2);
+            }
+
+            if (activeTaskData) {
+                for (const s of activeTaskData.segments) {
+                    expandBounds(s.x1, s.y1);
+                    expandBounds(s.x2, s.y2);
+                }
+                for (const w of activeTaskData.walls) {
+                    expandBounds(w.x1, w.y1);
+                    expandBounds(w.x2, w.y2);
+                }
+                if (activeTaskData.goal) {
+                    expandBounds(activeTaskData.goal.x - activeTaskData.goal.r, activeTaskData.goal.y - activeTaskData.goal.r);
+                    expandBounds(activeTaskData.goal.x + activeTaskData.goal.r, activeTaskData.goal.y + activeTaskData.goal.r);
+                }
+            }
+
+            const worldW = Math.max(140, maxX - minX);
+            const worldH = Math.max(140, maxY - minY);
+            const padding = 85;
+
+            const availW = Math.max(100, cssWidth - padding * 2);
+            const availH = Math.max(100, cssHeight - padding * 2);
+
+            const targetScale = Math.max(
+                MIN_ZOOM,
+                Math.min(2.0, Math.min(availW / worldW, availH / worldH))
+            );
+
+            const centerWorldX = (minX + maxX) / 2;
+            const centerWorldY = (minY + maxY) / 2;
+
+            view.scale = targetScale;
+            view.offsetX = -centerWorldX * view.scale;
+            view.offsetY = centerWorldY * view.scale;
+            drawAll();
+        }
+
+        function ensureTurtleVisibleIfFollowing() {
+            const followCheckbox = document.getElementById('follow-turtle');
+            if (!followCheckbox || !followCheckbox.checked) return;
+
+            const pos = worldToScreen(state.x, state.y);
+            const margin = 65;
+
+            if (pos.x < margin) {
+                view.offsetX += (margin - pos.x);
+            } else if (pos.x > cssWidth - margin) {
+                view.offsetX -= (pos.x - (cssWidth - margin));
+            }
+
+            if (pos.y < margin) {
+                view.offsetY += (margin - pos.y);
+            } else if (pos.y > cssHeight - margin) {
+                view.offsetY -= (pos.y - (cssHeight - margin));
+            }
+        }
+
+        canvasWrapper.addEventListener('wheel', e => {
+            e.preventDefault();
+            const rect = canvasWrapper.getBoundingClientRect();
+            const sx = e.clientX - rect.left;
+            const sy = e.clientY - rect.top;
+            const zoomFactor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
+            zoomAtScreenPoint(view.scale * zoomFactor, sx, sy);
+        }, { passive: false });
+
+        let isPanning = false;
+        let panStartX = 0;
+        let panStartY = 0;
+        let panInitialOffsetX = 0;
+        let panInitialOffsetY = 0;
+
+        canvasWrapper.addEventListener('pointerdown', e => {
+            isPanning = true;
+            panStartX = e.clientX;
+            panStartY = e.clientY;
+            panInitialOffsetX = view.offsetX;
+            panInitialOffsetY = view.offsetY;
+            canvasWrapper.classList.add('panning');
+            canvasWrapper.setPointerCapture(e.pointerId);
+        });
+
+        canvasWrapper.addEventListener('pointermove', e => {
+            if (!isPanning) return;
+            view.offsetX = panInitialOffsetX + (e.clientX - panStartX);
+            view.offsetY = panInitialOffsetY + (e.clientY - panStartY);
+            drawAll();
+        });
+
+        function endPan(e) {
+            if (!isPanning) return;
+            isPanning = false;
+            canvasWrapper.classList.remove('panning');
+            if (e && e.pointerId !== undefined && canvasWrapper.hasPointerCapture(e.pointerId)) {
+                canvasWrapper.releasePointerCapture(e.pointerId);
+            }
+        }
+        canvasWrapper.addEventListener('pointerup', endPan);
+        canvasWrapper.addEventListener('pointercancel', endPan);
+
+        // --- TEGNING AV RUTENETT (5-STREKER OG 1-ENHETERS RUTENETT), OPPGAVELAG, SPOR OG PIL ---
+        function chooseNiceMajorStep(scale) {
+            const targetScreenPx = 70;
+            const rawStep = targetScreenPx / scale;
+            const niceSteps = [5, 10, 25, 50, 100, 250, 500, 1000, 2500, 5000];
+            for (const step of niceSteps) {
+                if (step >= rawStep) return step;
+            }
+            return niceSteps[niceSteps.length - 1];
+        }
+
+        function drawVectorPrimitives(prims) {
+            for (const p of prims) {
+                ctx.beginPath();
+                if (p.type === 'line') {
+                    const p1 = worldToScreen(p.x1, p.y1);
+                    const p2 = worldToScreen(p.x2, p.y2);
+                    ctx.moveTo(p1.x, p1.y);
+                    ctx.lineTo(p2.x, p2.y);
+                } else if (p.type === 'arc') {
+                    const center = worldToScreen(p.cx, p.cy);
+                    const radiusPx = p.r * view.scale;
+                    ctx.arc(center.x, center.y, radiusPx, p.screenStartAngle, p.screenEndAngle, p.counterclockwise);
+                }
+                ctx.stroke();
+            }
+        }
+
+        function drawTaskLayer() {
+            if (!activeTaskData) return;
+
+            ctx.save();
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            if (activeTaskData.category === 'trace') {
+                ctx.globalAlpha = 0.5;
+                ctx.strokeStyle = TASK_TARGET_COLOR;
+                ctx.lineWidth = Math.max(2, TASK_STROKE_WIDTH * view.scale);
+                drawVectorPrimitives(activeTaskData.primitives);
+            } else if (activeTaskData.category === 'maze') {
+                ctx.globalAlpha = 1.0;
+
+                if (activeTaskData.goal) {
+                    const gp = worldToScreen(activeTaskData.goal.x, activeTaskData.goal.y);
+                    const gr = activeTaskData.goal.r * view.scale;
+
+                    ctx.fillStyle = 'rgba(16, 185, 129, 0.22)';
+                    ctx.strokeStyle = '#059669';
+                    ctx.lineWidth = 2.5;
+                    ctx.beginPath();
+                    ctx.arc(gp.x, gp.y, gr, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#065f46';
+                    ctx.font = `700 ${Math.max(10, Math.round(12 * Math.sqrt(view.scale)))}px ${CANVAS_FONT}`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('MÅL', gp.x, gp.y);
+                }
+
+                ctx.strokeStyle = TASK_WALL_COLOR;
+                ctx.lineWidth = Math.max(3, 6 * view.scale);
+                drawVectorPrimitives(activeTaskData.primitives);
+
+                const sp = worldToScreen(activeTaskData.startPos.x, activeTaskData.startPos.y);
+                ctx.fillStyle = '#7A6860';
+                ctx.font = '700 11px ' + CANVAS_FONT;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'top';
+                ctx.fillText('START', sp.x, sp.y + 16);
+            }
+
+            ctx.restore();
+        }
+
+        function drawAll(activeSegment = null) {
+            if (cssWidth <= 0 || cssHeight <= 0) return;
+
+            ctx.clearRect(0, 0, cssWidth, cssHeight);
+
+            const origin = worldToScreen(0, 0);
+            const showGrid = document.getElementById('show-grid').checked;
+
+            if (showGrid) {
+                const topLeftWorld = screenToWorld(0, 0);
+                const bottomRightWorld = screenToWorld(cssWidth, cssHeight);
+                const majorStep = chooseNiceMajorStep(view.scale);
+
+                // 1a. Helt nært zoom (>= 1000 %): Tegn 1-enheters rutenett
+                if (view.scale >= 10) {
+                    const first1X = Math.floor(topLeftWorld.x);
+                    const last1X = Math.ceil(bottomRightWorld.x);
+                    const first1Y = Math.floor(bottomRightWorld.y);
+                    const last1Y = Math.ceil(topLeftWorld.y);
+
+                    ctx.lineWidth = 1;
+                    ctx.strokeStyle = '#F1EEEC';
+                    ctx.beginPath();
+                    for (let gx = first1X; gx <= last1X; gx += 1) {
+                        if (gx % 5 === 0) continue;
+                        const sx = origin.x + gx * view.scale;
+                        ctx.moveTo(sx, 0);
+                        ctx.lineTo(sx, cssHeight);
+                    }
+                    for (let gy = first1Y; gy <= last1Y; gy += 1) {
+                        if (gy % 5 === 0) continue;
+                        const sy = origin.y - gy * view.scale;
+                        ctx.moveTo(0, sy);
+                        ctx.lineTo(cssWidth, sy);
+                    }
+                    ctx.stroke();
+                }
+
+                // 1b. 5-streker (5-enheters delrutenett) synlig fra 140 % zoom og innover
+                if (view.scale >= 1.4 && majorStep > 5) {
+                    const first5X = Math.floor(topLeftWorld.x / 5) * 5;
+                    const last5X = Math.ceil(bottomRightWorld.x / 5) * 5;
+                    const first5Y = Math.floor(bottomRightWorld.y / 5) * 5;
+                    const last5Y = Math.ceil(topLeftWorld.y / 5) * 5;
+
+                    ctx.lineWidth = 1;
+                    ctx.strokeStyle = '#EBE8E6';
+                    ctx.beginPath();
+                    for (let gx = first5X; gx <= last5X; gx += 5) {
+                        if (gx % majorStep === 0) continue;
+                        const sx = origin.x + gx * view.scale;
+                        ctx.moveTo(sx, 0);
+                        ctx.lineTo(sx, cssHeight);
+                    }
+                    for (let gy = first5Y; gy <= last5Y; gy += 5) {
+                        if (gy % majorStep === 0) continue;
+                        const sy = origin.y - gy * view.scale;
+                        ctx.moveTo(0, sy);
+                        ctx.lineTo(cssWidth, sy);
+                    }
+                    ctx.stroke();
+                }
+
+                // 1c. Hovedrutenettlinjer
+                const firstGridX = Math.floor(topLeftWorld.x / majorStep) * majorStep;
+                const lastGridX = Math.ceil(bottomRightWorld.x / majorStep) * majorStep;
+                const firstGridY = Math.floor(bottomRightWorld.y / majorStep) * majorStep;
+                const lastGridY = Math.ceil(topLeftWorld.y / majorStep) * majorStep;
+
+                ctx.lineWidth = 1.25;
+                ctx.strokeStyle = '#DCD6D2';
+                ctx.beginPath();
+                for (let gx = firstGridX; gx <= lastGridX; gx += majorStep) {
+                    const sx = origin.x + gx * view.scale;
+                    ctx.moveTo(sx, 0);
+                    ctx.lineTo(sx, cssHeight);
+                }
+                for (let gy = firstGridY; gy <= lastGridY; gy += majorStep) {
+                    const sy = origin.y - gy * view.scale;
+                    ctx.moveTo(0, sy);
+                    ctx.lineTo(cssWidth, sy);
+                }
+                ctx.stroke();
+
+                // 2. Hovedakser (X = 0 og Y = 0) + tydelige 5-strek-haker langs aksene
+                ctx.lineWidth = 2;
+                ctx.strokeStyle = '#7A6860';
+                ctx.beginPath();
+                if (origin.y >= 0 && origin.y <= cssHeight) {
+                    ctx.moveTo(0, origin.y);
+                    ctx.lineTo(cssWidth, origin.y);
+                }
+                if (origin.x >= 0 && origin.x <= cssWidth) {
+                    ctx.moveTo(origin.x, 0);
+                    ctx.lineTo(origin.x, cssHeight);
+                }
+                ctx.stroke();
+
+                if (view.scale >= 1.4) {
+                    const first5X = Math.floor(topLeftWorld.x / 5) * 5;
+                    const last5X = Math.ceil(bottomRightWorld.x / 5) * 5;
+                    const first5Y = Math.floor(bottomRightWorld.y / 5) * 5;
+                    const last5Y = Math.ceil(topLeftWorld.y / 5) * 5;
+
+                    ctx.lineWidth = 1.5;
+                    ctx.strokeStyle = '#7A6860';
+                    ctx.beginPath();
+                    if (origin.y >= 0 && origin.y <= cssHeight) {
+                        for (let gx = first5X; gx <= last5X; gx += 5) {
+                            if (gx === 0) continue;
+                            const sx = origin.x + gx * view.scale;
+                            ctx.moveTo(sx, origin.y - 3.5);
+                            ctx.lineTo(sx, origin.y + 3.5);
+                        }
+                    }
+                    if (origin.x >= 0 && origin.x <= cssWidth) {
+                        for (let gy = first5Y; gy <= last5Y; gy += 5) {
+                            if (gy === 0) continue;
+                            const sy = origin.y - gy * view.scale;
+                            ctx.moveTo(origin.x - 3.5, sy);
+                            ctx.lineTo(origin.x + 3.5, sy);
+                        }
+                    }
+                    ctx.stroke();
+                }
+
+                // 3. Aksetall
+                ctx.fillStyle = '#7A6860';
+                ctx.font = '500 11px ' + CANVAS_FONT;
+
+                const labelYForXAxis = Math.min(cssHeight - 16, Math.max(12, origin.y + 8));
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'top';
+                for (let gx = firstGridX; gx <= lastGridX; gx += majorStep) {
+                    if (gx === 0) continue;
+                    const sx = origin.x + gx * view.scale;
+                    if (sx < 24 || sx > cssWidth - 24) continue;
+                    ctx.fillText(String(gx), sx, labelYForXAxis);
+                }
+
+                const labelXForYAxis = Math.min(cssWidth - 30, Math.max(34, origin.x - 8));
+                ctx.textAlign = 'right';
+                ctx.textBaseline = 'middle';
+                for (let gy = firstGridY; gy <= lastGridY; gy += majorStep) {
+                    if (gy === 0) continue;
+                    const sy = origin.y - gy * view.scale;
+                    if (sy < 14 || sy > cssHeight - 16) continue;
+                    ctx.fillText(String(gy), labelXForYAxis, sy);
+                }
+
+                if (origin.x >= 12 && origin.x <= cssWidth - 12 && origin.y >= 12 && origin.y <= cssHeight - 14) {
+                    ctx.textAlign = 'right';
+                    ctx.textBaseline = 'top';
+                    ctx.fillText('0', origin.x - 6, origin.y + 5);
+                }
+            }
+
+            // 4. Tegn oppgavelag
+            drawTaskLayer();
+
+            // 5. Tegn brukerens vektorlinjer
+            ctx.globalAlpha = 1.0;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            for (let i = 0; i < segments.length; i++) {
+                const seg = segments[i];
+                const p1 = worldToScreen(seg.x1, seg.y1);
+                const p2 = worldToScreen(seg.x2, seg.y2);
+
+                ctx.strokeStyle = seg.color;
+                ctx.lineWidth = Math.max(1.5, seg.width * view.scale);
+                ctx.beginPath();
+                ctx.moveTo(p1.x, p1.y);
+                ctx.lineTo(p2.x, p2.y);
+                ctx.stroke();
+            }
+
+            if (activeSegment) {
+                const p1 = worldToScreen(activeSegment.x1, activeSegment.y1);
+                const p2 = worldToScreen(activeSegment.x2, activeSegment.y2);
+                ctx.strokeStyle = activeSegment.color;
+                ctx.lineWidth = Math.max(1.5, activeSegment.width * view.scale);
+                ctx.beginPath();
+                ctx.moveTo(p1.x, p1.y);
+                ctx.lineTo(p2.x, p2.y);
+                ctx.stroke();
+            }
+
+            // 6. Kollisjonsmerke ved veggberøring i labyrint
+            if (activeTaskData && activeTaskData.collisionPoint) {
+                const cp = worldToScreen(activeTaskData.collisionPoint.x, activeTaskData.collisionPoint.y);
+                ctx.save();
+                ctx.fillStyle = '#dc2626';
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.arc(cp.x, cp.y, 11, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '700 13px ' + CANVAS_FONT;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('✕', cp.x, cp.y + 0.5);
+                ctx.restore();
+            }
+
+            // 7. Tegn skilpadde-pila og kantindikator
+            const turtleScreen = worldToScreen(state.x, state.y);
+            drawTurtle(turtleScreen.x, turtleScreen.y, state.angle);
+            drawOffscreenIndicator(turtleScreen.x, turtleScreen.y);
+
+            // 8. Oppdater telemetri
+            updateHud();
+        }
+
+        function drawTurtle(sx, sy, angleDeg) {
+            ctx.save();
+            ctx.translate(sx, sy);
+            // Trigonometrisk vinkel: 0° = mot høyre (+X), 90° = rett opp (+Y).
+            // Canvas-rotasjon er med klokken fra +X, så vi roterer med -angleDeg.
+            ctx.rotate((-angleDeg * Math.PI) / 180);
+
+            const arrowScale = Math.max(0.85, Math.min(1.35, Math.sqrt(view.scale)));
+            ctx.scale(arrowScale, arrowScale);
+
+            ctx.fillStyle = state.isPenDown ? '#10b981' : '#A2948B';
+            ctx.strokeStyle = state.isPenDown ? '#065f46' : '#7A6860';
+            ctx.lineWidth = 2;
+
+            ctx.beginPath();
+            ctx.moveTo(15, 0);
+            ctx.lineTo(-9, 9);
+            ctx.lineTo(-5, 0);
+            ctx.lineTo(-9, -9);
+            ctx.closePath();
+
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function drawOffscreenIndicator(sx, sy) {
+            const pad = 24;
+            const isOutside = sx < 0 || sx > cssWidth || sy < 0 || sy > cssHeight;
+            if (!isOutside) return;
+
+            const cx = cssWidth / 2;
+            const cy = cssHeight / 2;
+            const dx = sx - cx;
+            const dy = sy - cy;
+            const angle = Math.atan2(dy, dx);
+
+            const halfW = Math.max(20, cx - pad);
+            const halfH = Math.max(20, cy - pad);
+            const cos = Math.cos(angle);
+            const sin = Math.sin(angle);
+
+            const tx = cos !== 0 ? Math.abs(halfW / cos) : Infinity;
+            const ty = sin !== 0 ? Math.abs(halfH / sin) : Infinity;
+            const t = Math.min(tx, ty);
+
+            const ix = cx + cos * t;
+            const iy = cy + sin * t;
+
+            ctx.save();
+            ctx.translate(ix, iy);
+            ctx.rotate(angle);
+
+            ctx.fillStyle = '#C26148';
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(10, 0);
+            ctx.lineTo(-8, 7);
+            ctx.lineTo(-5, 0);
+            ctx.lineTo(-8, -7);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function updateHud() {
+            document.getElementById('hud-x').textContent = Math.round(state.x * 10) / 10;
+            document.getElementById('hud-y').textContent = Math.round(state.y * 10) / 10;
+            document.getElementById('hud-angle').textContent = Math.round(normalizeAngle(state.angle)) + '°';
+            document.getElementById('hud-zoom').textContent = Math.round(view.scale * 100) + ' %';
+        }
+
+        // --- NEDLASTING AV SELVSTENDIG HTML-FIL ---
+        function downloadHtmlFile() {
+            const htmlContent = document.querySelector('.wp-embed').outerHTML;
+            const blob = new Blob(['\ufeff', htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'kodeskilpadden.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // --- OPPSTART ---
+        function initApp() {
+            updateSpeedLabel();
+            renderProgram();
+            resizeCanvasToWrapper();
+            requestAnimationFrame(() => {
+                resizeCanvasToWrapper();
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+        window.addEventListener('load', resizeCanvasToWrapper);
+
+  </script>
+
+      </div><!-- /.wp-embed -->
+
+      <div class="sim-cards-section">
+        <div class="sim-cards">
+          <button class="sim-card" type="button" data-modal="forklaring" style="background-image:url('/media/card-forklaring.jpg')">
+            <span class="sim-card-label" data-i18n="card-forklaring-label">Forklaring</span>
+          </button>
+          <button class="sim-card" type="button" data-modal="utforskning" style="background-image:url('/media/card-utforskning.jpg')">
+            <span class="sim-card-label" data-i18n="card-utforskning-label">Forslag til utforskning</span>
+          </button>
+          <button class="sim-card" type="button" data-modal="lignende" style="background-image:url('/media/card-lignende.jpg')">
+            <span class="sim-card-label" data-i18n="card-lignende-label">Lignende simuleringer</span>
+          </button>
+          <div class="sim-card sim-card--empty" aria-hidden="true">
+            <span class="sim-card-label" data-i18n="card-empty-label">Kommer snart</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-modal-overlay" id="simModalOverlay" hidden>
+        <div class="sim-modal" role="dialog" aria-modal="true">
+          <button class="sim-modal-close" type="button" data-i18n-attr="aria-label:sim-modal-close-aria" aria-label="Lukk">&times;</button>
+          <div class="sim-modal-body" id="simModalBody"></div>
+        </div>
+      </div>
+
+      <!-- Hidden templates, copied into the popup above by /js/sim-cards.js -->
+      <div id="modal-content-forklaring" hidden>
+        <h2 data-i18n="card-forklaring-label">Forklaring</h2>
+        <p>Tenk deg at du skal lose en venn med bind for øynene fra pulten til døra. Du kan ikke peke. Du må si nøyaktig hva hun skal gjøre, én ting om gangen: «Gå fire skritt fram. Snu deg en kvart runde til høyre. Gå to skritt.» Sier du tingene i feil rekkefølge, havner hun et annet sted.</p>
+        <p>Pila i Kodeskilpadden er like nøyaktig som vennen din. Den gjør det kodeklossene sier, ovenfra og ned, og ikke noe annet. En slik liste med tydelige steg i riktig rekkefølge kalles en <strong>algoritme</strong>. Når du skriver algoritmen slik at en datamaskin kan følge den, programmerer du.</p>
+        <h3>Hvor er pila?</h3>
+        <p>Pila starter midt i rutenettet og peker rett opp. Rutenettet er et <strong>koordinatsystem</strong>: to tall sier hvor et punkt er. Det første tallet, X, sier hvor langt til høyre punktet ligger, og det andre, Y, hvor langt opp. Punktet (60, 20) ligger altså 60 steg til høyre og 20 steg opp fra midten, som er (0, 0). Over tegneflata ser du hvor pila er akkurat nå.</p>
+        <p>Der ser du også hvilken vei pila peker, målt i grader: 90° er rett opp, 0° er mot høyre, 180° mot venstre og 270° rett ned. «Sving høyre 90» snur pila en kvart runde med klokka.</p>
+        <h3>Et kvadrat, og en snarvei</h3>
+        <p>Et kvadrat med sider på 100 steg kan du tegne med åtte klosser: «Gå frem 100» og «Sving høyre 90», fire ganger etter hverandre. Ser du at de samme to klossene kommer igjen og igjen? Da kan du bruke en <strong>løkke</strong>, som gjentar klossene inni seg så mange ganger du vil:</p>
+        <p><strong>Gjenta</strong> 4 ganger<br>&nbsp;&nbsp;&nbsp;&nbsp;Gå frem 100<br>&nbsp;&nbsp;&nbsp;&nbsp;Sving høyre 90<br><strong>Avslutt løkke</strong></p>
+        <p>Programmet tegner det samme kvadratet, men er mye kortere. Vil du ha et større kvadrat, endrer du bare ett tall.</p>
+        <h3>Hvorfor akkurat 90 grader?</h3>
+        <p>Når pila har gått hele veien rundt kvadratet og er tilbake der den startet, peker den samme vei som før. Den har snudd seg nøyaktig én hel runde, altså 360°. Den runden er delt på fire svinger, og 360 : 4 = 90.</p>
+        <p>Slik er det med alle figurer der sidene er like lange og hjørnene like store. En sekskant har seks svinger, så hver sving er 360 : 6 = 60°. En likesidet trekant har tre svinger, så pila må svinge 360 : 3 = 120°. Mange prøver 60° først, fordi vinklene inne i trekanten er 60°. Men pila svinger ikke vinkelen inne i hjørnet. Den svinger så mye som trengs for å peke langs neste side. Prøv begge, og se hva som skjer.</p>
+        <h3>Oppgavene</h3>
+        <p>Under «Oppgave» kan du velge en figur, en bokstav eller en labyrint. En figur eller bokstav vises som en blågrå strek som du skal tegne over. «Dekning» viser hvor mye av streken du har tegnet over. Tegner du mye mer enn figuren trenger, går tallet ned igjen. Når dekningen er 95 % eller mer, har du løst oppgaven. Starter ikke figuren der pila står, kan du flytte pila med «Penn opp» eller «Startposisjon» før du begynner å tegne.</p>
+        <p>I en labyrint skal pila fra START til den grønne MÅL-sirkelen uten å røre veggene. Her kan du ikke flytte pila med «Startposisjon». Den må gå hele veien selv.</p>
+      </div>
+      <div id="modal-content-utforskning" hidden>
+        <h2 data-i18n="card-utforskning-label">Forslag til utforskning</h2>
+        <p class="sim-modal-empty" data-i18n="card-utforskning-empty">Ingen forslag til utforskning er lagt til for denne simuleringen ennå.</p>
+      </div>
+      <div id="modal-content-lignende-heading" hidden>
+        <h2 data-i18n="card-lignende-label">Lignende simuleringer</h2>
+      </div>
+    </div><!-- /.sim-content-width -->
+    </div>
+  </section>
+
+  <script src="/js/theme.js" defer></script>
+  <script src="/js/i18n.js" defer></script>
+  <script src="/js/sim-cards.js" defer></script>
+
+  <footer class="site-footer">
+    <div class="wide">
+      <div class="footer-contact">
+        <p class="footer-contact-heading" data-i18n="footer-contact-heading">Lære med KI</p>
+        <p class="footer-contact-text"><span data-i18n="footer-contact-p1">Denne siden samler nyttige interaktive simuleringer laget med KI. Har du laget en simulering, må du gjerne </span><a href="mailto:vidarsko@gmail.com" data-i18n="footer-contact-link1">sende den til meg</a><span data-i18n="footer-contact-p2">, eller les mer på </span><a href="https://xn--lremedki-j0a.no/lag-interaktive-simuleringer" data-i18n="footer-contact-link2">min blogg om å lære med KI</a>.</p>
+      </div>
+      <div class="footer-bottom">
+        <p data-i18n="footer-copyright">Copyright 2026 – Skolesim</p>
+        <nav><a href="/personvernerklaering/" data-i18n="footer-privacy">Personvernerklæring</a></nav>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

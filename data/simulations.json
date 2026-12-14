@@ -918,5 +918,157 @@
     },
     "description": "Endre helningsvinkelen og friksjonstallene, og se hvordan kreftene på klossen endrer seg, og når den begynner å gli.",
     "image": "/media/krefter-pa-skraplan.jpg"
+  },
+  {
+    "slug": "skattejakt-vann-og-nitrogen",
+    "title": "Skattejakt: vann og nitrogen",
+    "dateAdded": "2026-12-14",
+    "subjects": [
+      {
+        "name": "Naturfag (vg1)",
+        "slug": "naturfag-vg1",
+        "trinn": [
+          {
+            "name": "Vg1",
+            "slug": "vg1"
+          }
+        ]
+      }
+    ],
+    "topic": {
+      "name": "Kretsløp i naturen",
+      "slug": "kretslop-i-naturen"
+    },
+    "description": "Følg vannet og nitrogenet gjennom gården i 20 stopp, og finn ut hvorfor bekken har blitt grønn.",
+    "image": "/media/skattejakt-vann-og-nitrogen.jpg"
+  },
+  {
+    "slug": "fra-drom-til-egen-gard",
+    "title": "Fra drøm til egen gård",
+    "dateAdded": "2026-12-14",
+    "subjects": [
+      {
+        "name": "Matematikk 1P-Y",
+        "slug": "matematikk-1p-y",
+        "trinn": [
+          {
+            "name": "Vg1",
+            "slug": "vg1"
+          }
+        ]
+      }
+    ],
+    "topic": {
+      "name": "Geometri",
+      "slug": "geometri"
+    },
+    "description": "Drift en fôrgård i ett år: regn areal, volum og målestokk, og hold styr på mva, lån og bilag.",
+    "image": "/media/fra-drom-til-egen-gard.jpg"
+  },
+  {
+    "slug": "bank-of-mum-and-dad",
+    "title": "Bank of Mum & Dad is CLOSED!",
+    "dateAdded": "2026-12-14",
+    "subjects": [
+      {
+        "name": "Matematikk 1P-Y",
+        "slug": "matematikk-1p-y",
+        "trinn": [
+          {
+            "name": "Vg1",
+            "slug": "vg1"
+          }
+        ]
+      },
+      {
+        "name": "Matematikk 1P",
+        "slug": "matematikk-1p",
+        "trinn": [
+          {
+            "name": "Vg1",
+            "slug": "vg1"
+          }
+        ]
+      }
+    ],
+    "topic": {
+      "name": "Personlig økonomi",
+      "slug": "personlig-okonomi"
+    },
+    "description": "Klar deg selv i fire måneder: velg jobb og bolig, regn ut lønnen og ta valg om kjøp, regninger og sparing.",
+    "image": "/media/bank-of-mum-and-dad.jpg"
+  },
+  {
+    "slug": "ferdighetstre-us-midterm-elections",
+    "title": "Ferdighetstre: U.S. Midterm Elections",
+    "dateAdded": "2026-12-14",
+    "subjects": [
+      {
+        "name": "Engelsk (vg1-2)",
+        "slug": "engelsk-vg1-2",
+        "trinn": [
+          {
+            "name": "Vg1",
+            "slug": "vg1"
+          },
+          {
+            "name": "Vg2",
+            "slug": "vg2"
+          }
+        ]
+      }
+    ],
+    "topic": {
+      "name": "Samfunn og politikk",
+      "slug": "samfunn-og-politikk"
+    },
+    "description": "Mellomvalget i USA 2026 på engelsk: Kongressen, flertall og maktbalanse i tre nivåer med retting og forklaring.",
+    "image": "/media/ferdighetstre-us-midterm-elections.jpg"
+  },
+  {
+    "slug": "kodeskilpadden",
+    "title": "Kodeskilpadden",
+    "dateAdded": "2026-12-14",
+    "subjects": [
+      {
+        "name": "Matematikk (5-7)",
+        "slug": "matematikk-5-7",
+        "trinn": [
+          {
+            "name": "Mellomtrinn",
+            "slug": "mellomtrinn"
+          }
+        ]
+      }
+    ],
+    "topic": {
+      "name": "Algoritmisk tenkning",
+      "slug": "algoritmisk-tenkning"
+    },
+    "description": "Programmer en pil med kodeklosser, og få den til å tegne figurer og bokstaver eller finne veien gjennom en labyrint.",
+    "image": "/media/kodeskilpadden.jpg"
+  },
+  {
+    "slug": "fagverklab",
+    "title": "Fagverklab: krefter i fagverk og bruer",
+    "dateAdded": "2026-12-14",
+    "subjects": [
+      {
+        "name": "Teknologi og forskningslære 1",
+        "slug": "teknologi-og-forskningslaere-1",
+        "trinn": [
+          {
+            "name": "Vg2",
+            "slug": "vg2"
+          }
+        ]
+      }
+    ],
+    "topic": {
+      "name": "Konstruksjoner",
+      "slug": "konstruksjoner"
+    },
+    "description": "Bygg fagverk, se strekk og trykk i hver stav, og bruddtest fagverksbruer til den svakeste staven ryker.",
+    "image": "/media/fagverklab.jpg"
   }
 ]

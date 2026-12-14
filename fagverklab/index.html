@@ -1,0 +1,3913 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+  <title>Fagverklab: krefter i fagverk og bruer — Skolesim.no</title>
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/analytics.js"></script>
+  <script>MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };</script>
+  <script id="mathjax-js" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+  <script id="i18n-dict" type="application/json">
+  {
+    "nav-alle-sim": {"no": "Alle simuleringer", "en": "All simulations"},
+    "nav-fagoversikt": {"no": "Fagoversikt", "en": "Subjects"},
+    "nav-om-meg": {"no": "Om meg", "en": "About"},
+    "footer-copyright": {"no": "Copyright 2026 – Skolesim", "en": "Copyright 2026 – Skolesim"},
+    "footer-privacy": {"no": "Personvernerklæring", "en": "Privacy policy"},
+    "theme-toggle-aria": {"no": "Bytt fargetema", "en": "Toggle color theme"},
+    "sim-warning-text": {"no": "Simuleringene på denne siden er KI-genererte, så dobbeltsjekk at de fungerer som de skal før du bruker dem i undervisningen.", "en": "The simulations on this page are AI-generated, so double-check that they work as intended before using them in teaching."},
+    "footer-contact-heading": {"no": "Lære med KI", "en": "Learning with AI"},
+    "footer-contact-p1": {"no": "Denne siden samler nyttige interaktive simuleringer laget med KI. Har du laget en simulering, må du gjerne ", "en": "This site collects useful interactive simulations made with AI. If you've made one, feel free to "},
+    "footer-contact-link1": {"no": "sende den til meg", "en": "send it to me"},
+    "footer-contact-p2": {"no": ", eller les mer på ", "en": ", or read more on "},
+    "footer-contact-link2": {"no": "min blogg om å lære med KI", "en": "my blog about learning with AI"},
+    "card-forklaring-label": {"no": "Forklaring", "en": "Explanation"},
+    "card-utforskning-label": {"no": "Forslag til utforskning", "en": "Ideas to explore"},
+    "card-lignende-label": {"no": "Lignende simuleringer", "en": "Similar simulations"},
+    "card-empty-label": {"no": "Kommer snart", "en": "Coming soon"},
+    "card-utforskning-empty": {"no": "Ingen forslag til utforskning er lagt til for denne simuleringen ennå.", "en": "No exploration suggestions have been added for this simulation yet."},
+    "card-lignende-empty": {"no": "Fant ingen lignende simuleringer ennå.", "en": "No similar simulations found yet."},
+    "sim-modal-close-aria": {"no": "Lukk", "en": "Close"}
+  }
+  </script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wide">
+      <p class="site-title"><a href="/">Skolesim</a></p>
+      <div class="header-right">
+        <nav>
+          <ul class="site-nav">
+            <li><a href="/alle-simuleringer/" data-i18n="nav-alle-sim">Alle simuleringer</a></li>
+            <li><a href="/#fagoversikt" data-i18n="nav-fagoversikt">Fagoversikt</a></li>
+            <li><a href="#" data-i18n="nav-om-meg">Om meg</a></li>
+          </ul>
+        </nav>
+        <div class="nav-controls">
+          <button class="theme-toggle" type="button" data-i18n-attr="aria-label:theme-toggle-aria" aria-label="Bytt fargetema" aria-pressed="false">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+          </button>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn" data-lang="no">NO</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wide">
+    <div class="sim-content-width" style="--sim-max-width:1160px">
+      <div class="post-badges"><a class="badge badge-subject" href="/alle-simuleringer/?fag=teknologi-og-forskningslaere-1">Teknologi og forskningslære 1</a><a class="badge badge-topic" href="/alle-simuleringer/?tema=konstruksjoner">Konstruksjoner</a></div>
+      <h1>Fagverklab: krefter i fagverk og bruer</h1>
+      <div class="sim-warning">
+        <p><strong>❗ NB.</strong> <span data-i18n="sim-warning-text">Simuleringene på denne siden er KI-genererte, så dobbeltsjekk at de fungerer som de skal før du bruker dem i undervisningen.</span></p>
+      </div>
+      <p class="wp-block-paragraph">Innsendt av Ole Henrik Ishoel.</p>
+      <div class="wp-embed">
+<style>
+@scope (.wp-embed) {
+  :scope {
+    --bg: #EBE8E6;
+    --panel: #F1EEEC;
+    --panel-light: #FDFDFD;
+    --border: #D5CFC9;
+    --text: #1D1F25;
+    --text-muted: #7A6860;
+    --accent: #C26148;
+    --accent-hover: #AC5039;
+    --tension: #2563EB;
+    --compression: #DC2626;
+    --neutral: #A2948B;
+    --success: #15803D;
+    --warning: #D97706;
+    --danger: #B91C1C;
+    display: block;
+    color: var(--text);
+    font-family: "Readex Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+    margin: 0 0 32px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  button, input, select {
+    font: inherit;
+  }
+
+  .fv-app {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    overflow: hidden;
+  }
+
+  .fv-topbar {
+    border-bottom: 1px solid var(--border);
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .mode-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    background: var(--panel);
+    padding: 3px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    gap: 3px;
+  }
+
+  .mode-tab {
+    background: transparent;
+    color: var(--text-muted);
+    border: none;
+    padding: 7px 14px;
+    border-radius: 3px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .mode-tab:hover {
+    color: var(--text);
+  }
+
+  .mode-tab.active {
+    background: var(--accent);
+    color: #FDFDFD;
+  }
+
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  button.fv-btn {
+    background: var(--panel-light);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 7px 12px;
+    border-radius: 3px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  button.fv-btn:hover:not(:disabled) {
+    background: var(--panel);
+    border-color: #A2948B;
+  }
+
+  button.fv-btn:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+
+  button.btn-sm {
+    padding: 4px 8px;
+    font-size: 0.76rem;
+  }
+
+  button.btn-primary,
+  button.btn-success {
+    background: var(--accent);
+    color: #FDFDFD;
+    border-color: var(--accent);
+  }
+
+  button.btn-primary:hover:not(:disabled),
+  button.btn-success:hover:not(:disabled) {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+
+  button.btn-warning {
+    background: var(--text-muted);
+    color: #FDFDFD;
+    border-color: var(--text-muted);
+  }
+
+  button.btn-warning:hover:not(:disabled) {
+    background: #5F534D;
+    border-color: #5F534D;
+  }
+
+  button.btn-danger {
+    background: var(--panel-light);
+    color: var(--danger);
+    border-color: #E3C4B9;
+  }
+
+  button.btn-danger:hover:not(:disabled) {
+    background: #F6EAE6;
+    border-color: var(--danger);
+  }
+
+  .main-layout {
+    display: flex;
+    height: 620px;
+  }
+
+  .sidebar {
+    width: 290px;
+    border-right: 1px solid var(--border);
+    padding: 12px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .results-grid {
+    border-top: 1px solid var(--border);
+    padding: 12px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+    align-items: start;
+  }
+
+  .results-grid > * {
+    min-width: 0;
+  }
+
+  .section-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .section-title {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .tool-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .tool-btn {
+    background: var(--panel-light);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 7px 8px;
+    border-radius: 3px;
+    font-size: 0.79rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .tool-btn:hover {
+    border-color: #A2948B;
+  }
+
+  .tool-btn.active {
+    background: #F6EAE6;
+    border-color: var(--accent);
+    color: var(--text);
+  }
+
+  .tool-btn.danger-tool.active {
+    background: #FBE9E9;
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+
+  .angle-presets {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+
+  .angle-btn {
+    background: var(--panel-light);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 4px 0;
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .angle-btn:hover {
+    border-color: var(--accent);
+  }
+
+  label.field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  input[type="number"], select {
+    background: var(--panel-light);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 6px 8px;
+    font-size: 0.83rem;
+    width: 100%;
+    min-width: 0;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+  }
+
+  input[type="checkbox"] {
+    accent-color: var(--accent);
+  }
+
+  .canvas-container {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--panel);
+    overflow: hidden;
+  }
+
+  canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: crosshair;
+    touch-action: none;
+  }
+
+  .hud-top {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    pointer-events: none;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .hud-right-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+    pointer-events: none;
+  }
+
+  .hud-pill {
+    background: rgba(253, 253, 253, 0.92);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 3px;
+    font-size: 0.78rem;
+    pointer-events: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+  }
+
+  .zoom-controls {
+    background: rgba(253, 253, 253, 0.92);
+    border: 1px solid var(--border);
+    padding: 3px 5px;
+    border-radius: 3px;
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .zoom-btn {
+    background: var(--panel-light);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 7px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .zoom-btn:hover {
+    border-color: var(--accent);
+  }
+
+  .zoom-level-btn {
+    background: transparent;
+    color: var(--text);
+    border: none;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0 6px;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+    min-width: 48px;
+    text-align: center;
+  }
+
+  .zoom-level-btn:hover {
+    color: var(--accent);
+  }
+
+  .legend-dot {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 2px;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+
+  .hud-bottom {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    pointer-events: none;
+    gap: 8px;
+  }
+
+  .status-banner {
+    padding: 7px 12px;
+    border-radius: 3px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    background: rgba(253, 253, 253, 0.94);
+    border: 1px solid var(--border);
+    pointer-events: auto;
+  }
+
+  .status-banner.ok {
+    border-color: var(--success);
+    color: var(--success);
+  }
+
+  .status-banner.err {
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.81rem;
+    padding: 4px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 8px;
+  }
+
+  .stat-row:last-child {
+    border-bottom: none;
+  }
+
+  .stat-val {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  .formula-box {
+    background: var(--panel-light);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 9px;
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  .formula-box code {
+    color: var(--accent);
+    font-family: Consolas, "Courier New", monospace;
+  }
+
+  .member-list {
+    max-height: 185px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.78rem;
+  }
+
+  .member-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 8px;
+    background: var(--panel-light);
+    border-radius: 3px;
+    border-left: 3px solid var(--neutral);
+    cursor: pointer;
+    gap: 6px;
+  }
+
+  .member-item:hover {
+    background: #F6EAE6;
+  }
+
+  .member-item.tension { border-left-color: var(--tension); }
+  .member-item.compression { border-left-color: var(--compression); }
+  .member-item.ext-load { border-left-color: var(--text); }
+  .member-item.broken-item { border-left-color: #7F1D1D; background: #FBE9E9; }
+
+  .mini-del-btn {
+    background: var(--panel-light);
+    color: var(--danger);
+    border: 1px solid #E3C4B9;
+    border-radius: 3px;
+    padding: 1px 6px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    line-height: 1.3;
+  }
+
+  .mini-del-btn:hover {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #FDFDFD;
+  }
+
+  .fv-note {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(29, 31, 37, 0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    max-width: 660px;
+    width: 92%;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .modal h2 {
+    font-size: 1.15rem;
+    line-height: 1.3;
+    margin: 0;
+  }
+
+  .modal p, .modal li {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .modal ul {
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  @media (max-width: 820px) {
+    .main-layout {
+      flex-direction: column;
+      height: auto;
+    }
+
+    .canvas-container {
+      order: -1;
+      flex: none;
+      height: 440px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar {
+      width: auto;
+      border-right: none;
+      overflow-y: visible;
+    }
+
+    .fv-hint-pill,
+    #coordDisplay {
+      display: none;
+    }
+
+    .hud-top .hud-pill {
+      font-size: 0.72rem;
+    }
+
+    .status-banner {
+      font-size: 0.76rem;
+    }
+  }
+}
+</style>
+<div class="fv-app" id="fvApp">
+
+<div class="fv-topbar">
+  <div class="mode-tabs" role="tablist">
+    <button class="mode-tab active" id="tab-statikk" type="button" onclick="switchMode('statikk')">
+      1. Statikk-laboratorium (ideelt fagverk)
+    </button>
+    <button class="mode-tab" id="tab-bro" type="button" onclick="switchMode('bro')">
+      2. Broverksted og bruddtest
+    </button>
+  </div>
+
+  <div class="header-actions">
+    <button class="fv-btn" type="button" onclick="openHelp()">Hjelp</button>
+    <button class="fv-btn" type="button" onclick="exportJSON()">Lagre fil (.json)</button>
+    <button class="fv-btn" type="button" onclick="document.getElementById('fileInput').click()">Åpne fil</button>
+    <input type="file" id="fileInput" accept=".json" style="display:none" onchange="importJSON(event)">
+  </div>
+</div>
+
+<div class="main-layout">
+  <!-- VENSTRE: VERKTØY -->
+  <aside class="sidebar">
+    <!-- MODUS 1 KONTROLLER -->
+    <div id="controls-statikk" style="display:flex; flex-direction:column; gap:11px;">
+      <div class="section-card">
+        <div class="section-title">Byggeverktøy (rutenett)</div>
+        <div class="tool-grid">
+          <button class="tool-btn active" type="button" data-tool="node" onclick="setTool('node')">&#8853; Legg til node</button>
+          <button class="tool-btn" type="button" data-tool="member" onclick="setTool('member')">&#9585; Tegn stav</button>
+          <button class="tool-btn" type="button" data-tool="load" onclick="setTool('load')">&#8595; Ytre kraft</button>
+          <button class="tool-btn danger-tool" type="button" data-tool="removeLoad" onclick="setTool('removeLoad')">&#8856; Fjern kraft</button>
+          <button class="tool-btn" type="button" data-tool="support" onclick="setTool('support')">&#9651; Opplager</button>
+          <button class="tool-btn" type="button" data-tool="move" onclick="setTool('move')">&#10019; Flytt node</button>
+          <button class="tool-btn" type="button" data-tool="pan" onclick="setTool('pan')">&#9995; Flytt visning</button>
+          <button class="tool-btn danger-tool" type="button" data-tool="delete" onclick="setTool('delete')">&#10005; Slett node/stav</button>
+        </div>
+        <div class="fv-note" id="tool-hint-statikk">
+          Klikk i rutenettet for å plassere et knutepunkt. Minst to opplagre (fast + rulle) kreves for stabilitet.
+        </div>
+      </div>
+
+      <div class="section-card" id="load-settings-card">
+        <div class="section-title">Innstillinger for ytre kraft</div>
+        <div class="row-2">
+          <label class="field">
+            <span>Kraft <i>F</i> (kN)</span>
+            <input type="number" id="loadMagnitude" value="20" min="0" max="500" step="1" oninput="onLoadInputChange()">
+          </label>
+          <label class="field">
+            <span>Vinkel <i>&theta;</i> (&deg;)</span>
+            <input type="number" id="loadAngle" value="-90" min="-180" max="180" step="5" oninput="onLoadInputChange()">
+          </label>
+        </div>
+        <div class="angle-presets">
+          <button class="angle-btn" type="button" title="Rett ned (-90°)" onclick="setLoadAngle(-90)">&darr; -90&deg;</button>
+          <button class="angle-btn" type="button" title="Høyre (0°)" onclick="setLoadAngle(0)">&rarr; 0&deg;</button>
+          <button class="angle-btn" type="button" title="Venstre (180°)" onclick="setLoadAngle(180)">&larr; 180&deg;</button>
+          <button class="angle-btn" type="button" title="Rett opp (90°)" onclick="setLoadAngle(90)">&uarr; 90&deg;</button>
+          <button class="angle-btn" type="button" title="Skrått ned mot høyre (-45°)" onclick="setLoadAngle(-45)">&searr; -45&deg;</button>
+          <button class="angle-btn" type="button" title="Skrått ned mot venstre (-135°)" onclick="setLoadAngle(-135)">&swarr; -135&deg;</button>
+        </div>
+        <div class="row-2" style="margin-top:2px;">
+          <button class="fv-btn btn-danger btn-sm" type="button" id="btnRemoveSelectedLoad" onclick="removeSelectedNodeLoad()" disabled style="justify-content:center;">
+            &#10005; Fjern på valgt
+          </button>
+          <button class="fv-btn btn-danger btn-sm" type="button" id="btnRemoveAllLoads" onclick="removeAllStatikkLoads()" disabled style="justify-content:center;">
+            &#10005; Fjern alle krefter
+          </button>
+        </div>
+        <div class="fv-note">
+          Tips: Bruk <b>Fjern kraft</b> og klikk på en node eller kraftpil, eller høyreklikk på kraften.
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-title">Rutenett og maler</div>
+        <div class="row-2">
+          <label class="field">
+            Bredde (m)
+            <select id="gridWidth" onchange="resizeGrid()">
+              <option value="12">12 m</option>
+              <option value="16" selected>16 m</option>
+              <option value="20">20 m</option>
+              <option value="28">28 m</option>
+            </select>
+          </label>
+          <label class="field">
+            Høyde (m)
+            <select id="gridHeight" onchange="resizeGrid()">
+              <option value="8">8 m</option>
+              <option value="10" selected>10 m</option>
+              <option value="14">14 m</option>
+              <option value="18">18 m</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          Rutenett:
+          <select id="gridStep" onchange="render()">
+            <option value="1" selected>1,0 m</option>
+            <option value="0.5">0,5 m (fint)</option>
+          </select>
+        </label>
+        <label class="field">
+          Last inn ferdig eksempel (valgfritt):
+          <select id="statikkPreset" onchange="loadStatikkPreset(this.value)">
+            <option value="" selected>-- Tom arbeidsflate --</option>
+            <option value="simpleTriangle">Enkel trekant (3 noder)</option>
+            <option value="warren3">Warren-fagverk (3 felt)</option>
+            <option value="pratt4">Pratt-takstol / fagverk</option>
+            <option value="cantilever">Utkrager (kranarm)</option>
+          </select>
+        </label>
+        <button class="fv-btn btn-danger" type="button" onclick="clearStatikk()" style="justify-content:center;">Tøm arbeidsflate</button>
+      </div>
+
+      <div class="section-card">
+        <div class="section-title">Beregning (statisk likevekt)</div>
+        <button class="fv-btn btn-primary" type="button" id="btnToggleLoad" onclick="toggleStatikkLoad()" style="justify-content:center; padding:10px;">
+          &#9654; Legg på last og beregn krefter
+        </button>
+        <label style="display:flex; align-items:center; gap:8px; font-size:0.8rem; cursor:pointer;">
+          <input type="checkbox" id="showVectors" checked onchange="render()">
+          Vis kraftverdier (kN) på stavene
+        </label>
+      </div>
+    </div>
+
+    <!-- MODUS 2 KONTROLLER -->
+    <div id="controls-bro" class="hidden" style="display:flex; flex-direction:column; gap:11px;">
+      <div class="section-card">
+        <div class="section-title">Velg fagverksbro</div>
+        <label class="field">
+          Brotype (spennvidde 24 m):
+          <select id="bridgePresetSelect" onchange="loadBridgePreset(this.value)">
+            <option value="empty" selected>Tom byggeplass (bygg helt selv)</option>
+            <option value="warren">Warren-bro (trekanter)</option>
+            <option value="warrenVert">Warren med vertikaler</option>
+            <option value="pratt">Pratt-bro (diagonaler inn mot midten)</option>
+            <option value="howe">Howe-bro (diagonaler ut fra midten)</option>
+            <option value="parker">Parker-bro (buet overgurt)</option>
+            <option value="camelback">Camelback-bro (5-delt overgurt)</option>
+            <option value="kTruss">K-fagverksbro (korte trykkstaver)</option>
+            <option value="baltimore">Baltimore-bro (understøttet Pratt)</option>
+            <option value="bowstring">Bowstring / buefagverksbro</option>
+            <option value="deckWarren">Underliggende Warren (dekket på toppen)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="section-card">
+        <div class="section-title">Brobyggingsverktøy</div>
+        <div class="tool-grid">
+          <button class="tool-btn active" type="button" data-btool="member" onclick="setBridgeTool('member')">&#9585; Tegn stav</button>
+          <button class="tool-btn" type="button" data-btool="node" onclick="setBridgeTool('node')">&#8853; Ny node</button>
+          <button class="tool-btn" type="button" data-btool="loadNode" onclick="setBridgeTool('loadNode')">&#8595; Lastpunkt</button>
+          <button class="tool-btn" type="button" data-btool="upgrade" onclick="setBridgeTool('upgrade')">&#9881; Endre profil</button>
+          <button class="tool-btn" type="button" data-btool="move" onclick="setBridgeTool('move')">&#10019; Flytt node</button>
+          <button class="tool-btn" type="button" data-btool="pan" onclick="setBridgeTool('pan')">&#9995; Flytt visning</button>
+          <button class="tool-btn danger-tool" type="button" data-btool="delete" onclick="setBridgeTool('delete')">&#10005; Slett</button>
+        </div>
+        <div class="fv-note" id="tool-hint-bro">
+          Dra mellom to noder for å legge til en stav med valgt profil.
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-title">Stavprofil og tåleevne</div>
+        <label class="field">
+          Hulprofil i stål (gjelder nye og endrede staver):
+          <select id="profileSelect">
+            <option value="0">1. Lett (HUP 60x4) – 120 kN | 350 kr/m</option>
+            <option value="1" selected>2. Standard (HUP 100x6) – 310 kN | 750 kr/m</option>
+            <option value="2">3. Kraftig (HUP 140x8) – 620 kN | 1 450 kr/m</option>
+            <option value="3">4. Ekstra tung (HUP 180x10) – 1 050 kN | 2 600 kr/m</option>
+          </select>
+        </label>
+        <button class="fv-btn" type="button" onclick="applyProfileToAll()" style="font-size:0.77rem; justify-content:center;">
+          Bruk valgt profil på alle staver
+        </button>
+        <div class="fv-note">
+          Merk: Lange trykkstaver kan <b>knekke</b> (Eulers knekkformel) og tåler derfor mindre i trykk enn i strekk.
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-title">Hydraulisk prøvemaskin (bruddtest)</div>
+        <label class="field">
+          Lastplassering:
+          <select id="bridgeLoadMode" onchange="onBridgeLoadModeChange()">
+            <option value="midspan" selected>Punktlast midt på broen (x = 12,0 m)</option>
+            <option value="distributed">Jevnt fordelt last over hele brodekket</option>
+            <option value="node">Punktlast på valgt knutepunkt</option>
+          </select>
+        </label>
+        <div id="bridgeTargetNodeRow" class="hidden fv-note" style="color:var(--accent);">
+          Valgt lastpunkt: <b id="bridgeTargetNodeLabel">Midtnode</b> (bruk verktøyet «Lastpunkt» og klikk på en node for å flytte det)
+        </div>
+
+        <label class="field">
+          <span>Påført prøvelast <i>F</i>: <b id="testLoadLabel" style="color:var(--text);">0 kN</b></span>
+          <input type="range" id="testLoadSlider" min="0" max="1500" step="5" value="0" oninput="onTestLoadSliderChange()">
+        </label>
+
+        <div class="row-2">
+          <button class="fv-btn btn-success" type="button" id="btnRunBreakTest" onclick="toggleBreakTest()" style="justify-content:center;">
+            &#9654; Start bruddtest
+          </button>
+          <button class="fv-btn" type="button" onclick="resetBreakTest()" style="justify-content:center;">
+            &#8634; Nullstill (0 kN)
+          </button>
+        </div>
+        <button class="fv-btn btn-warning" type="button" onclick="jumpToFailureLoad()" style="justify-content:center; font-size:0.78rem;">
+          &#9889; Belast direkte til bruddlast
+        </button>
+
+        <button class="fv-btn" type="button" onclick="importBridgeToStatikk()" style="margin-top:2px; justify-content:center;">
+          &#8644; Importer broen til statikk-laboratoriet
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MIDTEN: INTERAKTIVT LERRET -->
+  <div class="canvas-container">
+    <div class="hud-top">
+      <div class="hud-pill">
+        <span><i class="legend-dot" style="background:var(--tension);"></i>Strekk (+)</span>
+        <span><i class="legend-dot" style="background:var(--compression);"></i>Trykk (&minus;)</span>
+        <span><i class="legend-dot" style="background:var(--neutral);"></i>Nullstav (0)</span>
+        <span id="legend-buckling" class="hidden"><i class="legend-dot" style="background:var(--warning);"></i>Høy utnyttelse (&gt;80&nbsp;%)</span>
+      </div>
+
+      <div class="hud-right-group">
+        <div class="zoom-controls" title="Bruk musehjulet for å zoome, og dra med midtre museknapp eller mellomrom for å flytte visningen">
+          <button class="zoom-btn" type="button" onclick="zoomBy(1 / 1.25)" title="Zoom ut (&minus;)">&minus;</button>
+          <button class="zoom-level-btn" type="button" id="zoomLevelBtn" onclick="resetView()" title="Klikk for å tilbakestille zoom og posisjon (100 %)">100 %</button>
+          <button class="zoom-btn" type="button" onclick="zoomBy(1.25)" title="Zoom inn (+)">+</button>
+          <button class="zoom-btn" type="button" onclick="resetView()" title="Tilpass visning (0)" style="font-size:0.75rem;">Tilpass</button>
+        </div>
+        <div class="hud-pill" id="coordDisplay">
+          Koordinat: (0,0 m, 0,0 m)
+        </div>
+      </div>
+    </div>
+
+    <canvas id="simCanvas"></canvas>
+
+    <div class="hud-bottom">
+      <div class="status-banner" id="statusBanner">
+        Tom arbeidsflate. Klikk i rutenettet for å legge til noder, eller velg et eksempel i menyen.
+      </div>
+      <div class="hud-pill fv-hint-pill" style="font-size:0.74rem; color:var(--text-muted);">
+        Musehjul: zoom &bull; Midtknapp / mellomrom: flytt visning
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- UNDER: ANALYSE -->
+<div class="results-grid">
+  <div class="section-card">
+    <div class="section-title" id="rightPanelTitle">Resultater og likevekt</div>
+    <div id="summaryStats">
+      <div class="stat-row"><span>Antall knutepunkter (<i>n</i>):</span><span class="stat-val" id="statNodes">0</span></div>
+      <div class="stat-row"><span>Antall staver (<i>m</i>):</span><span class="stat-val" id="statMembers">0</span></div>
+      <div class="stat-row"><span>Opplagerreaksjoner (<i>r</i>):</span><span class="stat-val" id="statReactions">0</span></div>
+      <div class="stat-row"><span>Telling (<i>m</i> + <i>r</i> mot 2<i>n</i>):</span><span class="stat-val" id="statDeterminacy">-</span></div>
+      <div class="stat-row"><span>Største strekkraft:</span><span class="stat-val" style="color:var(--tension);" id="statMaxT">0,0 kN</span></div>
+      <div class="stat-row"><span>Største trykkraft:</span><span class="stat-val" style="color:var(--compression);" id="statMaxC">0,0 kN</span></div>
+      <div class="stat-row hidden" id="rowBridgeUtil"><span>Høyeste utnyttelse:</span><span class="stat-val" id="statUtil">0 %</span></div>
+      <div class="stat-row hidden" id="rowBridgeBreakLoad"><span>Bruddlast (<i>F</i><sub>brudd</sub>):</span><span class="stat-val" style="color:var(--accent);" id="statBreakLoad">-</span></div>
+      <div class="stat-row hidden" id="rowBridgeCost"><span>Anslått byggekostnad:</span><span class="stat-val" id="statCost">0 kr</span></div>
+      <div class="stat-row hidden" id="rowBridgeRatio"><span>Styrke / kostnad:</span><span class="stat-val" id="statRatio">-</span></div>
+    </div>
+  </div>
+
+  <div class="section-card" id="inspectorCard">
+    <div class="section-title">Valgt stav / node</div>
+    <div id="inspectorContent" style="font-size:0.8rem; color:var(--text-muted); line-height:1.5;">
+      Klikk på en stav eller node i tegningen for å se detaljerte tallverdier, vinkel (<i>&theta;</i>) og kraftdekomponering.
+    </div>
+  </div>
+
+  <div class="section-card" id="externalLoadsCard">
+    <div class="section-title">Påførte ytre krefter</div>
+    <div class="member-list" id="externalLoadsList" style="max-height:130px;">
+      <div style="color:var(--text-muted); font-size:0.78rem;">Ingen ytre krefter lagt til.</div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">Stavkrefter (oversikt)</div>
+    <div class="member-list" id="memberList">
+      <div style="color:var(--text-muted); font-size:0.78rem;">Ingen staver opprettet ennå.</div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">Faglig kobling</div>
+    <div class="formula-box">
+      <b>1. Statisk likevekt:</b><br>
+      For hvert knutepunkt gjelder Newtons 1. lov:<br>
+      <code>&Sigma;F<sub>x</sub> = 0</code> og <code>&Sigma;F<sub>y</sub> = 0</code><br><br>
+      <b>2. Vektordekomponering:</b><br>
+      En skrå stav med vinkel <i>&theta;</i> gir:<br>
+      <code>S<sub>x</sub> = S &middot; cos(&theta;)</code>, <code>S<sub>y</sub> = S &middot; sin(&theta;)</code><br><br>
+      <b>3. Eulers knekkformel:</b><br>
+      <code>P<sub>kr</sub> = &pi;<sup>2</sup>EI / L<sup>2</sup></code> (knekking i trykk).
+    </div>
+  </div>
+</div>
+
+<!-- HJELP -->
+<div class="modal-backdrop" id="helpModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="fvHelpTitle">
+    <h2 id="fvHelpTitle">Slik bruker du FagverkLab</h2>
+    <p>
+      Simuleringen bruker <b>stivhetsmetoden</b> (matrisestatikk) til å løse likevekten (&Sigma;<b>F</b> = <b>0</b>) i alle knutepunktene samtidig, både for statisk bestemte og statisk ubestemte fagverk.
+    </p>
+    <ul>
+      <li><b>Modus 1 &ndash; Statikk-laboratorium:</b> Start på en tom arbeidsflate eller velg et ferdig eksempel. Plasser noder i rutenettet, koble dem med staver, legg på ytre krefter i valgfri vinkel og trykk <i>«Legg på last og beregn krefter»</i>.</li>
+      <li><b>Fjerne ytre krefter:</b> Velg verktøyet <b>Fjern kraft</b> og klikk på noden eller kraftpilen, høyreklikk på kraften, eller klikk <b>&times;</b> i listen <i>«Påførte ytre krefter»</i>.</li>
+      <li><b>Zoom og flytte visningen:</b> Rull med musehjulet for å zoome. Hold inne midtre museknapp (eller mellomromstasten) og dra for å flytte arbeidsflaten, eller bruk knappene øverst i tegneområdet. På nettbrett og mobil kniper du med to fingre for å zoome og drar med to fingre for å flytte.</li>
+      <li><b>Modus 2 &ndash; Broverksted og bruddtest:</b> Bygg din egen bro over den 24 meter brede elva, eller velg en ferdig bro. Den <b>hydrauliske prøvemaskinen</b> øker lasten fra 0 kN til den svakeste staven ryker. Sammenlign <b>bruddlast</b> og <b>styrke per krone</b>.</li>
+      <li><b>Knekking i trykk:</b> Lange trykkstaver tåler mindre på grunn av <b>knekking</b> (<i>P</i><sub>kr</sub> = &pi;<sup>2</sup><i>EI</i> / <i>L</i><sup>2</sup>).</li>
+    </ul>
+    <div style="display:flex; justify-content:flex-end;">
+      <button class="fv-btn btn-primary" type="button" onclick="closeHelp()">Lukk</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- /.fv-app -->
+<script>
+// ============================================================================
+// KONSTANTER OG PROFILER (Hulprofiler i konstruksjonsstål S355)
+// ============================================================================
+const PROFILES = [
+  { name: "Lett rør (HUP 60x4)", area: 8.8e-4, I: 4.5e-7, maxT: 120, maxCBase: 120, costPerM: 350, width: 3 },
+  { name: "Standard (HUP 100x6)", area: 21.8e-4, I: 3.1e-6, maxT: 310, maxCBase: 310, costPerM: 750, width: 5 },
+  { name: "Kraftig (HUP 140x8)", area: 41.0e-4, I: 1.15e-5, maxT: 620, maxCBase: 620, costPerM: 1450, width: 7.5 },
+  { name: "Ekstra tung (HUP 180x10)", area: 66.0e-4, I: 3.1e-5, maxT: 1050, maxCBase: 1050, costPerM: 2600, width: 10 }
+];
+
+const E_STEEL = 210e6; // kN/m^2 (210 GPa)
+const DECK_Q = 1.5; // kN/m: egenvekt av brodekket, fordelt på knutepunktene langs dekket
+
+// Farger (raft-palett for rammen, datafarger for kreftene) og skrift for lerretet
+const FV_FONT = '"Readex Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+const COL = {
+  tension: '#2563EB',      // strekk: blå
+  compression: '#DC2626',  // trykk: rød
+  neutral: '#A2948B',      // nullstav
+  high: '#D97706',         // høy utnyttelse
+  broken: '#7F1D1D',       // stav som har røket
+  load: '#1D1F25',         // ytre krefter og prøvemaskinen
+  loadSoft: 'rgba(29, 31, 37, 0.45)',
+  loadRemove: '#DC2626',
+  reaction: '#15803D',     // opplagerkrefter
+  select: '#C26148',       // valgt / markør
+  selectSoft: 'rgba(194, 97, 72, 0.35)',
+  member: '#5F534D',       // stav uten beregnet kraft
+  node: '#FDFDFD',
+  nodeStroke: '#1D1F25',
+  deckNode: '#A2948B',
+  label: '#7A6860',
+  labelBg: 'rgba(253, 253, 253, 0.92)',
+  gridStrong: 'rgba(29, 31, 37, 0.16)',
+  gridWeak: 'rgba(29, 31, 37, 0.09)',
+  gridFine: 'rgba(29, 31, 37, 0.05)',
+  deckLine: 'rgba(194, 97, 72, 0.45)',
+  water: 'rgba(91, 124, 153, 0.22)',
+  land: '#CFC6BE',
+  landEdge: '#A2948B',
+  supportFill: '#D5CFC9',
+  supportStroke: '#5F534D'
+};
+
+function fmt(x, d = 1) {
+  return x.toFixed(d).replace('.', ',').replace('-', '\u2212');
+}
+const STEEL_DENSITY_KN_M3 = 77.0; // kN/m^3
+
+// ============================================================================
+// TILSTAND (STATE)
+// ============================================================================
+let currentMode = 'statikk';
+
+let statikkState = {
+  gridW: 16,
+  gridH: 10,
+  nodes: [], // {id, x, y, support: 'none'|'pin'|'roller', fx: 0, fy: 0}
+  members: [], // {id, n1, n2, force: 0}
+  tool: 'node',
+  loadActive: false,
+  selectedMemberId: null,
+  selectedNodeId: null,
+  reactions: {}
+};
+
+let bridgeState = {
+  span: 24,
+  minY: -6,
+  maxY: 10,
+  nodes: [],
+  members: [],
+  tool: 'member',
+  testRunning: false,
+  collapsed: false,
+  brokenMemberId: null,
+  failureReason: "",
+  loadMode: 'midspan', // 'midspan' | 'distributed' | 'node'
+  targetNodeId: null,
+  testLoad: 0,
+  predictedBreak: null, // { breakLoad, memberId, mode, valid }
+  selectedMemberId: null,
+  selectedNodeId: null,
+  reactions: {},
+  testTimer: null
+};
+
+const canvas = document.getElementById('simCanvas');
+const ctx = canvas.getContext('2d');
+
+let viewStates = {
+  statikk: { zoom: 1.0, panX: 0, panY: 0 },
+  bro: { zoom: 1.0, panX: 0, panY: 0 }
+};
+
+let viewTransform = { scale: 40, offsetX: 80, offsetY: 400, baseScale: 40 };
+let hoverGrid = null;
+let hoverNode = null;
+let hoverMember = null;
+let hoverLoadNode = null;
+let dragStartNode = null;
+let draggingNode = null;
+let isPanning = false;
+let panLastPos = { x: 0, y: 0 };
+let rightDownPos = null;
+let spacePressed = false;
+let appHovered = false;
+let canvasHovered = false;
+let lastPointerType = 'mouse';
+const activePointers = new Map();
+let pinch = null;
+
+// ============================================================================
+// INITIALISERING
+// ============================================================================
+function init() {
+  clearStatikk(true);
+  loadBridgePreset('empty', true);
+  window.addEventListener('resize', resizeCanvas);
+  if (window.ResizeObserver) new ResizeObserver(resizeCanvas).observe(canvas.parentElement);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
+  setupKeyboardShortcuts();
+  resizeCanvas();
+  updateUI();
+}
+
+function resizeCanvas() {
+  const rect = canvas.parentElement.getBoundingClientRect();
+  canvas.width = rect.width * window.devicePixelRatio;
+  canvas.height = rect.height * window.devicePixelRatio;
+  ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+  render();
+}
+
+function switchMode(mode) {
+  currentMode = mode;
+  document.getElementById('tab-statikk').classList.toggle('active', mode === 'statikk');
+  document.getElementById('tab-bro').classList.toggle('active', mode === 'bro');
+
+  document.getElementById('controls-statikk').classList.toggle('hidden', mode !== 'statikk');
+  document.getElementById('controls-bro').classList.toggle('hidden', mode !== 'bro');
+
+  document.getElementById('legend-buckling').classList.toggle('hidden', mode !== 'bro');
+  document.getElementById('rowBridgeUtil').classList.toggle('hidden', mode !== 'bro');
+  document.getElementById('rowBridgeBreakLoad').classList.toggle('hidden', mode !== 'bro');
+  document.getElementById('rowBridgeCost').classList.toggle('hidden', mode !== 'bro');
+  document.getElementById('rowBridgeRatio').classList.toggle('hidden', mode !== 'bro');
+  document.getElementById('externalLoadsCard').classList.toggle('hidden', mode !== 'statikk');
+
+  if (mode === 'bro') {
+    recalcBridgeStatic();
+  }
+  updateZoomLabel();
+  updateCursor();
+  updateUI();
+  render();
+}
+
+// ============================================================================
+// ZOOM & PANORERING
+// ============================================================================
+function getActiveView() {
+  return viewStates[currentMode];
+}
+
+function updateZoomLabel() {
+  const pct = Math.round(getActiveView().zoom * 100);
+  document.getElementById('zoomLevelBtn').textContent = `${pct} %`;
+}
+
+function zoomAtScreenPoint(factor, sx, sy) {
+  computeTransform();
+  const vs = getActiveView();
+  const oldZoom = vs.zoom;
+  const newZoom = Math.max(0.4, Math.min(6.0, oldZoom * factor));
+  if (Math.abs(newZoom - oldZoom) < 1e-6) return;
+
+  const worldPt = screenToWorld(sx, sy);
+  vs.zoom = newZoom;
+
+  const w = canvas.width / window.devicePixelRatio;
+  const h = canvas.height / window.devicePixelRatio;
+  const cx = w / 2;
+  const cy = h / 2;
+  const newScale = viewTransform.baseScale * newZoom;
+
+  let baseOffsetX, baseOffsetY;
+  if (currentMode === 'statikk') {
+    baseOffsetX = (w - statikkState.gridW * viewTransform.baseScale) / 2;
+    baseOffsetY = h - (h - statikkState.gridH * viewTransform.baseScale) / 2;
+  } else {
+    baseOffsetX = (w - 24 * viewTransform.baseScale) / 2;
+    baseOffsetY = (h - 16 * viewTransform.baseScale) / 2 + 10 * viewTransform.baseScale;
+  }
+
+  vs.panX = sx - worldPt.x * newScale - (cx + (baseOffsetX - cx) * newZoom);
+  vs.panY = sy + worldPt.y * newScale - (cy + (baseOffsetY - cy) * newZoom);
+
+  updateZoomLabel();
+  render();
+}
+
+function zoomBy(factor) {
+  const w = canvas.width / window.devicePixelRatio;
+  const h = canvas.height / window.devicePixelRatio;
+  zoomAtScreenPoint(factor, w / 2, h / 2);
+}
+
+function resetView() {
+  const vs = getActiveView();
+  vs.zoom = 1.0;
+  vs.panX = 0;
+  vs.panY = 0;
+  updateZoomLabel();
+  render();
+}
+
+function updateCursor() {
+  const activeTool = currentMode === 'statikk' ? statikkState.tool : bridgeState.tool;
+  if (isPanning) {
+    canvas.style.cursor = 'grabbing';
+  } else if (activeTool === 'pan' || spacePressed) {
+    canvas.style.cursor = 'grab';
+  } else if (activeTool === 'move') {
+    canvas.style.cursor = hoverNode ? 'move' : 'default';
+  } else if (['removeLoad', 'delete', 'support', 'load', 'upgrade', 'loadNode'].includes(activeTool)) {
+    canvas.style.cursor = (hoverNode || hoverMember || hoverLoadNode) ? 'pointer' : 'crosshair';
+  } else {
+    canvas.style.cursor = 'crosshair';
+  }
+}
+
+function setupKeyboardShortcuts() {
+  const appRoot = document.getElementById('fvApp');
+  appRoot.addEventListener('pointerenter', () => { appHovered = true; });
+  appRoot.addEventListener('pointerleave', () => { appHovered = false; });
+  canvas.addEventListener('pointerenter', () => { canvasHovered = true; });
+  canvas.addEventListener('pointerleave', () => {
+    canvasHovered = false;
+    if (spacePressed) { spacePressed = false; updateCursor(); }
+  });
+  document.getElementById('helpModal').addEventListener('click', e => {
+    if (e.target.id === 'helpModal') closeHelp();
+  });
+
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeHelp();
+    const tag = document.activeElement?.tagName;
+    if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+    // Snarveiene gjelder bare når musa er over simuleringen, så de ikke stjeler tastene fra resten av siden
+    if (!appHovered) return;
+
+    if (e.code === 'Space') {
+      if (!canvasHovered) return;
+      e.preventDefault();
+      if (!spacePressed) {
+        spacePressed = true;
+        updateCursor();
+      }
+    } else if (e.key === '+' || e.key === '=') {
+      zoomBy(1.2);
+    } else if (e.key === '-') {
+      zoomBy(1 / 1.2);
+    } else if (e.key === '0') {
+      resetView();
+    } else if ((e.key === 'Delete' || e.key === 'Backspace') && currentMode === 'statikk') {
+      if (statikkState.selectedNodeId) {
+        const n = statikkState.nodes.find(x => x.id === statikkState.selectedNodeId);
+        if (n && hasExternalLoad(n) && (statikkState.tool === 'load' || statikkState.tool === 'removeLoad')) {
+          removeLoadFromNode(n.id);
+        }
+      }
+    }
+  });
+
+  window.addEventListener('keyup', e => {
+    if (e.code === 'Space') {
+      spacePressed = false;
+      updateCursor();
+    }
+  });
+}
+
+// ============================================================================
+// LINEÆR ALGEBRA LØSER (GAUSS-ELIMINASJON MED PARTIELL PIVOTERING)
+// ============================================================================
+function solveLinearSystem(A, b) {
+  const n = b.length;
+  let maxDiag = 0;
+  for (let i = 0; i < n; i++) {
+    if (Math.abs(A[i][i]) > maxDiag) maxDiag = Math.abs(A[i][i]);
+  }
+  const tol = Math.max(1e-9, maxDiag * 1e-8);
+
+  const M = A.map((row, i) => [...row, b[i]]);
+
+  for (let i = 0; i < n; i++) {
+    let maxRow = i;
+    for (let k = i + 1; k < n; k++) {
+      if (Math.abs(M[k][i]) > Math.abs(M[maxRow][i])) {
+        maxRow = k;
+      }
+    }
+    [M[i], M[maxRow]] = [M[maxRow], M[i]];
+
+    if (Math.abs(M[i][i]) < tol) {
+      return null;
+    }
+
+    for (let k = i + 1; k < n; k++) {
+      const factor = M[k][i] / M[i][i];
+      for (let j = i; j <= n; j++) {
+        M[k][j] -= factor * M[i][j];
+      }
+    }
+  }
+
+  const x = new Array(n).fill(0);
+  for (let i = n - 1; i >= 0; i--) {
+    let sum = 0;
+    for (let j = i + 1; j < n; j++) {
+      sum += M[i][j] * x[j];
+    }
+    x[i] = (M[i][n] - sum) / M[i][i];
+  }
+  return x;
+}
+
+// ============================================================================
+// DIREKTE STIVHETSMETODE FOR 2D FAGVERK
+// ============================================================================
+function solveTrussFEA(nodes, members, externalLoads, useProfileEA = false) {
+  if (nodes.length < 2 || members.length < 1) {
+    return { ok: false, reason: "For få noder eller staver til å danne et fagverk." };
+  }
+
+  const nodeIndexMap = new Map();
+  nodes.forEach((n, idx) => nodeIndexMap.set(n.id, idx));
+
+  const dof = nodes.length * 2;
+  const K = Array.from({ length: dof }, () => new Array(dof).fill(0));
+  const F = new Array(dof).fill(0);
+
+  nodes.forEach((n, idx) => {
+    const load = externalLoads[n.id] || { fx: 0, fy: 0 };
+    F[2 * idx] += load.fx;
+    F[2 * idx + 1] += load.fy;
+  });
+
+  for (const m of members) {
+    if (m.broken) continue;
+    const i1 = nodeIndexMap.get(m.n1);
+    const i2 = nodeIndexMap.get(m.n2);
+    if (i1 === undefined || i2 === undefined) continue;
+
+    const n1 = nodes[i1];
+    const n2 = nodes[i2];
+    const dx = n2.x - n1.x;
+    const dy = n2.y - n1.y;
+    const L = Math.hypot(dx, dy);
+    if (L < 1e-6) continue;
+
+    const c = dx / L;
+    const s = dy / L;
+    const EA = useProfileEA ? (E_STEEL * PROFILES[m.profile ?? 1].area) : 100000;
+    const kVal = EA / L;
+
+    const cc = c * c * kVal;
+    const ss = s * s * kVal;
+    const cs = c * s * kVal;
+
+    const d = [2 * i1, 2 * i1 + 1, 2 * i2, 2 * i2 + 1];
+    const ke = [
+      [ cc,  cs, -cc, -cs],
+      [ cs,  ss, -cs, -ss],
+      [-cc, -cs,  cc,  cs],
+      [-cs, -ss,  cs,  ss]
+    ];
+
+    for (let r = 0; r < 4; r++) {
+      for (let col = 0; col < 4; col++) {
+        K[d[r]][d[col]] += ke[r][col];
+      }
+    }
+  }
+
+  const constrained = new Set();
+  nodes.forEach((n, idx) => {
+    if (n.support === 'pin') {
+      constrained.add(2 * idx);
+      constrained.add(2 * idx + 1);
+    } else if (n.support === 'roller') {
+      constrained.add(2 * idx + 1);
+    }
+  });
+
+  if (constrained.size < 3) {
+    return { ok: false, reason: "Ustabilt: Krever minst ett fast opplager (△) og ett rulleopplager (○)." };
+  }
+
+  const freeDofs = [];
+  for (let i = 0; i < dof; i++) {
+    if (!constrained.has(i)) freeDofs.push(i);
+  }
+
+  const U = new Array(dof).fill(0);
+
+  if (freeDofs.length > 0) {
+    const K_red = freeDofs.map(r => freeDofs.map(c => K[r][c]));
+    const F_red = freeDofs.map(r => F[r]);
+
+    const U_red = solveLinearSystem(K_red, F_red);
+    if (!U_red) {
+      return { ok: false, reason: "Ustabil mekanisme! Konstruksjonen mangler avstivende trekanter eller har løse noder." };
+    }
+
+    freeDofs.forEach((d, idx) => { U[d] = U_red[idx]; });
+
+    const maxDisp = Math.max(...U.map(Math.abs));
+    if (maxDisp > 2.5) {
+      return { ok: false, reason: "Konstruksjonen er en ustabil mekanisme som kollapser under last." };
+    }
+  }
+
+  const forces = new Map();
+  for (const m of members) {
+    if (m.broken) {
+      forces.set(m.id, 0);
+      continue;
+    }
+    const i1 = nodeIndexMap.get(m.n1);
+    const i2 = nodeIndexMap.get(m.n2);
+    const n1 = nodes[i1];
+    const n2 = nodes[i2];
+    const dx = n2.x - n1.x;
+    const dy = n2.y - n1.y;
+    const L = Math.hypot(dx, dy);
+    const c = dx / L;
+    const s = dy / L;
+    const EA = useProfileEA ? (E_STEEL * PROFILES[m.profile ?? 1].area) : 100000;
+
+    const elongation = (U[2 * i2] - U[2 * i1]) * c + (U[2 * i2 + 1] - U[2 * i1 + 1]) * s;
+    let axialForce = (EA / L) * elongation;
+    if (Math.abs(axialForce) < 1e-4) axialForce = 0;
+    forces.set(m.id, axialForce);
+  }
+
+  const reactions = new Map();
+  nodes.forEach((n, idx) => {
+    if (n.support !== 'none') {
+      let rx = -F[2 * idx];
+      let ry = -F[2 * idx + 1];
+      for (let j = 0; j < dof; j++) {
+        rx += K[2 * idx][j] * U[j];
+        ry += K[2 * idx + 1][j] * U[j];
+      }
+      if (Math.abs(rx) < 1e-4) rx = 0;
+      if (Math.abs(ry) < 1e-4) ry = 0;
+      reactions.set(n.id, { rx, ry });
+    }
+  });
+
+  return { ok: true, forces, reactions, displacements: U };
+}
+
+// ============================================================================
+// MODUS 1: STATIKK-LABORATORIUM LOGIKK
+// ============================================================================
+function hasExternalLoad(node) {
+  return Math.hypot(node?.fx || 0, node?.fy || 0) > 0.01;
+}
+
+function setTool(tool) {
+  statikkState.tool = tool;
+  document.querySelectorAll('#controls-statikk .tool-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tool === tool);
+  });
+
+  const hints = {
+    node: "Klikk i rutenettet for å plassere et nytt knutepunkt.",
+    member: "Dra fra én node til en annen for å opprette en stav.",
+    load: "Klikk på en node for å påføre ytre kraft (klikk igjen med lik kraft for å fjerne).",
+    removeLoad: "Klikk på en node eller en kraftpil for å fjerne den ytre kraften.",
+    support: "Klikk på en node for å veksle opplager: Fast (△) → Rulle (○) → Fri.",
+    move: "Dra en node til et nytt rutenettpunkt for å endre geometrien.",
+    pan: "Dra i arbeidsflaten for å flytte visningen (bruk musehjul for å zoome).",
+    delete: "Klikk på en stav eller en node for å slette den."
+  };
+  document.getElementById('tool-hint-statikk').textContent = hints[tool] || "";
+  updateCursor();
+  render();
+}
+
+function setLoadAngle(deg) {
+  document.getElementById('loadAngle').value = deg;
+  onLoadInputChange();
+}
+
+function onLoadInputChange() {
+  if (statikkState.selectedNodeId) {
+    const n = statikkState.nodes.find(x => x.id === statikkState.selectedNodeId);
+    if (n) {
+      applyLoadInputsToNode(n);
+      if (statikkState.loadActive) {
+        runStatikkCalculation();
+      } else {
+        updateUI();
+        render();
+      }
+    }
+  }
+}
+
+function applyLoadInputsToNode(node) {
+  const mag = parseFloat(document.getElementById('loadMagnitude').value) || 0;
+  const deg = parseFloat(document.getElementById('loadAngle').value) || 0;
+  const rad = (deg * Math.PI) / 180;
+  node.fx = Math.round(mag * Math.cos(rad) * 100) / 100;
+  node.fy = Math.round(mag * Math.sin(rad) * 100) / 100;
+}
+
+function syncLoadInputsFromNode(node) {
+  const mag = Math.hypot(node.fx || 0, node.fy || 0);
+  if (mag > 0.01) {
+    document.getElementById('loadMagnitude').value = Math.round(mag * 10) / 10;
+    const deg = Math.round(Math.atan2(node.fy, node.fx) * 180 / Math.PI);
+    document.getElementById('loadAngle').value = deg;
+  }
+}
+
+function removeLoadFromNode(nodeId) {
+  const n = statikkState.nodes.find(x => x.id === nodeId);
+  if (!n) return;
+  n.fx = 0;
+  n.fy = 0;
+  if (statikkState.loadActive) {
+    runStatikkCalculation();
+  } else {
+    updateUI();
+    render();
+  }
+  setStatus(`Ytre kraft fjernet fra node #${nodeId}.`, "");
+}
+
+function removeSelectedNodeLoad() {
+  if (statikkState.selectedNodeId) {
+    removeLoadFromNode(statikkState.selectedNodeId);
+  }
+}
+
+function removeAllStatikkLoads() {
+  statikkState.nodes.forEach(n => {
+    n.fx = 0;
+    n.fy = 0;
+  });
+  if (statikkState.loadActive) {
+    runStatikkCalculation();
+  } else {
+    updateUI();
+    render();
+  }
+  setStatus("Alle ytre krefter er fjernet fra fagverket.", "");
+}
+
+function resizeGrid() {
+  statikkState.gridW = parseInt(document.getElementById('gridWidth').value);
+  statikkState.gridH = parseInt(document.getElementById('gridHeight').value);
+  resetView();
+}
+
+function clearStatikk(silent = false) {
+  statikkState.nodes = [];
+  statikkState.members = [];
+  statikkState.loadActive = false;
+  statikkState.reactions = {};
+  statikkState.selectedMemberId = null;
+  statikkState.selectedNodeId = null;
+  document.getElementById('statikkPreset').value = "";
+  updateLoadButtonUI();
+  if (!silent) {
+    setStatus("Tom arbeidsflate. Klikk i rutenettet for å legge til noder, eller velg et eksempel i menyen.", "");
+    updateUI();
+    render();
+  }
+}
+
+function toggleStatikkLoad() {
+  if (statikkState.loadActive) {
+    statikkState.loadActive = false;
+    statikkState.members.forEach(m => m.force = 0);
+    statikkState.reactions = {};
+    updateLoadButtonUI();
+    setStatus("Kraftvisning skjult. Bygg videre eller trykk «Legg på last» for å beregne på nytt.", "");
+    updateUI();
+    render();
+    return;
+  }
+
+  runStatikkCalculation();
+}
+
+function runStatikkCalculation() {
+  const loads = {};
+  statikkState.nodes.forEach(n => {
+    loads[n.id] = { fx: n.fx || 0, fy: n.fy || 0 };
+  });
+
+  const res = solveTrussFEA(statikkState.nodes, statikkState.members, loads, false);
+  if (!res.ok) {
+    statikkState.members.forEach(m => m.force = 0);
+    statikkState.reactions = {};
+    setStatus("Kan ikke beregne: " + res.reason, "err");
+    updateUI();
+    render();
+    return;
+  }
+
+  statikkState.loadActive = true;
+  statikkState.members.forEach(m => {
+    m.force = res.forces.get(m.id) || 0;
+  });
+  statikkState.reactions = {};
+  res.reactions.forEach((val, key) => {
+    statikkState.reactions[key] = val;
+  });
+
+  updateLoadButtonUI();
+  setStatus("Statisk likevekt beregnet! Blå = Strekk (+), Rød = Trykk (−), Grå = Nullstav (0).", "ok");
+  updateUI();
+  render();
+}
+
+function updateLoadButtonUI() {
+  const btn = document.getElementById('btnToggleLoad');
+  if (statikkState.loadActive) {
+    btn.innerHTML = "&#9632; Skjul krefter (nullstill lastvisning)";
+    btn.classList.remove('btn-primary');
+    btn.classList.add('btn-danger');
+  } else {
+    btn.innerHTML = "&#9654; Legg på last og beregn krefter";
+    btn.classList.remove('btn-danger');
+    btn.classList.add('btn-primary');
+  }
+}
+
+function loadStatikkPreset(name) {
+  if (!name) {
+    clearStatikk();
+    return;
+  }
+  statikkState.loadActive = false;
+  statikkState.selectedMemberId = null;
+  statikkState.selectedNodeId = null;
+  statikkState.reactions = {};
+  document.getElementById('gridStep').value = "1";
+
+  if (name === 'simpleTriangle') {
+    statikkState.gridW = 12;
+    statikkState.gridH = 8;
+    statikkState.nodes = [
+      { id: 1, x: 2, y: 2, support: 'pin', fx: 0, fy: 0 },
+      { id: 2, x: 10, y: 2, support: 'roller', fx: 0, fy: 0 },
+      { id: 3, x: 6, y: 6, support: 'none', fx: 0, fy: -20 }
+    ];
+    statikkState.members = [
+      { id: 1, n1: 1, n2: 2, force: 0 },
+      { id: 2, n1: 1, n2: 3, force: 0 },
+      { id: 3, n1: 2, n2: 3, force: 0 }
+    ];
+  } else if (name === 'warren3') {
+    statikkState.gridW = 16;
+    statikkState.gridH = 10;
+    statikkState.nodes = [
+      { id: 1, x: 2, y: 2, support: 'pin', fx: 0, fy: 0 },
+      { id: 2, x: 6, y: 2, support: 'none', fx: 0, fy: -15 },
+      { id: 3, x: 10, y: 2, support: 'none', fx: 0, fy: -15 },
+      { id: 4, x: 14, y: 2, support: 'roller', fx: 0, fy: 0 },
+      { id: 5, x: 4, y: 6, support: 'none', fx: 0, fy: 0 },
+      { id: 6, x: 8, y: 6, support: 'none', fx: 0, fy: 0 },
+      { id: 7, x: 12, y: 6, support: 'none', fx: 0, fy: 0 }
+    ];
+    statikkState.members = [
+      { id: 1, n1: 1, n2: 2, force: 0 },
+      { id: 2, n1: 2, n2: 3, force: 0 },
+      { id: 3, n1: 3, n2: 4, force: 0 },
+      { id: 4, n1: 5, n2: 6, force: 0 },
+      { id: 5, n1: 6, n2: 7, force: 0 },
+      { id: 6, n1: 1, n2: 5, force: 0 },
+      { id: 7, n1: 5, n2: 2, force: 0 },
+      { id: 8, n1: 2, n2: 6, force: 0 },
+      { id: 9, n1: 6, n2: 3, force: 0 },
+      { id: 10, n1: 3, n2: 7, force: 0 },
+      { id: 11, n1: 7, n2: 4, force: 0 }
+    ];
+  } else if (name === 'pratt4') {
+    statikkState.gridW = 20;
+    statikkState.gridH = 10;
+    statikkState.nodes = [
+      { id: 1, x: 2, y: 2, support: 'pin', fx: 0, fy: 0 },
+      { id: 2, x: 6, y: 2, support: 'none', fx: 0, fy: -10 },
+      { id: 3, x: 10, y: 2, support: 'none', fx: 0, fy: -20 },
+      { id: 4, x: 14, y: 2, support: 'none', fx: 0, fy: -10 },
+      { id: 5, x: 18, y: 2, support: 'roller', fx: 0, fy: 0 },
+      { id: 6, x: 6, y: 6, support: 'none', fx: 0, fy: 0 },
+      { id: 7, x: 10, y: 6, support: 'none', fx: 0, fy: 0 },
+      { id: 8, x: 14, y: 6, support: 'none', fx: 0, fy: 0 }
+    ];
+    statikkState.members = [
+      { id: 1, n1: 1, n2: 2, force: 0 },
+      { id: 2, n1: 2, n2: 3, force: 0 },
+      { id: 3, n1: 3, n2: 4, force: 0 },
+      { id: 4, n1: 4, n2: 5, force: 0 },
+      { id: 5, n1: 6, n2: 7, force: 0 },
+      { id: 6, n1: 7, n2: 8, force: 0 },
+      { id: 7, n1: 1, n2: 6, force: 0 },
+      { id: 8, n1: 6, n2: 2, force: 0 },
+      { id: 9, n1: 6, n2: 3, force: 0 },
+      { id: 10, n1: 7, n2: 3, force: 0 },
+      { id: 11, n1: 8, n2: 3, force: 0 },
+      { id: 12, n1: 8, n2: 4, force: 0 },
+      { id: 13, n1: 8, n2: 5, force: 0 }
+    ];
+  } else if (name === 'cantilever') {
+    statikkState.gridW = 16;
+    statikkState.gridH = 10;
+    statikkState.nodes = [
+      { id: 1, x: 2, y: 2, support: 'pin', fx: 0, fy: 0 },
+      { id: 2, x: 2, y: 6, support: 'pin', fx: 0, fy: 0 },
+      { id: 3, x: 6, y: 2, support: 'none', fx: 0, fy: 0 },
+      { id: 4, x: 6, y: 6, support: 'none', fx: 0, fy: 0 },
+      { id: 5, x: 10, y: 2, support: 'none', fx: 0, fy: 0 },
+      { id: 6, x: 10, y: 6, support: 'none', fx: 0, fy: 0 },
+      { id: 7, x: 14, y: 4, support: 'none', fx: 0, fy: -25 }
+    ];
+    statikkState.members = [
+      { id: 1, n1: 1, n2: 3, force: 0 },
+      { id: 2, n1: 3, n2: 5, force: 0 },
+      { id: 3, n1: 2, n2: 4, force: 0 },
+      { id: 4, n1: 4, n2: 6, force: 0 },
+      { id: 5, n1: 3, n2: 4, force: 0 },
+      { id: 6, n1: 5, n2: 6, force: 0 },
+      { id: 7, n1: 1, n2: 4, force: 0 },
+      { id: 8, n1: 3, n2: 6, force: 0 },
+      { id: 9, n1: 5, n2: 7, force: 0 },
+      { id: 10, n1: 6, n2: 7, force: 0 }
+    ];
+  }
+
+  document.getElementById('gridWidth').value = statikkState.gridW;
+  document.getElementById('gridHeight').value = statikkState.gridH;
+  resetView();
+  updateLoadButtonUI();
+  setStatus("Eksempel lastet inn. Trykk «Legg på last og beregn krefter» for å se resultatene.", "");
+  updateUI();
+  render();
+}
+
+// ============================================================================
+// MODUS 2: BROVERKSTED & HYDRAULISK PRØVEMASKIN (GRADVIS BRUDDTEST)
+// ============================================================================
+function setBridgeTool(tool) {
+  bridgeState.tool = tool;
+  document.querySelectorAll('#controls-bro .tool-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.btool === tool);
+  });
+
+  const hints = {
+    member: "Dra mellom to noder for å legge til en stav med valgt dimensjon.",
+    node: "Klikk i rutenettet over elven for å plassere et nytt knutepunkt.",
+    loadNode: "Klikk på en node i broen for å feste punktlasten fra prøvemaskinen der.",
+    upgrade: "Klikk på en eksisterende stav for å gi den valgt dimensjon.",
+    move: "Dra en fri node for å endre broens form (opplagre er låst).",
+    pan: "Dra i arbeidsflaten for å flytte visningen (bruk musehjul for å zoome).",
+    delete: "Klikk på en stav eller fri node for å fjerne den."
+  };
+  document.getElementById('tool-hint-bro').textContent = hints[tool] || "";
+  updateCursor();
+}
+
+function getDefaultMidspanTargetNode() {
+  const freeNodes = bridgeState.nodes.filter(n => n.support === 'none');
+  if (freeNodes.length === 0) return null;
+  const deckFree = freeNodes.filter(n => Math.abs(n.y) < 0.05);
+  const pool = deckFree.length > 0 ? deckFree : freeNodes;
+  return pool.reduce((best, curr) => {
+    if (!best) return curr;
+    return Math.abs(curr.x - 12) < Math.abs(best.x - 12) ? curr : best;
+  }, null);
+}
+
+function onBridgeLoadModeChange() {
+  bridgeState.loadMode = document.getElementById('bridgeLoadMode').value;
+  const targetRow = document.getElementById('bridgeTargetNodeRow');
+  if (bridgeState.loadMode === 'node') {
+    targetRow.classList.remove('hidden');
+    if (!bridgeState.targetNodeId || !bridgeState.nodes.some(n => n.id === bridgeState.targetNodeId && n.support === 'none')) {
+      const def = getDefaultMidspanTargetNode();
+      bridgeState.targetNodeId = def ? def.id : null;
+    }
+  } else {
+    targetRow.classList.add('hidden');
+  }
+  resetBreakTest();
+}
+
+function onTestLoadSliderChange() {
+  stopBreakTestTimer();
+  bridgeState.testRunning = false;
+  document.getElementById('btnRunBreakTest').innerHTML = "&#9654; Start bruddtest";
+
+  const val = parseFloat(document.getElementById('testLoadSlider').value) || 0;
+  bridgeState.testLoad = val;
+  bridgeState.collapsed = false;
+  bridgeState.brokenMemberId = null;
+  bridgeState.failureReason = "";
+  bridgeState.members.forEach(m => { m.broken = false; });
+
+  recalcBridgeStatic();
+  if (!bridgeState.collapsed) {
+    setStatus(`Prøvemaskin satt til F = ${val.toFixed(0)} kN. Trykk «Start bruddtest» for gradvis belastning til brudd.`, "");
+  }
+  updateUI();
+  render();
+}
+
+function applyProfileToAll() {
+  const prof = parseInt(document.getElementById('profileSelect').value);
+  bridgeState.members.forEach(m => {
+    m.profile = prof;
+    m.broken = false;
+  });
+  resetBreakTest();
+}
+
+function getMemberCapacities(m, nodes) {
+  const n1 = nodes.find(n => n.id === m.n1);
+  const n2 = nodes.find(n => n.id === m.n2);
+  const L = Math.hypot(n2.x - n1.x, n2.y - n1.y);
+  const prof = PROFILES[m.profile ?? 1];
+
+  const maxTension = prof.maxT;
+  const eulerBuckling = (Math.PI * Math.PI * E_STEEL * prof.I) / (L * L);
+  const buckles = eulerBuckling * 0.72 < prof.maxCBase;
+  const maxCompression = Math.min(prof.maxCBase, eulerBuckling * 0.72);
+  // Korte, kraftige staver når trykkgrensen til profilen før de knekker
+  const compMode = buckles ? 'knekking i trykk' : 'trykkbrudd';
+  return { L, maxTension, maxCompression, compMode };
+}
+
+function buildBridgeLoadVector(appliedForce) {
+  const loads = {};
+  bridgeState.nodes.forEach(n => {
+    loads[n.id] = { fx: 0, fy: 0 };
+  });
+
+  const deckNodes = bridgeState.nodes
+    .filter(n => Math.abs(n.y) < 0.05)
+    .sort((a, b) => a.x - b.x);
+
+  // Egenvekt av brodekket: DECK_Q kN per meter, fordelt på knutepunktene langs dekket
+  for (let i = 0; i < deckNodes.length - 1; i++) {
+    const segW = DECK_Q * (deckNodes[i + 1].x - deckNodes[i].x);
+    loads[deckNodes[i].id].fy -= segW / 2;
+    loads[deckNodes[i + 1].id].fy -= segW / 2;
+  }
+
+  // Egenvekt av stålprofiler (også en stav som har røket: beregningen bruker alltid den hele broen)
+  bridgeState.members.forEach(m => {
+    const n1 = bridgeState.nodes.find(n => n.id === m.n1);
+    const n2 = bridgeState.nodes.find(n => n.id === m.n2);
+    if (!n1 || !n2) return;
+    const L = Math.hypot(n2.x - n1.x, n2.y - n1.y);
+    const prof = PROFILES[m.profile ?? 1];
+    const weight = L * prof.area * STEEL_DENSITY_KN_M3;
+    loads[n1.id].fy -= weight / 2;
+    loads[n2.id].fy -= weight / 2;
+  });
+
+  if (appliedForce <= 0) return loads;
+
+  if (bridgeState.loadMode === 'midspan') {
+    const midX = bridgeState.span / 2; // 12.0 m
+    if (deckNodes.length >= 2) {
+      let placed = false;
+      for (let i = 0; i < deckNodes.length - 1; i++) {
+        const left = deckNodes[i];
+        const right = deckNodes[i + 1];
+        if (midX >= left.x - 1e-6 && midX <= right.x + 1e-6) {
+          const seg = right.x - left.x;
+          const t = seg > 0 ? (midX - left.x) / seg : 0;
+          loads[left.id].fy -= appliedForce * (1 - t);
+          loads[right.id].fy -= appliedForce * t;
+          placed = true;
+          break;
+        }
+      }
+      if (!placed) {
+        const fallback = getDefaultMidspanTargetNode();
+        if (fallback) loads[fallback.id].fy -= appliedForce;
+      }
+    } else {
+      const fallback = getDefaultMidspanTargetNode();
+      if (fallback) loads[fallback.id].fy -= appliedForce;
+    }
+  } else if (bridgeState.loadMode === 'distributed') {
+    if (deckNodes.length >= 2) {
+      const totalDeckSpan = deckNodes[deckNodes.length - 1].x - deckNodes[0].x;
+      if (totalDeckSpan > 0) {
+        const q = appliedForce / totalDeckSpan; // kN/m
+        for (let i = 0; i < deckNodes.length - 1; i++) {
+          const segLen = deckNodes[i + 1].x - deckNodes[i].x;
+          const segForce = q * segLen;
+          loads[deckNodes[i].id].fy -= segForce / 2;
+          loads[deckNodes[i + 1].id].fy -= segForce / 2;
+        }
+      }
+    } else {
+      const fallback = getDefaultMidspanTargetNode();
+      if (fallback) loads[fallback.id].fy -= appliedForce;
+    }
+  } else if (bridgeState.loadMode === 'node') {
+    let target = bridgeState.nodes.find(n => n.id === bridgeState.targetNodeId && n.support === 'none');
+    if (!target) {
+      target = getDefaultMidspanTargetNode();
+      if (target) bridgeState.targetNodeId = target.id;
+    }
+    if (target) {
+      loads[target.id].fy -= appliedForce;
+    }
+  }
+
+  return loads;
+}
+
+// Beregner eksakt bruddlast (kN) ved lineær superposisjon av egenvekt + prøvelast
+function computeExactBreakLoad() {
+  if (bridgeState.members.length === 0) return null;
+
+  const cleanMembers = bridgeState.members.map(m => ({ ...m, broken: false }));
+  const res0 = solveTrussFEA(bridgeState.nodes, cleanMembers, buildBridgeLoadVector(0), true);
+  if (!res0.ok) {
+    return { valid: false, reason: res0.reason };
+  }
+
+  // Sjekk om broen allerede ryker under egenvekt (F = 0)
+  for (const m of cleanMembers) {
+    const f0 = res0.forces.get(m.id) || 0;
+    const cap = getMemberCapacities(m, bridgeState.nodes);
+    const util0 = f0 >= 0 ? (f0 / cap.maxTension) : (Math.abs(f0) / cap.maxCompression);
+    if (util0 > 1.0) {
+      return {
+        valid: true,
+        breakLoad: 0,
+        memberId: m.id,
+        mode: f0 >= 0 ? "strekkbrudd (egenvekt)" : cap.compMode + " (egenvekt)"
+      };
+    }
+  }
+
+  const refF = 100;
+  const res100 = solveTrussFEA(bridgeState.nodes, cleanMembers, buildBridgeLoadVector(refF), true);
+  if (!res100.ok) {
+    return { valid: false, reason: res100.reason };
+  }
+
+  let minBreakF = Infinity;
+  let criticalMemberId = null;
+  let criticalMode = "";
+
+  for (const m of cleanMembers) {
+    const f0 = res0.forces.get(m.id) || 0;
+    const f100 = res100.forces.get(m.id) || 0;
+    const slope = (f100 - f0) / refF; // kN stavkraft per kN prøvelast
+    if (Math.abs(slope) < 1e-9) continue;
+
+    const cap = getMemberCapacities(m, bridgeState.nodes);
+
+    if (slope > 0) {
+      // Staven går mot strekk (+cap.maxTension)
+      const fFail = (cap.maxTension - f0) / slope;
+      if (fFail >= 0 && fFail < minBreakF) {
+        minBreakF = fFail;
+        criticalMemberId = m.id;
+        criticalMode = "strekkbrudd";
+      }
+    } else {
+      // Staven går mot trykk (-cap.maxCompression)
+      const fFail = (-cap.maxCompression - f0) / slope;
+      if (fFail >= 0 && fFail < minBreakF) {
+        minBreakF = fFail;
+        criticalMemberId = m.id;
+        criticalMode = cap.compMode;
+      }
+    }
+  }
+
+  if (!isFinite(minBreakF)) return null;
+
+  return {
+    valid: true,
+    breakLoad: Math.max(0, minBreakF),
+    memberId: criticalMemberId,
+    mode: criticalMode
+  };
+}
+
+function recalcBridgeStatic() {
+  if (bridgeState.members.length === 0) {
+    bridgeState.reactions = {};
+    bridgeState.predictedBreak = null;
+    bridgeState.collapsed = false;
+    bridgeState.brokenMemberId = null;
+    return;
+  }
+
+  bridgeState.predictedBreak = computeExactBreakLoad();
+
+  const loads = buildBridgeLoadVector(bridgeState.testLoad);
+  const cleanMembers = bridgeState.members.map(m => ({ ...m, broken: false }));
+  const res = solveTrussFEA(bridgeState.nodes, cleanMembers, loads, true);
+
+  if (!res.ok) {
+    bridgeState.collapsed = true;
+    bridgeState.testRunning = false;
+    stopBreakTestTimer();
+    setStatus("USTABIL KONSTRUKSJON: " + res.reason, "err");
+    return;
+  }
+
+  bridgeState.reactions = {};
+  res.reactions.forEach((val, key) => { bridgeState.reactions[key] = val; });
+
+  let failedMember = null;
+  let worstUtil = 0;
+
+  bridgeState.members.forEach(m => {
+    const f = res.forces.get(m.id) || 0;
+    m.force = f;
+    const cap = getMemberCapacities(m, bridgeState.nodes);
+    const util = f >= 0 ? (f / cap.maxTension) : (Math.abs(f) / cap.maxCompression);
+    m.util = util;
+    m.broken = false;
+    if (util > worstUtil) {
+      worstUtil = util;
+      if (util > 1 + 1e-9) {
+        failedMember = m;
+      }
+    }
+  });
+
+  // Bruddlasten er regnet ut eksakt. Når prøvelasten har nådd den, ryker den staven som er utpekt der,
+  // også om lasten står akkurat på grensen (utnyttelse 100,0 %).
+  const pred = bridgeState.predictedBreak;
+  if (pred && pred.valid && pred.memberId && bridgeState.testLoad >= pred.breakLoad - 1e-6) {
+    failedMember = bridgeState.members.find(m => m.id === pred.memberId) || failedMember;
+  }
+
+  if (failedMember) {
+    failedMember.broken = true;
+    bridgeState.brokenMemberId = failedMember.id;
+    bridgeState.collapsed = true;
+    bridgeState.testRunning = false;
+    stopBreakTestTimer();
+    const modeTxt = failedMember.force >= 0 ? "strekkbrudd" : getMemberCapacities(failedMember, bridgeState.nodes).compMode;
+    bridgeState.failureReason = `Stav #${failedMember.id} (${modeTxt})`;
+    const breakF = bridgeState.predictedBreak?.valid ? bridgeState.predictedBreak.breakLoad : bridgeState.testLoad;
+    setStatus(
+      `BRUDD ved F = ${fmt(breakF)} kN! Stav #${failedMember.id} røk (${modeTxt}).`,
+      "err"
+    );
+  } else {
+    bridgeState.collapsed = false;
+    bridgeState.brokenMemberId = null;
+    bridgeState.failureReason = "";
+  }
+}
+
+function toggleBreakTest() {
+  if (bridgeState.members.length === 0) {
+    setStatus("Bygg eller velg en bro først før du starter bruddtesten.", "err");
+    return;
+  }
+
+  if (bridgeState.collapsed) {
+    resetBreakTest();
+  }
+
+  bridgeState.testRunning = !bridgeState.testRunning;
+  const btn = document.getElementById('btnRunBreakTest');
+  btn.innerHTML = bridgeState.testRunning ? "&#10074;&#10074; Pause test" : "&#9654; Fortsett bruddtest";
+
+  if (bridgeState.testRunning) {
+    startBreakTestTimer();
+  } else {
+    stopBreakTestTimer();
+  }
+}
+
+function startBreakTestTimer() {
+  stopBreakTestTimer();
+  bridgeState.testTimer = setInterval(() => {
+    if (!bridgeState.testRunning) return;
+
+    const pred = bridgeState.predictedBreak;
+    if (pred && !pred.valid) {
+      stopBreakTestTimer();
+      bridgeState.testRunning = false;
+      recalcBridgeStatic();
+      updateUI();
+      render();
+      return;
+    }
+
+    const targetBreak = (pred && pred.valid) ? pred.breakLoad : 1500;
+    // Tilpass stegstørrelsen slik at testen tar ca. 3-5 sekunder uansett om bruddlasten er 80 kN eller 1200 kN
+    const step = Math.max(1.5, Math.min(18, targetBreak / 95));
+    let nextLoad = bridgeState.testLoad + step;
+
+    if (pred && pred.valid && nextLoad >= targetBreak) {
+      // Stopp nøyaktig på bruddlasten, og stopp testen
+      stopBreakTestTimer();
+      bridgeState.testRunning = false;
+      bridgeState.testLoad = targetBreak;
+      syncSliderWithTestLoad(targetBreak);
+      recalcBridgeStatic();
+      if (pred.memberId) {
+        bridgeState.selectedMemberId = pred.memberId;
+        bridgeState.selectedNodeId = null;
+      }
+      document.getElementById('btnRunBreakTest').innerHTML = "&#9654; Start på nytt";
+      updateUI();
+      render();
+      return;
+    }
+
+    if (nextLoad >= 3000) {
+      bridgeState.testLoad = 3000;
+      syncSliderWithTestLoad(3000);
+      bridgeState.testRunning = false;
+      stopBreakTestTimer();
+      document.getElementById('btnRunBreakTest').innerHTML = "&#9654; Start bruddtest";
+      recalcBridgeStatic();
+      setStatus("Maks testkapasitet i prøvemaskinen (3 000 kN) nådd uten brudd!", "ok");
+      updateUI();
+      render();
+      return;
+    }
+
+    bridgeState.testLoad = Math.round(nextLoad * 10) / 10;
+    syncSliderWithTestLoad(bridgeState.testLoad);
+    recalcBridgeStatic();
+    setStatus(`Hydraulisk prøvemaskin belaster broen: F = ${fmt(bridgeState.testLoad)} kN ...`, "");
+    updateUI();
+    render();
+  }, 40);
+}
+
+function stopBreakTestTimer() {
+  if (bridgeState.testTimer) {
+    clearInterval(bridgeState.testTimer);
+    bridgeState.testTimer = null;
+  }
+}
+
+function syncSliderWithTestLoad(val) {
+  const slider = document.getElementById('testLoadSlider');
+  if (val > parseFloat(slider.max)) {
+    slider.max = Math.ceil(val / 500) * 500;
+  }
+  slider.value = val;
+  document.getElementById('testLoadLabel').textContent = `${val.toFixed(1).replace('.', ',')} kN`;
+}
+
+function jumpToFailureLoad() {
+  if (bridgeState.members.length === 0) {
+    setStatus("Bygg eller velg en bro først.", "err");
+    return;
+  }
+  stopBreakTestTimer();
+  bridgeState.testRunning = false;
+  document.getElementById('btnRunBreakTest').innerHTML = "&#9654; Start på nytt";
+
+  const pred = computeExactBreakLoad();
+  if (!pred || !pred.valid) {
+    recalcBridgeStatic();
+    updateUI();
+    render();
+    return;
+  }
+
+  const breakVal = pred.breakLoad;
+  bridgeState.testLoad = breakVal;
+  syncSliderWithTestLoad(breakVal);
+  recalcBridgeStatic();
+  if (pred.memberId) {
+    bridgeState.selectedMemberId = pred.memberId;
+    bridgeState.selectedNodeId = null;
+  }
+  updateUI();
+  render();
+}
+
+function resetBreakTest() {
+  stopBreakTestTimer();
+  bridgeState.testRunning = false;
+  bridgeState.collapsed = false;
+  bridgeState.brokenMemberId = null;
+  bridgeState.failureReason = "";
+  bridgeState.testLoad = 0;
+  bridgeState.members.forEach(m => { m.broken = false; });
+
+  const slider = document.getElementById('testLoadSlider');
+  slider.max = 1500;
+  slider.value = 0;
+  document.getElementById('testLoadLabel').textContent = "0 kN";
+  document.getElementById('btnRunBreakTest').innerHTML = "&#9654; Start bruddtest";
+
+  recalcBridgeStatic();
+  if (bridgeState.members.length > 0 && !bridgeState.collapsed) {
+    setStatus("Prøvemaskin nullstilt (0 kN). Trykk «Start bruddtest» eller dra i lastglidebryteren.", "");
+  }
+  updateUI();
+  render();
+}
+
+function loadBridgePreset(type, silent = false) {
+  stopBreakTestTimer();
+  bridgeState.testRunning = false;
+  bridgeState.collapsed = false;
+  bridgeState.brokenMemberId = null;
+  bridgeState.failureReason = "";
+  bridgeState.testLoad = 0;
+  bridgeState.selectedMemberId = null;
+  bridgeState.selectedNodeId = null;
+
+  const slider = document.getElementById('testLoadSlider');
+  slider.max = 1500;
+  slider.value = 0;
+  document.getElementById('testLoadLabel').textContent = "0 kN";
+  document.getElementById('btnRunBreakTest').innerHTML = "&#9654; Start bruddtest";
+
+  let nodes = [];
+  let members = [];
+  let nid = 1;
+  let mid = 1;
+
+  const addN = (x, y, support = 'none', isDeck = false) => {
+    const existing = nodes.find(n => Math.abs(n.x - x) < 0.01 && Math.abs(n.y - y) < 0.01);
+    if (existing) return existing.id;
+    const id = nid++;
+    nodes.push({ id, x, y, support, isDeck });
+    return id;
+  };
+
+  const addM = (n1, n2, profile = 1) => {
+    if (n1 === n2) return;
+    const exists = members.some(m => (m.n1 === n1 && m.n2 === n2) || (m.n1 === n2 && m.n2 === n1));
+    if (!exists) {
+      members.push({ id: mid++, n1, n2, profile, force: 0, util: 0, broken: false });
+    }
+  };
+
+  const deckIds = [];
+  for (let i = 0; i <= 6; i++) {
+    const sup = i === 0 ? 'pin' : (i === 6 ? 'roller' : 'none');
+    deckIds.push(addN(i * 4, 0, sup, true));
+  }
+
+  if (type === 'empty') {
+    nodes = [
+      { id: 1, x: 0, y: 0, support: 'pin', isDeck: true },
+      { id: 2, x: 24, y: 0, support: 'roller', isDeck: true }
+    ];
+  } else if (type === 'warren') {
+    for (let i = 0; i < 6; i++) addM(deckIds[i], deckIds[i + 1], 1);
+    const topIds = [];
+    for (let i = 0; i < 6; i++) topIds.push(addN(i * 4 + 2, 4, 'none', false));
+    for (let i = 0; i < 5; i++) addM(topIds[i], topIds[i + 1], 1);
+    for (let i = 0; i < 6; i++) {
+      addM(deckIds[i], topIds[i], 1);
+      addM(topIds[i], deckIds[i + 1], 1);
+    }
+  } else if (type === 'warrenVert') {
+    // Warren-fagverk med en vertikal fra hver topp ned til et eget knutepunkt i dekket
+    const topIds = [];
+    for (let i = 0; i < 6; i++) topIds.push(addN(i * 4 + 2, 4, 'none', false));
+    const midDeck = [];
+    for (let i = 0; i < 6; i++) midDeck.push(addN(i * 4 + 2, 0, 'none', true));
+    const xOf = id => nodes.find(n => n.id === id).x;
+    const deckAll = [...deckIds, ...midDeck].sort((a, b) => xOf(a) - xOf(b));
+    for (let i = 0; i < deckAll.length - 1; i++) addM(deckAll[i], deckAll[i + 1], 1);
+    for (let i = 0; i < 5; i++) addM(topIds[i], topIds[i + 1], 1);
+    for (let i = 0; i < 6; i++) {
+      addM(deckIds[i], topIds[i], 1);
+      addM(topIds[i], deckIds[i + 1], 1);
+      addM(midDeck[i], topIds[i], 0);
+    }
+  } else if (type === 'pratt') {
+    for (let i = 0; i < 6; i++) addM(deckIds[i], deckIds[i + 1], 1);
+    const topIds = [];
+    for (let i = 1; i <= 5; i++) topIds.push(addN(i * 4, 4, 'none', false));
+    for (let i = 0; i < 4; i++) addM(topIds[i], topIds[i + 1], 1);
+    addM(deckIds[0], topIds[0], 1);
+    addM(deckIds[6], topIds[4], 1);
+    for (let i = 1; i <= 5; i++) addM(deckIds[i], topIds[i - 1], 1);
+    addM(topIds[0], deckIds[2], 1);
+    addM(topIds[1], deckIds[3], 1);
+    addM(topIds[3], deckIds[3], 1);
+    addM(topIds[4], deckIds[4], 1);
+  } else if (type === 'howe') {
+    for (let i = 0; i < 6; i++) addM(deckIds[i], deckIds[i + 1], 1);
+    const topIds = [];
+    for (let i = 1; i <= 5; i++) topIds.push(addN(i * 4, 4, 'none', false));
+    for (let i = 0; i < 4; i++) addM(topIds[i], topIds[i + 1], 1);
+    addM(deckIds[0], topIds[0], 1);
+    addM(deckIds[6], topIds[4], 1);
+    for (let i = 1; i <= 5; i++) addM(deckIds[i], topIds[i - 1], 1);
+    addM(deckIds[1], topIds[1], 1);
+    addM(deckIds[2], topIds[2], 1);
+    addM(deckIds[4], topIds[2], 1);
+    addM(deckIds[5], topIds[3], 1);
+  } else if (type === 'parker') {
+    for (let i = 0; i < 6; i++) addM(deckIds[i], deckIds[i + 1], 1);
+    const heights = [3, 5, 6, 5, 3];
+    const topIds = [];
+    for (let i = 1; i <= 5; i++) topIds.push(addN(i * 4, heights[i - 1], 'none', false));
+    for (let i = 0; i < 4; i++) addM(topIds[i], topIds[i + 1], 1);
+    addM(deckIds[0], topIds[0], 1);
+    addM(deckIds[6], topIds[4], 1);
+    for (let i = 1; i <= 5; i++) addM(deckIds[i], topIds[i - 1], 1);
+    addM(topIds[0], deckIds[2], 1);
+    addM(topIds[1], deckIds[3], 1);
+    addM(topIds[3], deckIds[3], 1);
+    addM(topIds[4], deckIds[4], 1);
+  } else if (type === 'camelback') {
+    for (let i = 0; i < 6; i++) addM(deckIds[i], deckIds[i + 1], 1);
+    const heights = [3, 5, 5, 5, 3];
+    const topIds = [];
+    for (let i = 1; i <= 5; i++) topIds.push(addN(i * 4, heights[i - 1], 'none', false));
+    for (let i = 0; i < 4; i++) addM(topIds[i], topIds[i + 1], 1);
+    addM(deckIds[0], topIds[0], 1);
+    addM(deckIds[6], topIds[4], 1);
+    for (let i = 1; i <= 5; i++) addM(deckIds[i], topIds[i - 1], 1);
+    addM(topIds[0], deckIds[2], 1);
+    addM(topIds[1], deckIds[3], 1);
+    addM(topIds[3], deckIds[3], 1);
+    addM(topIds[4], deckIds[4], 1);
+  } else if (type === 'kTruss') {
+    for (let i = 0; i < 6; i++) addM(deckIds[i], deckIds[i + 1], 1);
+    const topIds = [];
+    for (let i = 1; i <= 5; i++) topIds.push(addN(i * 4, 5, 'none', false));
+    for (let i = 0; i < 4; i++) addM(topIds[i], topIds[i + 1], 1);
+    addM(deckIds[0], topIds[0], 2);
+    addM(deckIds[6], topIds[4], 2);
+    const midVert = [];
+    for (let i = 1; i <= 5; i++) {
+      if (i === 3) {
+        addM(deckIds[3], topIds[2], 1);
+        midVert.push(null);
+      } else {
+        const mv = addN(i * 4, 2.5, 'none', false);
+        midVert.push(mv);
+        addM(deckIds[i], mv, 1);
+        addM(mv, topIds[i - 1], 1);
+      }
+    }
+    addM(midVert[0], topIds[1], 1);
+    addM(midVert[0], deckIds[2], 1);
+    addM(midVert[1], topIds[2], 1);
+    addM(midVert[1], deckIds[3], 1);
+    addM(midVert[3], topIds[2], 1);
+    addM(midVert[3], deckIds[3], 1);
+    addM(midVert[4], topIds[3], 1);
+    addM(midVert[4], deckIds[4], 1);
+  } else if (type === 'baltimore') {
+    for (let i = 0; i < 6; i++) addM(deckIds[i], deckIds[i + 1], 1);
+    const topIds = [];
+    for (let i = 1; i <= 5; i++) topIds.push(addN(i * 4, 5, 'none', false));
+    for (let i = 0; i < 4; i++) addM(topIds[i], topIds[i + 1], 1);
+    addM(deckIds[0], topIds[0], 2);
+    addM(deckIds[6], topIds[4], 2);
+    for (let i = 1; i <= 5; i++) addM(deckIds[i], topIds[i - 1], 1);
+    // Hvert indre felt deles i to: et ekstra knutepunkt midt i dekket henger i en kort vertikal
+    // fra midten av diagonalen, og en kort skråstav støtter det samme punktet
+    const panels = [[0, 1, 2, 6], [1, 2, 3, 10], [3, 4, 3, 14], [4, 5, 4, 18]]; // [topp, dekk (skråstav), dekk (diagonalens fot), x]
+    const mids = [];
+    panels.forEach(([t, dS, dF, x]) => {
+      const sub = addN(x, 2.5, 'none', false);
+      const mid = addN(x, 0, 'none', true);
+      mids.push(mid);
+      addM(topIds[t], sub, 1); addM(sub, deckIds[dF], 1); addM(deckIds[dS], sub, 0);
+      addM(mid, sub, 0);
+    });
+    // Dekket deles der de nye knutepunktene ligger
+    const xOf = id => nodes.find(n => n.id === id).x;
+    const deckAll = [...deckIds, ...mids].sort((a, b) => xOf(a) - xOf(b));
+    const isDeckPair = (a, b) => deckIds.includes(a) && deckIds.includes(b);
+    members = members.filter(m => !isDeckPair(m.n1, m.n2));
+    for (let i = 0; i < deckAll.length - 1; i++) addM(deckAll[i], deckAll[i + 1], 1);
+  } else if (type === 'bowstring') {
+    for (let i = 0; i < 6; i++) addM(deckIds[i], deckIds[i + 1], 1);
+    const archHeights = [2.5, 4.2, 5.0, 4.2, 2.5];
+    const topIds = [];
+    for (let i = 1; i <= 5; i++) topIds.push(addN(i * 4, archHeights[i - 1], 'none', false));
+    addM(deckIds[0], topIds[0], 2);
+    for (let i = 0; i < 4; i++) addM(topIds[i], topIds[i + 1], 2);
+    addM(topIds[4], deckIds[6], 2);
+    for (let i = 1; i <= 5; i++) addM(deckIds[i], topIds[i - 1], 1);
+    addM(deckIds[1], topIds[1], 1);
+    addM(topIds[0], deckIds[2], 1);
+    addM(deckIds[2], topIds[2], 1);
+    addM(topIds[1], deckIds[3], 1);
+    addM(topIds[2], deckIds[4], 1);
+    addM(deckIds[3], topIds[3], 1);
+    addM(topIds[3], deckIds[5], 1);
+    addM(deckIds[4], topIds[4], 1);
+  } else if (type === 'deckWarren') {
+    for (let i = 0; i < 6; i++) addM(deckIds[i], deckIds[i + 1], 1);
+    const botIds = [];
+    for (let i = 0; i < 6; i++) botIds.push(addN(i * 4 + 2, -4, 'none', false));
+    for (let i = 0; i < 5; i++) addM(botIds[i], botIds[i + 1], 1);
+    for (let i = 0; i < 6; i++) {
+      addM(deckIds[i], botIds[i], 1);
+      addM(botIds[i], deckIds[i + 1], 1);
+    }
+  }
+
+  members.forEach((m, i) => { m.id = i + 1; });
+  bridgeState.nodes = nodes;
+  bridgeState.members = members;
+  const defTarget = getDefaultMidspanTargetNode();
+  bridgeState.targetNodeId = defTarget ? defTarget.id : null;
+
+  if (!silent) {
+    recalcBridgeStatic();
+    setStatus(
+      type === 'empty'
+        ? "Tom byggeplass. Plasser noder og staver mellom landkarene, eller velg en bro-mal."
+        : "Bro-mal lastet inn. Trykk «Start bruddtest» for å øke prøvelasten til den svakeste staven ryker!",
+      ""
+    );
+    updateUI();
+    render();
+  }
+}
+
+function calculateBridgeCost() {
+  let total = bridgeState.nodes.length * 2500;
+  bridgeState.members.forEach(m => {
+    const n1 = bridgeState.nodes.find(n => n.id === m.n1);
+    const n2 = bridgeState.nodes.find(n => n.id === m.n2);
+    const L = Math.hypot(n2.x - n1.x, n2.y - n1.y);
+    const prof = PROFILES[m.profile ?? 1];
+    total += L * prof.costPerM;
+  });
+  return Math.round(total);
+}
+
+function importBridgeToStatikk() {
+  stopBreakTestTimer();
+  bridgeState.testRunning = false;
+
+  const newNodes = bridgeState.nodes.map(n => ({
+    id: n.id,
+    x: Math.round((n.x + 2) * 2) / 2,
+    y: Math.round((n.y + 6) * 2) / 2,
+    support: n.support,
+    fx: 0,
+    fy: 0
+  }));
+
+  const maxY = Math.max(...newNodes.map(n => n.y), 14);
+  const gridH = maxY > 14 ? 18 : 14;
+
+  const exportForce = bridgeState.testLoad > 0 ? bridgeState.testLoad : 150;
+  const midNode = newNodes.reduce((best, curr) => {
+    if (Math.abs(curr.y - 6) > 0.1) return best;
+    if (!best) return curr;
+    return Math.abs(curr.x - 14) < Math.abs(best.x - 14) ? curr : best;
+  }, null);
+
+  if (midNode) {
+    midNode.fy = -exportForce;
+  }
+
+  statikkState.gridW = 28;
+  statikkState.gridH = gridH;
+  document.getElementById('gridWidth').value = "28";
+  if (document.querySelector(`#gridHeight option[value="${gridH}"]`)) {
+    document.getElementById('gridHeight').value = String(gridH);
+  }
+  document.getElementById('gridStep').value = "0.5";
+
+  statikkState.nodes = newNodes;
+  statikkState.members = bridgeState.members.map(m => ({
+    id: m.id,
+    n1: m.n1,
+    n2: m.n2,
+    force: 0
+  }));
+  statikkState.loadActive = false;
+  statikkState.selectedMemberId = null;
+  statikkState.selectedNodeId = null;
+
+  viewStates.statikk = { zoom: 1.0, panX: 0, panY: 0 };
+  switchMode('statikk');
+  runStatikkCalculation();
+  setStatus(`Bro importert til Statikk-lab med ${exportForce.toFixed(0)} kN punktlast i midten!`, "ok");
+}
+
+// ============================================================================
+// KOORDINATKONVERTERING & RENDERING PÅ LERRET
+// ============================================================================
+function computeTransform() {
+  const w = canvas.width / window.devicePixelRatio;
+  const h = canvas.height / window.devicePixelRatio;
+  // Mindre marger på smale lerret (mobil), ellers blir broen bitte liten
+  const padX = w < 600 ? 30 : 85;
+  const padY = h < 520 ? 70 : 85;
+  const vs = getActiveView();
+  const cx = w / 2;
+  const cy = h / 2;
+
+  if (currentMode === 'statikk') {
+    const gw = statikkState.gridW;
+    const gh = statikkState.gridH;
+    const baseScale = Math.min((w - padX * 2) / gw, (h - padY * 2) / gh);
+    const scale = baseScale * vs.zoom;
+    const baseOffsetX = (w - gw * baseScale) / 2;
+    const baseOffsetY = h - (h - gh * baseScale) / 2;
+    const offsetX = cx + (baseOffsetX - cx) * vs.zoom + vs.panX;
+    const offsetY = cy + (baseOffsetY - cy) * vs.zoom + vs.panY;
+    viewTransform = { scale, offsetX, offsetY, baseScale };
+  } else {
+    const span = 28;
+    const heightSpan = 16;
+    const baseScale = Math.min((w - padX * 2) / span, (h - padY * 2) / heightSpan);
+    const scale = baseScale * vs.zoom;
+    const baseOffsetX = (w - 24 * baseScale) / 2;
+    const baseOffsetY = (h - heightSpan * baseScale) / 2 + 10 * baseScale;
+    const offsetX = cx + (baseOffsetX - cx) * vs.zoom + vs.panX;
+    const offsetY = cy + (baseOffsetY - cy) * vs.zoom + vs.panY;
+    viewTransform = { scale, offsetX, offsetY, baseScale };
+  }
+}
+
+function worldToScreen(wx, wy) {
+  return {
+    x: viewTransform.offsetX + wx * viewTransform.scale,
+    y: viewTransform.offsetY - wy * viewTransform.scale
+  };
+}
+
+function screenToWorld(sx, sy) {
+  return {
+    x: (sx - viewTransform.offsetX) / viewTransform.scale,
+    y: (viewTransform.offsetY - sy) / viewTransform.scale
+  };
+}
+
+function getForceColor(force, util = 0, broken = false) {
+  if (broken) return COL.broken;
+  if (currentMode === 'bro' && util > 0.80) return COL.high;
+  if (Math.abs(force) < 0.05) return COL.neutral;
+  return force > 0 ? COL.tension : COL.compression;
+}
+
+function render() {
+  computeTransform();
+  const w = canvas.width / window.devicePixelRatio;
+  const h = canvas.height / window.devicePixelRatio;
+  ctx.clearRect(0, 0, w, h);
+
+  if (currentMode === 'statikk') {
+    renderStatikkScene();
+  } else {
+    renderBridgeScene();
+  }
+}
+
+function renderStatikkScene() {
+  const { gridW, gridH, nodes, members, loadActive, reactions } = statikkState;
+  const step = parseFloat(document.getElementById('gridStep').value) || 1;
+  const subStep = (step === 0.5 || viewTransform.scale >= 65) ? 0.5 : 1;
+  const labelEvery = viewTransform.scale >= 55 ? 1 : 2;
+
+  ctx.lineWidth = 1;
+  for (let gx = 0; gx <= gridW + 1e-6; gx += subStep) {
+    const isInt = Math.abs(gx - Math.round(gx)) < 1e-4;
+    const gxInt = Math.round(gx);
+    const p1 = worldToScreen(gx, 0);
+    const p2 = worldToScreen(gx, gridH);
+
+    if (!isInt) {
+      ctx.strokeStyle = COL.gridFine;
+    } else {
+      ctx.strokeStyle = gxInt % 2 === 0 ? COL.gridStrong : COL.gridWeak;
+    }
+    ctx.beginPath();
+    ctx.moveTo(p1.x, p1.y);
+    ctx.lineTo(p2.x, p2.y);
+    ctx.stroke();
+
+    if (isInt && gxInt % labelEvery === 0) {
+      ctx.fillStyle = COL.label;
+      ctx.font = '11px ' + FV_FONT;
+      ctx.textAlign = 'center';
+      ctx.fillText(gxInt + 'm', p1.x, p1.y + 16);
+    }
+  }
+
+  for (let gy = 0; gy <= gridH + 1e-6; gy += subStep) {
+    const isInt = Math.abs(gy - Math.round(gy)) < 1e-4;
+    const gyInt = Math.round(gy);
+    const p1 = worldToScreen(0, gy);
+    const p2 = worldToScreen(gridW, gy);
+
+    if (!isInt) {
+      ctx.strokeStyle = COL.gridFine;
+    } else {
+      ctx.strokeStyle = gyInt % 2 === 0 ? COL.gridStrong : COL.gridWeak;
+    }
+    ctx.beginPath();
+    ctx.moveTo(p1.x, p1.y);
+    ctx.lineTo(p2.x, p2.y);
+    ctx.stroke();
+
+    if (isInt && gyInt % labelEvery === 0) {
+      ctx.fillStyle = COL.label;
+      ctx.font = '11px ' + FV_FONT;
+      ctx.textAlign = 'right';
+      ctx.fillText(gyInt + 'm', p1.x - 8, p1.y + 4);
+    }
+  }
+
+  if (hoverGrid && ['node', 'move'].includes(statikkState.tool) && !isPanning) {
+    const hp = worldToScreen(hoverGrid.x, hoverGrid.y);
+    ctx.fillStyle = COL.selectSoft;
+    ctx.beginPath();
+    ctx.arc(hp.x, hp.y, 7, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  const showLabels = document.getElementById('showVectors').checked;
+  members.forEach(m => {
+    const n1 = nodes.find(n => n.id === m.n1);
+    const n2 = nodes.find(n => n.id === m.n2);
+    if (!n1 || !n2) return;
+    const p1 = worldToScreen(n1.x, n1.y);
+    const p2 = worldToScreen(n2.x, n2.y);
+
+    const isSelected = m.id === statikkState.selectedMemberId || m.id === hoverMember?.id;
+    ctx.strokeStyle = loadActive ? getForceColor(m.force) : COL.member;
+    ctx.lineWidth = isSelected ? 7 : (loadActive ? 5 : 3.5);
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(p1.x, p1.y);
+    ctx.lineTo(p2.x, p2.y);
+    ctx.stroke();
+
+    if (isSelected) {
+      ctx.strokeStyle = COL.select;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    if (loadActive && showLabels) {
+      const midX = (p1.x + p2.x) / 2;
+      const midY = (p1.y + p2.y) / 2;
+      const fVal = m.force;
+      const tag = Math.abs(fVal) < 0.05 ? "0" : (fVal > 0 ? `+${fmt(fVal)}` : fmt(fVal));
+
+      ctx.fillStyle = COL.labelBg;
+      ctx.fillRect(midX - 27, midY - 10, 54, 18);
+      ctx.fillStyle = getForceColor(fVal);
+      ctx.font = 'bold 11px ' + FV_FONT;
+      ctx.textAlign = 'center';
+      ctx.fillText(tag, midX, midY + 3);
+    }
+  });
+
+  if (dragStartNode && hoverGrid && statikkState.tool === 'member') {
+    const p1 = worldToScreen(dragStartNode.x, dragStartNode.y);
+    const p2 = worldToScreen(hoverGrid.x, hoverGrid.y);
+    ctx.strokeStyle = COL.select;
+    ctx.setLineDash([6, 4]);
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(p1.x, p1.y);
+    ctx.lineTo(p2.x, p2.y);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  nodes.forEach(n => {
+    const p = worldToScreen(n.x, n.y);
+    drawSupportSymbol(p.x, p.y, n.support);
+
+    if (hasExternalLoad(n)) {
+      const isLoadHighlight = (statikkState.tool === 'removeLoad' && (hoverLoadNode?.id === n.id || hoverNode?.id === n.id));
+      const arrowColor = isLoadHighlight ? COL.loadRemove : COL.load;
+      const label = isLoadHighlight
+        ? `Fjern ${fmt(Math.hypot(n.fx, n.fy))} kN`
+        : `${fmt(Math.hypot(n.fx, n.fy))} kN`;
+      drawForceArrow(p.x, p.y, n.fx, n.fy, arrowColor, label);
+    }
+
+    if (loadActive && reactions[n.id]) {
+      const r = reactions[n.id];
+      if (Math.abs(r.ry) > 0.05) {
+        drawReactionY(p.x, p.y, r.ry);
+      }
+      if (Math.abs(r.rx) > 0.05) {
+        drawReactionX(p.x, p.y, r.rx);
+      }
+    }
+
+    const isSel = n.id === statikkState.selectedNodeId || n.id === hoverNode?.id;
+    ctx.fillStyle = isSel ? COL.select : COL.node;
+    ctx.strokeStyle = COL.nodeStroke;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, isSel ? 7 : 5.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  });
+}
+
+function getForceArrowGeometry(nx, ny, fx, fy) {
+  const mag = Math.hypot(fx, fy);
+  if (mag < 0.01) return null;
+  const ux = fx / mag;
+  const uy = -fy / mag;
+  const len = Math.min(54, 28 + mag * 0.45);
+  return {
+    sx: nx,
+    sy: ny,
+    ex: nx + ux * len,
+    ey: ny + uy * len,
+    ux,
+    uy
+  };
+}
+
+function findNearestLoadArrow(sx, sy, nodes, maxDistPx = (lastPointerType === 'touch' ? 18 : 12)) {
+  let best = null;
+  let bestD = maxDistPx;
+  nodes.forEach(n => {
+    if (!hasExternalLoad(n)) return;
+    const p = worldToScreen(n.x, n.y);
+    const geom = getForceArrowGeometry(p.x, p.y, n.fx, n.fy);
+    if (!geom) return;
+    const d = distToSegment(sx, sy, geom.sx, geom.sy, geom.ex, geom.ey);
+    if (d < bestD) {
+      bestD = d;
+      best = n;
+    }
+  });
+  return best;
+}
+
+function drawReactionY(nx, ny, ry) {
+  const color = COL.reaction;
+  const len = 30;
+  let sy, ey, labelY;
+  if (ry > 0) {
+    ey = ny + 24;
+    sy = ey + len;
+    labelY = sy + 13;
+  } else {
+    sy = ny + 24;
+    ey = sy + len;
+    labelY = ey + 13;
+  }
+  drawArrowSegment(nx, sy, nx, ey, color);
+  ctx.fillStyle = color;
+  ctx.font = 'bold 11px ' + FV_FONT;
+  ctx.textAlign = 'center';
+  ctx.fillText(`Ry = ${fmt(ry)}`, nx, labelY);
+}
+
+function drawReactionX(nx, ny, rx) {
+  const color = COL.reaction;
+  const len = 30;
+  let sx, ex, labelX, align;
+  if (rx > 0) {
+    ex = nx - 14;
+    sx = ex - len;
+    labelX = sx - 5;
+    align = 'right';
+  } else {
+    ex = nx + 14;
+    sx = ex + len;
+    labelX = sx + 5;
+    align = 'left';
+  }
+  drawArrowSegment(sx, ny, ex, ny, color);
+  ctx.fillStyle = color;
+  ctx.font = 'bold 11px ' + FV_FONT;
+  ctx.textAlign = align;
+  ctx.fillText(`Rx = ${fmt(rx)}`, labelX, ny + 4);
+}
+
+function drawArrowSegment(sx, sy, ex, ey, color, lineWidth = 2.4) {
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = lineWidth;
+  ctx.beginPath();
+  ctx.moveTo(sx, sy);
+  ctx.lineTo(ex, ey);
+  ctx.stroke();
+
+  const angle = Math.atan2(ey - sy, ex - sx);
+  const headLen = Math.max(8, lineWidth * 3.1);
+  ctx.beginPath();
+  ctx.moveTo(ex, ey);
+  ctx.lineTo(ex - headLen * Math.cos(angle - 0.4), ey - headLen * Math.sin(angle - 0.4));
+  ctx.lineTo(ex - headLen * Math.cos(angle + 0.4), ey - headLen * Math.sin(angle + 0.4));
+  ctx.closePath();
+  ctx.fill();
+}
+
+function renderBridgeScene() {
+  const { nodes, members, span, testLoad, loadMode, targetNodeId, reactions } = bridgeState;
+
+  // Rutenett
+  for (let gx = 0; gx <= span; gx += 2) {
+    const p1 = worldToScreen(gx, -6);
+    const p2 = worldToScreen(gx, 10);
+    ctx.strokeStyle = COL.gridWeak;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(p1.x, p1.y);
+    ctx.lineTo(p2.x, p2.y);
+    ctx.stroke();
+
+    if (gx % 4 === 0) {
+      const deckPt = worldToScreen(gx, 0);
+      ctx.fillStyle = COL.label;
+      ctx.font = '10px ' + FV_FONT;
+      ctx.textAlign = 'center';
+      ctx.fillText(gx + 'm', deckPt.x, deckPt.y + 32);
+    }
+  }
+  for (let gy = -6; gy <= 10; gy += 2) {
+    const p1 = worldToScreen(0, gy);
+    const p2 = worldToScreen(span, gy);
+    ctx.strokeStyle = gy === 0 ? COL.deckLine : COL.gridWeak;
+    ctx.beginPath();
+    ctx.moveTo(p1.x, p1.y);
+    ctx.lineTo(p2.x, p2.y);
+    ctx.stroke();
+  }
+
+  // Elv og landkar
+  const leftShore = worldToScreen(0, 0);
+  const rightShore = worldToScreen(span, 0);
+  const wCanvas = canvas.width / window.devicePixelRatio;
+  const hCanvas = canvas.height / window.devicePixelRatio;
+
+  ctx.fillStyle = COL.water;
+  ctx.fillRect(leftShore.x, worldToScreen(0, -4.5).y, rightShore.x - leftShore.x, Math.max(40, hCanvas - worldToScreen(0, -4.5).y));
+
+  ctx.fillStyle = COL.land;
+  ctx.fillRect(0, leftShore.y, Math.max(0, leftShore.x), Math.max(40, hCanvas - leftShore.y));
+  ctx.fillRect(rightShore.x, rightShore.y, Math.max(0, wCanvas - rightShore.x), Math.max(40, hCanvas - rightShore.y));
+
+  ctx.strokeStyle = COL.landEdge;
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(0, leftShore.y);
+  ctx.lineTo(leftShore.x, leftShore.y);
+  ctx.moveTo(rightShore.x, rightShore.y);
+  ctx.lineTo(wCanvas, rightShore.y);
+  ctx.stroke();
+
+  if (hoverGrid && ['node', 'move'].includes(bridgeState.tool) && !isPanning) {
+    const hp = worldToScreen(hoverGrid.x, hoverGrid.y);
+    ctx.fillStyle = COL.selectSoft;
+    ctx.beginPath();
+    ctx.arc(hp.x, hp.y, 7, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Tegn staver
+  members.forEach(m => {
+    const n1 = nodes.find(n => n.id === m.n1);
+    const n2 = nodes.find(n => n.id === m.n2);
+    if (!n1 || !n2) return;
+    const p1 = worldToScreen(n1.x, n1.y);
+    const p2 = worldToScreen(n2.x, n2.y);
+
+    const prof = PROFILES[m.profile ?? 1];
+    ctx.strokeStyle = getForceColor(m.force, m.util, m.broken);
+    ctx.lineWidth = prof.width;
+    ctx.lineCap = 'round';
+
+    if (m.broken) {
+      ctx.setLineDash([7, 7]);
+    }
+    ctx.beginPath();
+    ctx.moveTo(p1.x, p1.y);
+    ctx.lineTo(p2.x, p2.y);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    if (m.id === bridgeState.selectedMemberId || m.id === hoverMember?.id) {
+      ctx.strokeStyle = COL.select;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    // Bruddsymbol midt på staven som røk
+    if (m.broken) {
+      const mx = (p1.x + p2.x) / 2;
+      const my = (p1.y + p2.y) / 2;
+      ctx.fillStyle = COL.broken;
+      ctx.strokeStyle = '#FDFDFD';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(mx, my, 10, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.strokeStyle = '#FDFDFD';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(mx - 4, my - 4);
+      ctx.lineTo(mx + 4, my + 4);
+      ctx.moveTo(mx + 4, my - 4);
+      ctx.lineTo(mx - 4, my + 4);
+      ctx.stroke();
+
+      ctx.fillStyle = COL.broken;
+      ctx.font = 'bold 11px ' + FV_FONT;
+      ctx.textAlign = 'center';
+      labelBox(`BRUDD #${m.id}`, mx, my - 15);
+      ctx.fillStyle = COL.broken;
+      ctx.fillText(`BRUDD #${m.id}`, mx, my - 15);
+    }
+  });
+
+  if (dragStartNode && hoverGrid && bridgeState.tool === 'member') {
+    const p1 = worldToScreen(dragStartNode.x, dragStartNode.y);
+    const p2 = worldToScreen(hoverGrid.x, hoverGrid.y);
+    ctx.strokeStyle = COL.select;
+    ctx.setLineDash([6, 4]);
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(p1.x, p1.y);
+    ctx.lineTo(p2.x, p2.y);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  // Tegn noder og opplagre
+  nodes.forEach(n => {
+    const p = worldToScreen(n.x, n.y);
+    drawSupportSymbol(p.x, p.y, n.support);
+
+    if (reactions && reactions[n.id] && Math.abs(reactions[n.id].ry) > 0.1) {
+      drawReactionY(p.x, p.y, reactions[n.id].ry);
+    }
+
+    const isSel = n.id === bridgeState.selectedNodeId || n.id === hoverNode?.id;
+    const isTarget = loadMode === 'node' && n.id === targetNodeId;
+    ctx.fillStyle = (isTarget || isSel) ? COL.select : (n.isDeck ? COL.deckNode : COL.node);
+    ctx.strokeStyle = COL.nodeStroke;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, (isSel || isTarget) ? 7 : 5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  });
+
+  // Tegn hydraulisk prøvemaskin / belastningsstempel
+  if (members.length > 0) {
+    drawHydraulicPress(testLoad, loadMode, targetNodeId);
+  }
+}
+
+function drawHydraulicPress(appliedLoad, loadMode, targetNodeId) {
+  const activeColor = appliedLoad > 0 ? COL.load : COL.loadSoft;
+  const labelText = appliedLoad > 0 ? `Prøvelast F = ${fmt(appliedLoad)} kN` : `Prøvemaskin klar (0 kN)`;
+
+  if (loadMode === 'distributed') {
+    const pLeft = worldToScreen(0, 0);
+    const pRight = worldToScreen(bridgeState.span, 0);
+    const barY = pLeft.y - 46;
+
+    // Bjelke som fordeler lasten
+    ctx.strokeStyle = activeColor;
+    ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    ctx.moveTo(pLeft.x, barY);
+    ctx.lineTo(pRight.x, barY);
+    ctx.stroke();
+
+    // Piler ned langs dekket
+    const numArrows = 9;
+    for (let i = 0; i < numArrows; i++) {
+      const wx = (bridgeState.span * i) / (numArrows - 1);
+      const pt = worldToScreen(wx, 0);
+      drawArrowSegment(pt.x, barY, pt.x, pt.y - 9, activeColor, 2.0);
+    }
+
+    ctx.fillStyle = activeColor;
+    ctx.font = 'bold 12px ' + FV_FONT;
+    ctx.textAlign = 'center';
+    labelBox(labelText + " (fordelt)", (pLeft.x + pRight.x) / 2, barY - 9);
+    ctx.fillStyle = activeColor;
+    ctx.fillText(labelText + " (fordelt)", (pLeft.x + pRight.x) / 2, barY - 9);
+  } else {
+    let pt;
+    if (loadMode === 'node' && targetNodeId) {
+      const target = bridgeState.nodes.find(n => n.id === targetNodeId);
+      pt = target ? worldToScreen(target.x, target.y) : worldToScreen(12, 0);
+    } else {
+      pt = worldToScreen(12, 0);
+    }
+
+    const stemLen = Math.min(62, 38 + appliedLoad * 0.025);
+    const topY = pt.y - 10 - stemLen;
+
+    // Hydraulisk sylinderhode
+    ctx.fillStyle = COL.supportFill;
+    ctx.strokeStyle = activeColor;
+    ctx.lineWidth = 2;
+    ctx.fillRect(pt.x - 14, topY - 14, 28, 14);
+    ctx.strokeRect(pt.x - 14, topY - 14, 28, 14);
+
+    // Kraftpil ned til lastpunktet
+    drawArrowSegment(pt.x, topY, pt.x, pt.y - 9, activeColor, 3.2);
+
+    ctx.fillStyle = activeColor;
+    ctx.font = 'bold 12px ' + FV_FONT;
+    ctx.textAlign = 'center';
+    labelBox(labelText, pt.x, topY - 21);
+    ctx.fillStyle = activeColor;
+    ctx.fillText(labelText, pt.x, topY - 21);
+  }
+}
+
+function drawSupportSymbol(x, y, type) {
+  if (!type || type === 'none') return;
+  ctx.fillStyle = COL.supportFill;
+  ctx.strokeStyle = COL.supportStroke;
+  ctx.lineWidth = 1.5;
+
+  if (type === 'pin') {
+    ctx.beginPath();
+    ctx.moveTo(x, y + 5);
+    ctx.lineTo(x - 10, y + 20);
+    ctx.lineTo(x + 10, y + 20);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+  } else if (type === 'roller') {
+    ctx.beginPath();
+    ctx.arc(x, y + 12, 7, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x - 11, y + 20);
+    ctx.lineTo(x + 11, y + 20);
+    ctx.stroke();
+  }
+}
+
+function labelBox(text, x, y, align = 'center') {
+  const w = ctx.measureText(text).width + 8;
+  const left = align === 'center' ? x - w / 2 : (align === 'right' ? x - w + 4 : x - 4);
+  ctx.save();
+  ctx.fillStyle = COL.labelBg;
+  ctx.fillRect(left, y - 12, w, 16);
+  ctx.restore();
+}
+
+function drawForceArrow(x, y, fx, fy, color, label) {
+  const geom = getForceArrowGeometry(x, y, fx, fy);
+  if (!geom) return;
+
+  drawArrowSegment(geom.sx, geom.sy, geom.ex, geom.ey, color);
+
+  ctx.fillStyle = color;
+  ctx.font = 'bold 11px ' + FV_FONT;
+  ctx.textAlign = 'center';
+  ctx.fillText(label, geom.ex + geom.ux * 16, geom.ey + geom.uy * 13 + 3);
+}
+
+// ============================================================================
+// MUS-INTERAKSJON PÅ LERRET
+// ============================================================================
+function getSnapCoord(sx, sy) {
+  const w = screenToWorld(sx, sy);
+  if (currentMode === 'statikk') {
+    const step = parseFloat(document.getElementById('gridStep').value) || 1;
+    const gx = Math.max(0, Math.min(statikkState.gridW, Math.round(w.x / step) * step));
+    const gy = Math.max(0, Math.min(statikkState.gridH, Math.round(w.y / step) * step));
+    return { x: gx, y: gy };
+  } else {
+    const gx = Math.max(0, Math.min(bridgeState.span, Math.round(w.x * 2) / 2));
+    const gy = Math.max(-6, Math.min(10, Math.round(w.y * 2) / 2));
+    return { x: gx, y: gy };
+  }
+}
+
+function findNearestNode(sx, sy, nodes, maxDistPx = (lastPointerType === 'touch' ? 24 : 15)) {
+  let best = null;
+  let bestD = maxDistPx;
+  nodes.forEach(n => {
+    const p = worldToScreen(n.x, n.y);
+    const d = Math.hypot(p.x - sx, p.y - sy);
+    if (d < bestD) {
+      bestD = d;
+      best = n;
+    }
+  });
+  return best;
+}
+
+function findNearestMember(sx, sy, nodes, members, maxDistPx = (lastPointerType === 'touch' ? 16 : 10)) {
+  let best = null;
+  let bestD = maxDistPx;
+  members.forEach(m => {
+    const n1 = nodes.find(n => n.id === m.n1);
+    const n2 = nodes.find(n => n.id === m.n2);
+    if (!n1 || !n2) return;
+    const p1 = worldToScreen(n1.x, n1.y);
+    const p2 = worldToScreen(n2.x, n2.y);
+    const d = distToSegment(sx, sy, p1.x, p1.y, p2.x, p2.y);
+    if (d < bestD) {
+      bestD = d;
+      best = m;
+    }
+  });
+  return best;
+}
+
+function distToSegment(px, py, x1, y1, x2, y2) {
+  const l2 = (x2 - x1) ** 2 + (y2 - y1) ** 2;
+  if (l2 === 0) return Math.hypot(px - x1, py - y1);
+  let t = ((px - x1) * (x2 - x1) + (py - y1) * (y2 - y1)) / l2;
+  t = Math.max(0, Math.min(1, t));
+  return Math.hypot(px - (x1 + t * (x2 - x1)), py - (y1 + t * (y2 - y1)));
+}
+
+canvas.addEventListener('wheel', e => {
+  e.preventDefault();
+  const rect = canvas.getBoundingClientRect();
+  const sx = e.clientX - rect.left;
+  const sy = e.clientY - rect.top;
+  const factor = e.deltaY < 0 ? 1.15 : (1 / 1.15);
+  zoomAtScreenPoint(factor, sx, sy);
+}, { passive: false });
+
+canvas.addEventListener('contextmenu', e => {
+  e.preventDefault();
+});
+
+function pointerPos(e) {
+  const rect = canvas.getBoundingClientRect();
+  return { sx: e.clientX - rect.left, sy: e.clientY - rect.top };
+}
+
+function updateHover(sx, sy) {
+  hoverGrid = getSnapCoord(sx, sy);
+  document.getElementById('coordDisplay').textContent =
+    `Koordinat: (${fmt(hoverGrid.x)} m, ${fmt(hoverGrid.y)} m)`;
+  const state = currentMode === 'statikk' ? statikkState : bridgeState;
+  hoverNode = findNearestNode(sx, sy, state.nodes);
+  hoverLoadNode = currentMode === 'statikk' ? findNearestLoadArrow(sx, sy, statikkState.nodes) : null;
+  hoverMember = (hoverNode || hoverLoadNode) ? null : findNearestMember(sx, sy, state.nodes, state.members);
+}
+
+function pinchState() {
+  const [a, b] = [...activePointers.values()];
+  return { dist: Math.max(1, Math.hypot(a.sx - b.sx, a.sy - b.sy)), x: (a.sx + b.sx) / 2, y: (a.sy + b.sy) / 2 };
+}
+
+// Hindrer at midtre museknapp starter nettleserens autoscroll
+canvas.addEventListener('mousedown', e => {
+  if (e.button === 1) e.preventDefault();
+});
+
+canvas.addEventListener('pointermove', e => {
+  const { sx, sy } = pointerPos(e);
+  if (activePointers.has(e.pointerId)) activePointers.set(e.pointerId, { sx, sy });
+
+  // To fingre: knip for å zoome, dra for å flytte visningen
+  if (pinch && activePointers.size >= 2) {
+    const now = pinchState();
+    const vs = getActiveView();
+    vs.panX += now.x - pinch.x;
+    vs.panY += now.y - pinch.y;
+    zoomAtScreenPoint(now.dist / pinch.dist, now.x, now.y);
+    pinch = now;
+    render();
+    return;
+  }
+
+  if (rightDownPos && !isPanning) {
+    if (Math.hypot(sx - rightDownPos.x, sy - rightDownPos.y) > 5) {
+      isPanning = true;
+      panLastPos = { x: sx, y: sy };
+    }
+  }
+
+  if (isPanning) {
+    const vs = getActiveView();
+    vs.panX += sx - panLastPos.x;
+    vs.panY += sy - panLastPos.y;
+    panLastPos = { x: sx, y: sy };
+    updateCursor();
+    render();
+    return;
+  }
+
+  updateHover(sx, sy);
+
+  if (draggingNode) {
+    if (currentMode === 'statikk') {
+      const occupied = statikkState.nodes.some(n =>
+        n.id !== draggingNode.id && Math.abs(n.x - hoverGrid.x) < 0.01 && Math.abs(n.y - hoverGrid.y) < 0.01
+      );
+      if (!occupied) {
+        draggingNode.x = hoverGrid.x;
+        draggingNode.y = hoverGrid.y;
+        if (statikkState.loadActive) {
+          runStatikkCalculation();
+        } else {
+          updateUI();
+        }
+      }
+    } else if (currentMode === 'bro' && draggingNode.support === 'none') {
+      const occupied = bridgeState.nodes.some(n =>
+        n.id !== draggingNode.id && Math.abs(n.x - hoverGrid.x) < 0.01 && Math.abs(n.y - hoverGrid.y) < 0.01
+      );
+      if (!occupied) {
+        draggingNode.x = hoverGrid.x;
+        draggingNode.y = draggingNode.isDeck ? 0 : hoverGrid.y;
+        recalcBridgeStatic();
+        updateUI();
+      }
+    }
+  }
+
+  updateCursor();
+  render();
+});
+
+canvas.addEventListener('pointerdown', e => {
+  lastPointerType = e.pointerType || 'mouse';
+  const { sx, sy } = pointerPos(e);
+  try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* ikke alle nettlesere */ }
+  activePointers.set(e.pointerId, { sx, sy });
+
+  if (activePointers.size === 2) {
+    // Andre finger: avbryt det første grepet og start knipezoom
+    dragStartNode = null;
+    draggingNode = null;
+    isPanning = false;
+    pinch = pinchState();
+    render();
+    return;
+  }
+  if (activePointers.size > 2) return;
+
+  // Berøring og penn har ingen «hover» før trykket, så finn noden/staven under fingeren nå
+  if (lastPointerType !== 'mouse') updateHover(sx, sy);
+
+  if (e.button === 1) {
+    e.preventDefault();
+    isPanning = true;
+    panLastPos = { x: sx, y: sy };
+    updateCursor();
+    return;
+  }
+
+  if (e.button === 2) {
+    rightDownPos = { x: sx, y: sy };
+    return;
+  }
+
+  if (e.button !== 0) return;
+
+  const activeTool = currentMode === 'statikk' ? statikkState.tool : bridgeState.tool;
+  if (activeTool === 'pan' || spacePressed) {
+    isPanning = true;
+    panLastPos = { x: sx, y: sy };
+    updateCursor();
+    return;
+  }
+
+  if (currentMode === 'statikk') {
+    handleStatikkMouseDown(sx, sy);
+  } else {
+    handleBridgeMouseDown(sx, sy);
+  }
+});
+
+function endPointer(e) {
+  activePointers.delete(e.pointerId);
+  if (pinch) {
+    if (activePointers.size < 2) pinch = null;
+    isPanning = false;
+    dragStartNode = null;
+    draggingNode = null;
+    updateCursor();
+    return;
+  }
+  if (e.type === 'pointercancel') {
+    isPanning = false;
+    dragStartNode = null;
+    draggingNode = null;
+    render();
+    return;
+  }
+  const { sx, sy } = pointerPos(e);
+
+  if (e.button === 2) {
+    const wasDrag = isPanning;
+    isPanning = false;
+    rightDownPos = null;
+    updateCursor();
+    if (!wasDrag && currentMode === 'statikk') {
+      const targetNode = findNearestNode(sx, sy, statikkState.nodes) || findNearestLoadArrow(sx, sy, statikkState.nodes);
+      if (targetNode && hasExternalLoad(targetNode)) {
+        removeLoadFromNode(targetNode.id);
+      }
+    }
+    return;
+  }
+
+  if (isPanning) {
+    isPanning = false;
+    updateCursor();
+    return;
+  }
+
+  if (dragStartNode) {
+    const state = currentMode === 'statikk' ? statikkState : bridgeState;
+    const endNode = findNearestNode(sx, sy, state.nodes);
+    if (endNode && endNode.id !== dragStartNode.id) {
+      const exists = state.members.some(m =>
+        (m.n1 === dragStartNode.id && m.n2 === endNode.id) ||
+        (m.n1 === endNode.id && m.n2 === dragStartNode.id)
+      );
+      if (!exists) {
+        const nextId = state.members.reduce((max, m) => Math.max(max, m.id), 0) + 1;
+        if (currentMode === 'statikk') {
+          statikkState.members.push({ id: nextId, n1: dragStartNode.id, n2: endNode.id, force: 0 });
+          if (statikkState.loadActive) runStatikkCalculation();
+        } else {
+          const prof = parseInt(document.getElementById('profileSelect').value);
+          bridgeState.members.push({ id: nextId, n1: dragStartNode.id, n2: endNode.id, profile: prof, force: 0, util: 0, broken: false });
+          recalcBridgeStatic();
+        }
+      }
+    }
+    dragStartNode = null;
+    updateUI();
+    render();
+  }
+  draggingNode = null;
+  if (e.pointerType && e.pointerType !== 'mouse') {
+    // Ingen hover etter at fingeren er løftet
+    hoverNode = null;
+    hoverMember = null;
+    hoverLoadNode = null;
+    hoverGrid = null;
+    render();
+  }
+}
+
+canvas.addEventListener('pointerup', endPointer);
+canvas.addEventListener('pointercancel', endPointer);
+
+function handleStatikkMouseDown(sx, sy) {
+  const tool = statikkState.tool;
+  const clickedNode = findNearestNode(sx, sy, statikkState.nodes);
+  const clickedArrowNode = clickedNode ? null : findNearestLoadArrow(sx, sy, statikkState.nodes);
+  const clickedMember = (clickedNode || clickedArrowNode) ? null : findNearestMember(sx, sy, statikkState.nodes, statikkState.members);
+
+  if (clickedMember) {
+    statikkState.selectedMemberId = clickedMember.id;
+    statikkState.selectedNodeId = null;
+  } else if (clickedNode) {
+    statikkState.selectedNodeId = clickedNode.id;
+    statikkState.selectedMemberId = null;
+    if (tool !== 'load') {
+      syncLoadInputsFromNode(clickedNode);
+    }
+  } else if (clickedArrowNode) {
+    statikkState.selectedNodeId = clickedArrowNode.id;
+    statikkState.selectedMemberId = null;
+    syncLoadInputsFromNode(clickedArrowNode);
+  }
+
+  let modified = false;
+
+  if (tool === 'node') {
+    if (!clickedNode && hoverGrid) {
+      const exists = statikkState.nodes.some(n => Math.abs(n.x - hoverGrid.x) < 0.01 && Math.abs(n.y - hoverGrid.y) < 0.01);
+      if (!exists) {
+        const nextId = statikkState.nodes.reduce((max, n) => Math.max(max, n.id), 0) + 1;
+        const newNode = { id: nextId, x: hoverGrid.x, y: hoverGrid.y, support: 'none', fx: 0, fy: 0 };
+        statikkState.nodes.push(newNode);
+        statikkState.selectedNodeId = nextId;
+        statikkState.selectedMemberId = null;
+        modified = true;
+      }
+    }
+  } else if (tool === 'member') {
+    if (clickedNode) {
+      dragStartNode = clickedNode;
+    }
+  } else if (tool === 'load') {
+    const target = clickedNode || clickedArrowNode;
+    if (target) {
+      const mag = parseFloat(document.getElementById('loadMagnitude').value) || 0;
+      const deg = parseFloat(document.getElementById('loadAngle').value) || 0;
+      const rad = (deg * Math.PI) / 180;
+      const newFx = Math.round(mag * Math.cos(rad) * 100) / 100;
+      const newFy = Math.round(mag * Math.sin(rad) * 100) / 100;
+
+      if (hasExternalLoad(target) && Math.abs(target.fx - newFx) < 0.01 && Math.abs(target.fy - newFy) < 0.01) {
+        target.fx = 0;
+        target.fy = 0;
+        setStatus(`Ytre kraft fjernet fra node #${target.id}.`, "");
+      } else {
+        target.fx = newFx;
+        target.fy = newFy;
+      }
+      modified = true;
+    }
+  } else if (tool === 'removeLoad') {
+    const target = clickedNode || clickedArrowNode;
+    if (target && hasExternalLoad(target)) {
+      removeLoadFromNode(target.id);
+      return;
+    }
+  } else if (tool === 'support') {
+    if (clickedNode) {
+      const order = ['none', 'pin', 'roller'];
+      clickedNode.support = order[(order.indexOf(clickedNode.support) + 1) % order.length];
+      modified = true;
+    }
+  } else if (tool === 'move') {
+    if (clickedNode) {
+      draggingNode = clickedNode;
+    }
+  } else if (tool === 'delete') {
+    if (clickedNode) {
+      statikkState.members = statikkState.members.filter(m => m.n1 !== clickedNode.id && m.n2 !== clickedNode.id);
+      statikkState.nodes = statikkState.nodes.filter(n => n.id !== clickedNode.id);
+      if (statikkState.selectedNodeId === clickedNode.id) statikkState.selectedNodeId = null;
+      modified = true;
+    } else if (clickedMember) {
+      statikkState.members = statikkState.members.filter(m => m.id !== clickedMember.id);
+      if (statikkState.selectedMemberId === clickedMember.id) statikkState.selectedMemberId = null;
+      modified = true;
+    }
+  }
+
+  if (modified && statikkState.loadActive) {
+    runStatikkCalculation();
+  } else {
+    updateUI();
+    render();
+  }
+}
+
+function handleBridgeMouseDown(sx, sy) {
+  if (bridgeState.testRunning) return;
+
+  const tool = bridgeState.tool;
+  const clickedNode = findNearestNode(sx, sy, bridgeState.nodes);
+  const clickedMember = clickedNode ? null : findNearestMember(sx, sy, bridgeState.nodes, bridgeState.members);
+
+  if (clickedMember) {
+    bridgeState.selectedMemberId = clickedMember.id;
+    bridgeState.selectedNodeId = null;
+  } else if (clickedNode) {
+    bridgeState.selectedNodeId = clickedNode.id;
+    bridgeState.selectedMemberId = null;
+  }
+
+  if (tool === 'member') {
+    if (clickedNode) dragStartNode = clickedNode;
+  } else if (tool === 'node') {
+    if (!clickedNode && hoverGrid) {
+      const exists = bridgeState.nodes.some(n => Math.abs(n.x - hoverGrid.x) < 0.01 && Math.abs(n.y - hoverGrid.y) < 0.01);
+      if (!exists) {
+        const nextId = bridgeState.nodes.reduce((max, n) => Math.max(max, n.id), 0) + 1;
+        bridgeState.nodes.push({
+          id: nextId,
+          x: hoverGrid.x,
+          y: hoverGrid.y,
+          support: 'none',
+          isDeck: Math.abs(hoverGrid.y) < 0.01
+        });
+        recalcBridgeStatic();
+      }
+    }
+  } else if (tool === 'loadNode') {
+    if (clickedNode && clickedNode.support === 'none') {
+      bridgeState.targetNodeId = clickedNode.id;
+      bridgeState.loadMode = 'node';
+      document.getElementById('bridgeLoadMode').value = 'node';
+      document.getElementById('bridgeTargetNodeRow').classList.remove('hidden');
+      recalcBridgeStatic();
+      setStatus(`Prøvemaskinens punktlast flyttet til knutepunkt #${clickedNode.id}.`, "");
+    }
+  } else if (tool === 'upgrade') {
+    if (clickedMember) {
+      clickedMember.profile = parseInt(document.getElementById('profileSelect').value);
+      clickedMember.broken = false;
+      bridgeState.collapsed = false;
+      recalcBridgeStatic();
+    }
+  } else if (tool === 'move') {
+    if (clickedNode && clickedNode.support === 'none') {
+      draggingNode = clickedNode;
+    }
+  } else if (tool === 'delete') {
+    if (clickedNode && clickedNode.support === 'none') {
+      bridgeState.members = bridgeState.members.filter(m => m.n1 !== clickedNode.id && m.n2 !== clickedNode.id);
+      bridgeState.nodes = bridgeState.nodes.filter(n => n.id !== clickedNode.id);
+      if (bridgeState.targetNodeId === clickedNode.id) {
+        const def = getDefaultMidspanTargetNode();
+        bridgeState.targetNodeId = def ? def.id : null;
+      }
+      recalcBridgeStatic();
+    } else if (clickedMember) {
+      bridgeState.members = bridgeState.members.filter(m => m.id !== clickedMember.id);
+      recalcBridgeStatic();
+    }
+  }
+
+  updateUI();
+  render();
+}
+
+// ============================================================================
+// OPPDATERING AV HØYRE SIDEBAR & STATUS
+// ============================================================================
+function setStatus(text, type) {
+  const el = document.getElementById('statusBanner');
+  el.textContent = text;
+  el.className = 'status-banner' + (type ? ' ' + type : '');
+}
+
+function updateUI() {
+  const isStat = currentMode === 'statikk';
+  const state = isStat ? statikkState : bridgeState;
+
+  const nCount = state.nodes.length;
+  const mCount = state.members.length;
+  document.getElementById('statNodes').textContent = nCount;
+  document.getElementById('statMembers').textContent = mCount;
+
+  let rCount = 0;
+  state.nodes.forEach(n => {
+    if (n.support === 'pin') rCount += 2;
+    else if (n.support === 'roller') rCount += 1;
+  });
+  document.getElementById('statReactions').textContent = rCount;
+
+  const detEl = document.getElementById('statDeterminacy');
+  if (nCount === 0) {
+    detEl.textContent = "-";
+    detEl.style.color = "var(--text-muted)";
+  } else if (mCount + rCount === 2 * nCount) {
+    detEl.textContent = `${mCount + rCount} = ${2 * nCount} (Bestemt)`;
+    detEl.style.color = "var(--success)";
+  } else if (mCount + rCount > 2 * nCount) {
+    detEl.textContent = `${mCount + rCount} > ${2 * nCount} (Ubestemt)`;
+    detEl.style.color = "var(--text)";
+  } else {
+    detEl.textContent = `${mCount + rCount} < ${2 * nCount} (Ustabilt)`;
+    detEl.style.color = "var(--danger)";
+  }
+
+  let maxT = 0;
+  let maxC = 0;
+  let maxUtil = 0;
+  state.members.forEach(m => {
+    if (m.force > maxT) maxT = m.force;
+    if (m.force < maxC) maxC = m.force;
+    if (!isStat && m.util > maxUtil) maxUtil = m.util;
+  });
+
+  document.getElementById('statMaxT').textContent = `+${maxT.toFixed(1).replace('.', ',')} kN`;
+  document.getElementById('statMaxC').textContent = `${maxC.toFixed(1).replace('.', ',')} kN`;
+
+  if (!isStat) {
+    const cost = calculateBridgeCost();
+    document.getElementById('statCost').textContent = cost.toLocaleString('nb-NO') + ' kr';
+
+    const utilEl = document.getElementById('statUtil');
+    utilEl.textContent = `${(maxUtil * 100).toFixed(0)} %`;
+    utilEl.style.color = maxUtil > 1 + 1e-9 ? 'var(--danger)' : (maxUtil > 0.8 ? 'var(--warning)' : 'var(--success)');
+
+    const breakEl = document.getElementById('statBreakLoad');
+    const ratioEl = document.getElementById('statRatio');
+    const pred = bridgeState.predictedBreak;
+
+    if (mCount === 0 || !pred) {
+      breakEl.textContent = "-";
+      ratioEl.textContent = "-";
+    } else if (!pred.valid) {
+      breakEl.textContent = "Ustabil (0 kN)";
+      breakEl.style.color = "var(--danger)";
+      ratioEl.textContent = "0,0 kN / 10k kr";
+    } else {
+      breakEl.textContent = `${pred.breakLoad.toFixed(1).replace('.', ',')} kN (Stav #${pred.memberId})`;
+      breakEl.style.color = bridgeState.collapsed ? "var(--danger)" : "var(--accent)";
+      const ratio = cost > 0 ? (pred.breakLoad / (cost / 10000)) : 0;
+      ratioEl.textContent = `${ratio.toFixed(1).replace('.', ',')} kN / 10k kr`;
+    }
+
+    if (bridgeState.loadMode === 'node') {
+      const tNode = bridgeState.nodes.find(n => n.id === bridgeState.targetNodeId);
+      document.getElementById('bridgeTargetNodeLabel').textContent = tNode
+        ? `Node #${tNode.id} (${tNode.x.toFixed(1).replace('.', ',')}m, ${tNode.y.toFixed(1).replace('.', ',')}m)`
+        : "Ingen";
+    }
+  }
+
+  // Oppdater oversikt og knapper for ytre krefter i Modus 1
+  if (isStat) {
+    const loadedNodes = statikkState.nodes.filter(hasExternalLoad);
+    const selNode = statikkState.nodes.find(x => x.id === statikkState.selectedNodeId);
+
+    document.getElementById('btnRemoveSelectedLoad').disabled = !(selNode && hasExternalLoad(selNode));
+    document.getElementById('btnRemoveAllLoads').disabled = loadedNodes.length === 0;
+
+    const extListEl = document.getElementById('externalLoadsList');
+    if (loadedNodes.length === 0) {
+      extListEl.innerHTML = '<div style="color:var(--text-muted); font-size:0.78rem;">Ingen ytre krefter lagt til.</div>';
+    } else {
+      extListEl.innerHTML = loadedNodes.map(n => {
+        const mag = Math.hypot(n.fx, n.fy).toFixed(1).replace('.', ',');
+        const deg = Math.round(Math.atan2(n.fy, n.fx) * 180 / Math.PI);
+        return `<div class="member-item ext-load" onclick="focusNodeFromList(${n.id})">
+          <span>Node #${n.id} (${n.x.toFixed(1).replace('.', ',')}m, ${n.y.toFixed(1).replace('.', ',')}m)</span>
+          <span style="display:flex; align-items:center; gap:6px;">
+            <b>${mag} kN (${deg}&deg;)</b>
+            <button class="mini-del-btn" title="Fjern denne kraften" onclick="event.stopPropagation(); removeLoadFromNode(${n.id})">&#10005;</button>
+          </span>
+        </div>`;
+      }).join('');
+    }
+  }
+
+  // Oppdater stavliste
+  const listEl = document.getElementById('memberList');
+  if (state.members.length === 0) {
+    listEl.innerHTML = '<div style="color:var(--text-muted); font-size:0.78rem;">Ingen staver opprettet ennå.</div>';
+  } else {
+    listEl.innerHTML = state.members.map(m => {
+      const f = m.force || 0;
+      const cls = m.broken ? 'broken-item' : (Math.abs(f) < 0.05 ? '' : (f > 0 ? 'tension' : 'compression'));
+      const lbl = m.broken
+        ? `BRUDD (${(m.util * 100).toFixed(0)}%)`
+        : (Math.abs(f) < 0.05 ? '0,0 kN (Nullstav)' : (f > 0 ? `+${f.toFixed(1).replace('.', ',')} kN (Strekk)` : `${f.toFixed(1).replace('.', ',')} kN (Trykk)`));
+      const extra = (!isStat && !m.broken) ? ` &bull; ${(m.util * 100).toFixed(0)}%` : '';
+      return `<div class="member-item ${cls}" onclick="selectMemberFromList(${m.id})"><span>Stav #${m.id} (${m.n1}&ndash;${m.n2})</span><b>${lbl}${extra}</b></div>`;
+    }).join('');
+  }
+
+  // Oppdater inspektør for valgt stav/node
+  const insp = document.getElementById('inspectorContent');
+  if (state.selectedMemberId) {
+    const m = state.members.find(x => x.id === state.selectedMemberId);
+    if (m) {
+      const n1 = state.nodes.find(n => n.id === m.n1);
+      const n2 = state.nodes.find(n => n.id === m.n2);
+      const dx = n2.x - n1.x;
+      const dy = n2.y - n1.y;
+      const L = Math.hypot(dx, dy);
+      const deg = (Math.atan2(dy, dx) * 180 / Math.PI);
+      const fx = m.force * Math.cos(deg * Math.PI / 180);
+      const fy = m.force * Math.sin(deg * Math.PI / 180);
+
+      let html = `<b>Stav #${m.id}</b> (mellom node ${m.n1} og ${m.n2})${m.broken ? ' <span style="color:var(--danger);">[BRUDD]</span>' : ''}<br>`;
+      html += `Lengde <i>L</i>: <b>${L.toFixed(2).replace('.', ',')} m</b> | Vinkel <i>&theta;</i>: <b>${deg.toFixed(1).replace('.', ',')}&deg;</b><br>`;
+      html += `Aksialkraft <i>S</i>: <b>${m.force >= 0 ? '+' : ''}${m.force.toFixed(2).replace('.', ',')} kN</b><br>`;
+      html += `Dekomponert: <i>S</i><sub>x</sub> = ${fx.toFixed(1).replace('.', ',')} kN, <i>S</i><sub>y</sub> = ${fy.toFixed(1).replace('.', ',')} kN`;
+
+      if (!isStat) {
+        const cap = getMemberCapacities(m, state.nodes);
+        const prof = PROFILES[m.profile ?? 1];
+        html += `<br>Profil: <b>${prof.name}</b><br>`;
+        html += `Tåleevne strekk: <b>${cap.maxTension.toFixed(0)} kN</b><br>`;
+        html += `Tåleevne trykk (${cap.compMode === 'trykkbrudd' ? 'profilens grense' : 'knekking'}): <b>${cap.maxCompression.toFixed(0)} kN</b><br>`;
+        html += `Utnyttelse: <b>${(m.util * 100).toFixed(1).replace('.', ',')} %</b>`;
+      }
+      insp.innerHTML = html;
+      return;
+    }
+  }
+
+  if (state.selectedNodeId) {
+    const n = state.nodes.find(x => x.id === state.selectedNodeId);
+    if (n) {
+      let html = `<b>Knutepunkt #${n.id}</b> ved (${n.x.toFixed(1).replace('.', ',')} m, ${n.y.toFixed(1).replace('.', ',')} m)<br>`;
+      html += `Opplager: <b>${n.support === 'pin' ? 'Fast (&#9651;)' : (n.support === 'roller' ? 'Rulle (&#9675;)' : 'Fritt ledd')}</b><br>`;
+      if (isStat) {
+        html += `Ytre last: <i>F</i><sub>x</sub> = ${(n.fx || 0).toFixed(1).replace('.', ',')} kN, <i>F</i><sub>y</sub> = ${(n.fy || 0).toFixed(1).replace('.', ',')} kN`;
+      }
+      if (state.reactions[n.id]) {
+        const r = state.reactions[n.id];
+        html += `<br>Reaksjon: <i>R</i><sub>x</sub> = ${r.rx.toFixed(1).replace('.', ',')} kN, <i>R</i><sub>y</sub> = ${r.ry.toFixed(1).replace('.', ',')} kN`;
+      }
+      if (isStat && hasExternalLoad(n)) {
+        html += `<div style="margin-top:7px;"><button class="fv-btn btn-danger btn-sm" onclick="removeLoadFromNode(${n.id})">&#10005; Fjern kraft fra node #${n.id}</button></div>`;
+      }
+      insp.innerHTML = html;
+      return;
+    }
+  }
+
+  insp.innerHTML = "Klikk på en stav eller node i tegningen for å se detaljerte tallverdier, vinkel (<i>&theta;</i>) og kraftdekomponering.";
+}
+
+function selectMemberFromList(memberId) {
+  const state = currentMode === 'statikk' ? statikkState : bridgeState;
+  state.selectedMemberId = memberId;
+  state.selectedNodeId = null;
+  updateUI();
+  render();
+}
+
+function focusNodeFromList(nodeId) {
+  statikkState.selectedNodeId = nodeId;
+  statikkState.selectedMemberId = null;
+  const n = statikkState.nodes.find(x => x.id === nodeId);
+  if (n) syncLoadInputsFromNode(n);
+  updateUI();
+  render();
+}
+
+// ============================================================================
+// EKSPORT / IMPORT AV PROSJEKTFIL & HJELP
+// ============================================================================
+function exportJSON() {
+  const payload = {
+    app: "FagverkLab-VGS",
+    mode: currentMode,
+    statikkState,
+    bridgeState: {
+      span: bridgeState.span,
+      nodes: bridgeState.nodes,
+      members: bridgeState.members,
+      loadMode: bridgeState.loadMode,
+      targetNodeId: bridgeState.targetNodeId,
+      testLoad: bridgeState.testLoad
+    }
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `fagverk-${currentMode}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importJSON(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (data.statikkState) {
+        Object.assign(statikkState, data.statikkState);
+        document.getElementById('gridWidth').value = String(statikkState.gridW);
+        document.getElementById('gridHeight').value = String(statikkState.gridH);
+        updateLoadButtonUI();
+      }
+      if (data.bridgeState) {
+        bridgeState.nodes = data.bridgeState.nodes || [];
+        bridgeState.members = data.bridgeState.members || [];
+        bridgeState.loadMode = data.bridgeState.loadMode || 'midspan';
+        bridgeState.targetNodeId = data.bridgeState.targetNodeId || null;
+        bridgeState.testLoad = data.bridgeState.testLoad || 0;
+        document.getElementById('bridgeLoadMode').value = bridgeState.loadMode;
+        syncSliderWithTestLoad(bridgeState.testLoad);
+      }
+      resetView();
+      if (data.mode) switchMode(data.mode);
+      setStatus("Prosjektfil lastet inn!", "ok");
+    } catch (err) {
+      setStatus("Kunne ikke lese prosjektfilen.", "err");
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+function openHelp() {
+  document.getElementById('helpModal').classList.add('open');
+}
+
+function closeHelp() {
+  document.getElementById('helpModal').classList.remove('open');
+}
+
+init();
+</script>
+
+      </div><!-- /.wp-embed -->
+
+      <div class="sim-cards-section">
+        <div class="sim-cards">
+          <button class="sim-card" type="button" data-modal="forklaring" style="background-image:url('/media/card-forklaring.jpg')">
+            <span class="sim-card-label" data-i18n="card-forklaring-label">Forklaring</span>
+          </button>
+          <button class="sim-card" type="button" data-modal="utforskning" style="background-image:url('/media/card-utforskning.jpg')">
+            <span class="sim-card-label" data-i18n="card-utforskning-label">Forslag til utforskning</span>
+          </button>
+          <button class="sim-card" type="button" data-modal="lignende" style="background-image:url('/media/card-lignende.jpg')">
+            <span class="sim-card-label" data-i18n="card-lignende-label">Lignende simuleringer</span>
+          </button>
+          <div class="sim-card sim-card--empty" aria-hidden="true">
+            <span class="sim-card-label" data-i18n="card-empty-label">Kommer snart</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-modal-overlay" id="simModalOverlay" hidden>
+        <div class="sim-modal" role="dialog" aria-modal="true">
+          <button class="sim-modal-close" type="button" data-i18n-attr="aria-label:sim-modal-close-aria" aria-label="Lukk">&times;</button>
+          <div class="sim-modal-body" id="simModalBody"></div>
+        </div>
+      </div>
+
+      <!-- Hidden templates, copied into the popup above by /js/sim-cards.js -->
+      <div id="modal-content-forklaring" hidden>
+        <h2 data-i18n="card-forklaring-label">Forklaring</h2>
+        <p>Velg eksemplet «Enkel trekant» i statikk-laboratoriet. To staver lener seg mot hverandre i 45°, og en tredje stav ligger flatt mellom føttene deres. På toppen henger en last på 20 kN. Hvor mye må hver stav tåle?</p>
+        <p>Start i toppknuten. Den står stille, så kreftene på den må oppheve hverandre. Lasten drar 20 kN nedover. De to skråstavene dytter like mye hver, og det er bare den loddrette delen av kraften deres som holder lasten oppe:</p>
+        <p>$$2\,S\sin 45^\circ = 20\ \mathrm{kN} \quad\Rightarrow\quad S = \frac{20\ \mathrm{kN}}{2\cdot 0{,}707} \approx 14{,}1\ \mathrm{kN}.$$</p>
+        <p>Skråstavene blir presset sammen. Det kalles <strong>trykk</strong>, og simuleringen tegner dem røde med minus foran tallet. Nede ved foten dytter hver skråstav også utover, med $14{,}1\ \mathrm{kN} \cdot \cos 45^\circ = 10\ \mathrm{kN}$. Den flate staven holder føttene sammen og blir dratt i. Den har <strong>strekk</strong> på 10 kN og er blå med pluss foran.</p>
+        <p>Det du nettopp gjorde, kalles <strong>knutepunktmetoden</strong>. I hvert knutepunkt skal kreftene til sammen bli null, både vannrett og loddrett:</p>
+        <p>$$\sum F_x = 0, \qquad \sum F_y = 0.$$</p>
+        <p>Hvert knutepunkt gir altså to ligninger, og med $n$ knutepunkter har du $2n$ ligninger. De ukjente er kraften i hver av de $m$ stavene og de $r$ kreftene fra opplagrene. Et fast opplager gir to av dem, et rulleopplager én. Da kan du telle:</p>
+        <ul>
+          <li>$m + r = 2n$: like mange ukjente som ligninger. Fagverket er <strong>statisk bestemt</strong>, og likevekten alene gir alle kreftene. Trekanten har $3 + 3 = 2 \cdot 3$.</li>
+          <li>$m + r &lt; 2n$: for få staver. Fagverket er en <strong>mekanisme</strong> som kan falle sammen. Et kvadrat av fire staver kan klappes sammen til en rombe. Sett inn en diagonal, så har du to trekanter, og da står det.</li>
+          <li>$m + r &gt; 2n$: flere staver enn det trengs. Fagverket er <strong>statisk ubestemt</strong>, og hvordan kraften fordeler seg, avhenger av hvor stive stavene er. Simuleringen regner ut slike fagverk også.</li>
+        </ul>
+        <p>Tellingen er nødvendig, men ikke nok. Staver på feil sted kan gi riktig antall og likevel en mekanisme, og da sier simuleringen ifra.</p>
+        <p>I broverkstedet kan stavene ryke. En stav i strekk ryker når kraften blir større enn det profilen tåler. En stav i trykk kan i tillegg <strong>knekke</strong>, det vil si bøye seg ut til siden. Eulers knekkformel sier hvor stor trykkraft en slank stav tåler:</p>
+        <p>$$P_\mathrm{kr} = \frac{\pi^2 E I}{L^2},$$</p>
+        <p>der $E$ er stivheten til stålet, $I$ sier hvor godt tverrsnittet står imot bøying, og $L$ er lengden av staven. For standardprofilen (HUP 100x6) gir det 402 kN når staven er 4 m lang, men bare 201 kN når den er 5,66 m, som en diagonal over et felt på 4 × 4 m. Dobler du lengden, tåler staven bare en firedel. Simuleringen bruker 72 % av $P_\mathrm{kr}$ som grense, som en sikkerhetsmargin, og aldri mer enn profilen tåler i strekk.</p>
+        <p>Under bruddtesten øker prøvemaskinen lasten $F$, mens broen også bærer sin egen vekt. Kraften i hver stav vokser jevnt med lasten, $S = S_0 + kF$, der $S_0$ kommer fra egenvekten. Da kan simuleringen regne ut nøyaktig hvilken last som får hver stav til å nå grensen sin. Den minste av disse er <strong>bruddlasten</strong>, og staven den hører til, ryker først.</p>
+      </div>
+      <div id="modal-content-utforskning" hidden>
+        <h2 data-i18n="card-utforskning-label">Forslag til utforskning</h2>
+        <p class="sim-modal-empty" data-i18n="card-utforskning-empty">Ingen forslag til utforskning er lagt til for denne simuleringen ennå.</p>
+      </div>
+      <div id="modal-content-lignende-heading" hidden>
+        <h2 data-i18n="card-lignende-label">Lignende simuleringer</h2>
+      </div>
+    </div><!-- /.sim-content-width -->
+    </div>
+  </section>
+
+  <script src="/js/theme.js" defer></script>
+  <script src="/js/i18n.js" defer></script>
+  <script src="/js/sim-cards.js" defer></script>
+
+  <footer class="site-footer">
+    <div class="wide">
+      <div class="footer-contact">
+        <p class="footer-contact-heading" data-i18n="footer-contact-heading">Lære med KI</p>
+        <p class="footer-contact-text"><span data-i18n="footer-contact-p1">Denne siden samler nyttige interaktive simuleringer laget med KI. Har du laget en simulering, må du gjerne </span><a href="mailto:vidarsko@gmail.com" data-i18n="footer-contact-link1">sende den til meg</a><span data-i18n="footer-contact-p2">, eller les mer på </span><a href="https://xn--lremedki-j0a.no/lag-interaktive-simuleringer" data-i18n="footer-contact-link2">min blogg om å lære med KI</a>.</p>
+      </div>
+      <div class="footer-bottom">
+        <p data-i18n="footer-copyright">Copyright 2026 – Skolesim</p>
+        <nav><a href="/personvernerklaering/" data-i18n="footer-privacy">Personvernerklæring</a></nav>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
